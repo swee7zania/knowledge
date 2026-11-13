@@ -1,0 +1,65 @@
+
+# MkDocs Material：Typora Markdown 兼容配置
+site_name: 我的个人知识库
+site_description: Typora Markdown 笔记在线知识库
+
+nav:
+  - 首页: index.md
+  - 深度学习:
+      - CNN与训练基础: 深度学习/CNN与训练基础.md
+      - 概述: 深度学习/demo.md
+  - 图像处理:
+      - 概述: 图像处理/demo.md
+  - 高等数学:
+      - 概述: 高等数学/demo.md
+  - 学习资料:
+      - 概述: 学习资料/demo.md
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: white
+      accent: grey
+      toggle:
+        icon: material/brightness-7
+        name: 切换深色模式
+    - scheme: slate
+      primary: black
+      accent: grey
+      toggle:
+        icon: material/brightness-4
+        name: 切换浅色模式
+
+plugins:
+  - search:
+      lang: zh
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css

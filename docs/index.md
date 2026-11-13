@@ -1,0 +1,55 @@
+<div class="home-hero" markdown>
+
+<p class="home-eyebrow">PERSONAL KNOWLEDGE BASE</p>
+
+# 我的知识库
+
+记录学习，整理思考，沉淀知识。
+
+</div>
+
+---
+
+## 探索知识
+
+<div class="home-grid">
+
+<a class="home-card" href="深度学习/CNN与训练基础/">
+  <span class="home-card-icon">⌘</span>
+  <h3>深度学习</h3>
+  <p>机器学习、深度学习与模型原理。</p>
+  <span class="home-card-arrow">↗</span>
+</a>
+
+<a class="home-card" href="高等数学/demo/">
+  <span class="home-card-icon">◇</span>
+  <h3>高等数学</h3>
+  <p>微积分、线性代数、概率统计与数学基础。</p>
+  <span class="home-card-arrow">↗</span>
+</a>
+
+<a class="home-card" href="阅读笔记/demo/">
+  <span class="home-card-icon">▤</span>
+  <h3>阅读笔记</h3>
+  <p>阅读记录、思考与知识总结。</p>
+  <span class="home-card-arrow">↗</span>
+</a>
+
+<a class="home-card" href="学习资料/demo/">
+  <span class="home-card-icon">▦</span>
+  <h3>学习资料</h3>
+  <p>课程资料、学习资源与知识归档。</p>
+  <span class="home-card-arrow">↗</span>
+</a>
+
+</div>
+
+---
+
+## 关于知识库
+
+这是一个持续更新的个人知识空间。
+
+知识并非简单地收藏信息，而是通过学习、理解和实践，
+逐渐形成自己的认知体系。
+
