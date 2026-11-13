@@ -1,7 +1,7 @@
 
 # MkDocs Material：Typora Markdown 兼容配置
-site_name: 我的个人知识库
-site_description: Typora Markdown 笔记在线知识库
+site_name: Zania's Athenaeum
+site_description:  A personal sanctuary of knowledge, discovery, and endless curiosity.
 
 nav:
   - 首页: index.md
@@ -13,7 +13,7 @@ nav:
   - 高等数学:
       - 概述: 高等数学/demo.md
   - 学习资料:
-      - 概述: 学习资料/demo.md
+      - 部署: 学习资料/部署.md
 
 theme:
   name: material
