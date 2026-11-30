@@ -8,7 +8,7 @@
 
 </div>
 
----
+<div class="divider-space"></div>
 
 ## 探索知识
 
@@ -24,7 +24,7 @@
 <a class="home-card" href="高等数学/demo/">
   <span class="home-card-icon">◇</span>
   <h3>高等数学</h3>
-  <p>微积分、线性代数、概率统计与数学基础。</p>
+  <p>微积分、线性代数、概率与统计。</p>
   <span class="home-card-arrow">↗</span>
 </a>
 
@@ -44,7 +44,7 @@
 
 </div>
 
----
+<div class="divider-space"></div>
 
 ## 关于知识库
 
@@ -53,3 +53,4 @@
 知识并非简单地收藏信息，而是通过学习、理解和实践，
 逐渐形成自己的认知体系。
 
+<div class="bottom-blank"></div>

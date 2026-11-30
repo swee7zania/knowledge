@@ -50,85 +50,72 @@
 }
 
 
-/* ===== 极简知识库首页 ===== */
-
-/* 首页介绍区域 */
+/* 首页hero区域 */
 .home-hero {
-  padding: 0.5rem 0 1rem;
+  text-align: center;
+  padding: 2rem 0 1rem;
 }
 .home-eyebrow {
-  font-size: .65rem;
-  font-weight: 600;
-  letter-spacing: .18em;
-  color: var(--md-default-fg-color--light);
-  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.5rem;
 }
 .home-hero h1 {
-  font-size: 2.4rem;
-  font-weight: 750;
-  letter-spacing: -.04em;
-  margin: 0 0 1.2rem;
-  color: var(--md-default-fg-color);
+  margin:0 0 0.6rem;
 }
-.home-hero > p {
-  line-height: 1.9;
-  color: var(--md-default-fg-color--light);
+.home-hero p {
+  font-size:1.05rem;
+  color:#555;
 }
 
-/* 分类卡片网格 */
+/* 分割间隔，代替 ---，可自由调大小 */
+.divider-space {
+  height: 1.8rem;
+}
+
+/* 卡片网格 */
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem; /* 卡片之间间距，比原来缩小 */
+  margin: 0.5rem 0;
 }
-
-/* 卡片样式 */
-.md-typeset .home-card {
-  position: relative;
-  display: block;
-  min-height: 160px;
-  padding: 1.5rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 12px;
-  background: var(--md-default-bg-color);
-  color: var(--md-default-fg-color);
+.home-card {
+  display:block;
+  padding:1.2rem;
+  border:1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
   text-decoration: none;
-  transition: border-color .2s ease,
-              transform .2s ease,
-              box-shadow .2s ease;
+  transition: 0.2s ease;
 }
-.md-typeset .home-card:hover {
-  border-color: var(--md-default-fg-color--lighter);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .035);
+.home-card:hover {
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
-
-/* 卡片内部 */
 .home-card-icon {
-  display: block;
-  font-size: 1.5rem;
-  margin-bottom: .8rem;
-  color: var(--md-default-fg-color--light);
+  font-size:1.4rem;
+  display:block;
+  margin-bottom:0.4rem;
 }
-.md-typeset .home-card h3 {
-  font-size: 1rem;
-  font-weight: 650;
-  margin: 0 0 .5rem;
-  color: var(--md-default-fg-color);
+.home-card h3 {
+  margin:0 0 0.3rem;
+  font-size:1.1rem;
 }
-.md-typeset .home-card p {
-  font-size: .75rem;
-  line-height: 1.7;
-  margin: 0;
-  color: var(--md-default-fg-color--light);
+.home-card p {
+  margin:0 0 0.5rem;
+  color:#555;
+  font-size:0.92rem;
 }
 .home-card-arrow {
-  position: absolute;
-  right: 1.3rem;
-  top: 1.3rem;
-  font-size: 1rem;
-  color: var(--md-default-fg-color--light);
+  color: var(--md-primary-fg-color);
+  font-weight: bold;
+}
+
+/* 关于知识库底部空白 */
+.bottom-blank {
+  height: 8rem;
 }
 
 /* 手机端自动单列 */
@@ -210,4 +197,88 @@
 /* 分类之间适当留白 */
 .md-sidebar--primary .md-nav__item--nested {
   margin-bottom: .35rem;
+}
+
+/* ========== 正文标题 h1-h4 加粗｜稳重区分色 ========== */
+[data-md-color-scheme="default"] .md-typeset h1 {
+  font-weight: 750 !important;
+  color: #00796B !important; /* 原h2：深青绿 */
+  border-bottom: 1px solid #c6e8e5;
+  padding-bottom: 0.35rem;
+}
+[data-md-color-scheme="default"] .md-typeset h2 {
+  font-weight: 720 !important;
+  color: #1565C0 !important; /* 原h1：深蓝 */
+  border-bottom: 1px solid #c8def4;
+  padding-bottom: 0.25rem;
+}
+[data-md-color-scheme="default"] .md-typeset h3 {
+  font-weight: 700 !important;
+  color: #8E24AA !important; /* 更鲜亮一点的紫，区别于黑色 */
+}
+[data-md-color-scheme="default"] .md-typeset h4 {
+  font-weight: 700 !important;
+  color: #E65100 !important; /* 暗橙 */
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  font-weight: 750 !important;
+  color: #4DB6AC !important;
+  border-bottom: 1px solid #20524d;
+  padding-bottom: 0.35rem;
+}
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  font-weight: 720 !important;
+  color: #64B5F6 !important;
+  border-bottom: 1px solid #244466;
+  padding-bottom: 0.25rem;
+}
+[data-md-color-scheme="slate"] .md-typeset h3 {
+  font-weight: 700 !important;
+  color: #CE93D8 !important; /* 浅紫，深色模式很清晰 */
+}
+[data-md-color-scheme="slate"] .md-typeset h4 {
+  font-weight: 700 !important;
+  color: #FF9800 !important;
+}
+
+.md-typeset h1 {
+  margin-top: 2em !important;
+  margin-bottom: 0.8em !important;
+}
+.md-typeset h2 {
+  margin-top: 1.7em !important;
+  margin-bottom: 0.65em !important;
+}
+.md-typeset h3 {
+  margin-top: 1.4em !important;
+  margin-bottom: 0.5em !important;
+}
+.md-typeset h4 {
+  margin-top: 1.2em !important;
+  margin-bottom: 0.4em !important;
+  font-size: 1.15em !important;
+}
+
+/* 中间文档区域：左右侧边栏宽度不变，中间自适应拉伸 */
+.md-grid {
+  max-width: 1400px !important;
+}
+
+/* 右侧目录（toc）层级缩进加大 */
+.md-nav--secondary .md-nav__item {
+  padding-left: 0.2rem !important;
+}
+.md-nav--secondary .md-nav__item .md-nav__item {
+  padding-left: 0.35rem !important;
+}
+
+/* 右侧目录（TOC）加宽 */
+.md-sidebar--secondary {
+  width: 14rem !important;
+}
+
+/* 右侧目录内公式字号 */
+.md-nav--secondary .MathJax {
+  font-size: 1em !important;
 }

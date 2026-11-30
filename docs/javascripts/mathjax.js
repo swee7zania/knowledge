@@ -1,4 +1,3 @@
-/* MathJax 3 配置：支持 Typora 常用的行内及块级 LaTeX 公式 */
 window.MathJax = {
   tex: {
     inlineMath: [["$", "$"], ["\\(", "\\)"]],
@@ -6,10 +5,15 @@ window.MathJax = {
     processEscapes: true
   },
   options: {
-    ignoreHtmlClass: ".*|",
+    ignoreHtmlClass: "tex2jax_ignore|md-search-result",
     processHtmlClass: "arithmatex"
   }
 };
+
 document$.subscribe(() => {
-  MathJax.typesetPromise();
-});
+  MathJax.typesetClear();
+  MathJax.typesetPromise([
+    document.body,
+    ...document.querySelectorAll('.md-nav--secondary')
+  ]);
+})
