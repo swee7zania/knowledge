@@ -1,0 +1,5010 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A personal sanctuary of knowledge, discovery, and endless curiosity.">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../demo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>CNN与训练基础 - Zania's Athenaeum</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cnn" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-header__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zania's Athenaeum
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CNN与训练基础
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey"  aria-label="切换深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="grey"  aria-label="切换浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  深度学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
+          
+  
+  
+  高等数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-tabs__link">
+          
+  
+  
+  图像处理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/%E9%83%A8%E7%BD%B2/" class="md-tabs__link">
+          
+  
+  
+  学习资料
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-nav__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Zania's Athenaeum
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    深度学习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    深度学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN与训练基础
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN与训练基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        训练流程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积与感受野
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="卷积与感受野">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积核 Kernel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="卷积核 Kernel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积核 [1,0,-1] 的含义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        早期卷积核学到横线、竖线、斜线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共有几个卷积核？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深层卷积核能看到什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积为何适合图像？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参数量和计算量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1x1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1x1 卷积的作用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        模型加速关注什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stride-padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步幅 Stride 与 填充 Padding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="步幅 Stride 与 填充 Padding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stride" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步幅 stride
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        填充 padding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空洞卷积 dilation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        尺寸计算公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groups 与深度卷积
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Groups 与深度卷积">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么需要分组 group？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depthwise-groups-in_channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        depthwise 就是 groups = in_channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depthwise-1x1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        depthwise 要接 1x1 卷积核
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        减少多少计算量？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receptive-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        感受野 Receptive Field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="感受野 Receptive Field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        要堆多个小卷积核
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何操作感受野？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        感受野越大越好吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见网络积木
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见网络积木">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全连接层 FC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="全连接层 FC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么叫全连接？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fatten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fatten ≠ 全连接
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cnn_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CNN 最后要接全连接层
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全连接层的参数量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        池化 Pooling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="池化 Pooling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maxpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MaxPool：取最大值，突出最强响应
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avgpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AvgPool：取平均值，信息更平滑
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        池化能减少计算量，扩大感受野
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adaptiveavgpool2d1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdaptiveAvgPool2d(1)：每个通道压成一个数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-average-pooling-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全局平均池化（Global Average Pooling, GAP）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cnn-stride2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        现代 CNN 常用 stride=2 卷积替代部分池化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aliasing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        只要发生降采样，就应该考虑混叠（aliasing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何减少混叠影响？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        激活函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batchnorm-layernorm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        归一化 BatchNorm 与 LayerNorm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="归一化 BatchNorm 与 LayerNorm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        神经网络需要归一化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bn-ln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BN 和 LN 不只是 “把数据标准化”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batchnormbn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BatchNorm（批归一化，BN）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layernormln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LayerNorm（层归一化，LN）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么 BN 训练和推理时不一样？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bn-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度累积不能解决 BN 的小 batch 问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小 batch 时的替代方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#residual-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        残差连接 Residual Connection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="残差连接 Residual Connection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        普通深层网络会越来越难训练
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        残差网络更容易学习恒等映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        残差连接有助于梯度传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初始化 Initialization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="初始化 Initialization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何影响梯度传播？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么样的初始化权重是好的？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fan_in-fan_out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(fan_{in}\) 和 \(fan_{out}\) 描述神经元的连接数量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xavier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xavier 初始化：兼顾前向和反向传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaimingherelu-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaiming（He）初始化：ReLU 需要乘以 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初始化和训练过程的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forwardbackward-autograd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward、backward 与 autograd
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="forward、backward 与 autograd">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward：计算预测与损失
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="forward：计算预测与损失">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward 在计算什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么是 logits？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#softmax-logits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Softmax 把 logits 转换为概率
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crossentropyloss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CrossEntropyLoss 衡量预测误差
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bcewithlogitsloss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二分类通常使用 BCEWithLogitsLoss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forwardlossbackward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward、loss、backward 和参数更新的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward：链式法则改参数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="backward：链式法则改参数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么计算梯度就能更新模型参数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        反向传播需要链式法则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用具体数字手动计算一次反向传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pytorch-autograd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PyTorch 的 autograd 如何计算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么 autograd 能自动求导？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimizerzero_grad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        连续训练要用 optimizer.zero_grad()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么需要梯度累积？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        标准的训练步骤
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化器、学习率与权重衰减
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="优化器、学习率与权重衰减">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgdadamadamw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD、Adam、AdamW 优化器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SGD、Adam、AdamW 优化器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD：沿梯度反方向更新参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mini-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mini-batch 计算梯度不同，模型仍然能够学好
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sgd-momentum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD + Momentum：利用历史梯度形成惯性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adam：为不同参数自适应调整更新尺度
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学到这里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学到这里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学到这里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 学习率为什么影响收敛？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-warmup-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 warmup 与 scheduler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-weight-decay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 weight decay 与正则化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-batch-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Batch Size、精度与梯度稳定性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Batch Size、精度与梯度稳定性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-batch-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Batch Size 为什么影响训练？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-ampfp16bf16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 AMP、FP16、BF16
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高等数学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    高等数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高等数学基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E4%BC%98%E5%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论与优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图像处理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    图像处理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/%E9%83%A8%E7%BD%B2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        训练流程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积与感受野
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="卷积与感受野">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积核 Kernel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="卷积核 Kernel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积核 [1,0,-1] 的含义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        早期卷积核学到横线、竖线、斜线
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共有几个卷积核？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深层卷积核能看到什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积为何适合图像？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参数量和计算量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1x1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1x1 卷积的作用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        模型加速关注什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stride-padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步幅 Stride 与 填充 Padding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="步幅 Stride 与 填充 Padding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stride" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步幅 stride
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        填充 padding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        空洞卷积 dilation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        尺寸计算公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groups 与深度卷积
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Groups 与深度卷积">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么需要分组 group？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depthwise-groups-in_channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        depthwise 就是 groups = in_channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#depthwise-1x1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        depthwise 要接 1x1 卷积核
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        减少多少计算量？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receptive-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        感受野 Receptive Field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="感受野 Receptive Field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        要堆多个小卷积核
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何操作感受野？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        感受野越大越好吗？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见网络积木
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见网络积木">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全连接层 FC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="全连接层 FC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么叫全连接？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fatten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fatten ≠ 全连接
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cnn_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CNN 最后要接全连接层
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全连接层的参数量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        池化 Pooling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="池化 Pooling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maxpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MaxPool：取最大值，突出最强响应
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avgpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AvgPool：取平均值，信息更平滑
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        池化能减少计算量，扩大感受野
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adaptiveavgpool2d1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdaptiveAvgPool2d(1)：每个通道压成一个数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-average-pooling-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全局平均池化（Global Average Pooling, GAP）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cnn-stride2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        现代 CNN 常用 stride=2 卷积替代部分池化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aliasing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        只要发生降采样，就应该考虑混叠（aliasing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何减少混叠影响？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        激活函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batchnorm-layernorm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        归一化 BatchNorm 与 LayerNorm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="归一化 BatchNorm 与 LayerNorm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        神经网络需要归一化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bn-ln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BN 和 LN 不只是 “把数据标准化”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batchnormbn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BatchNorm（批归一化，BN）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layernormln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LayerNorm（层归一化，LN）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么 BN 训练和推理时不一样？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bn-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度累积不能解决 BN 的小 batch 问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小 batch 时的替代方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#residual-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        残差连接 Residual Connection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="残差连接 Residual Connection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        普通深层网络会越来越难训练
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        残差网络更容易学习恒等映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        残差连接有助于梯度传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初始化 Initialization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="初始化 Initialization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何影响梯度传播？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么样的初始化权重是好的？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fan_in-fan_out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(fan_{in}\) 和 \(fan_{out}\) 描述神经元的连接数量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xavier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Xavier 初始化：兼顾前向和反向传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaimingherelu-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaiming（He）初始化：ReLU 需要乘以 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初始化和训练过程的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forwardbackward-autograd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward、backward 与 autograd
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="forward、backward 与 autograd">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward：计算预测与损失
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="forward：计算预测与损失">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward 在计算什么？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么是 logits？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#softmax-logits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Softmax 把 logits 转换为概率
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crossentropyloss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CrossEntropyLoss 衡量预测误差
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bcewithlogitsloss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二分类通常使用 BCEWithLogitsLoss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forwardlossbackward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        forward、loss、backward 和参数更新的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        backward：链式法则改参数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="backward：链式法则改参数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么计算梯度就能更新模型参数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        反向传播需要链式法则
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用具体数字手动计算一次反向传播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pytorch-autograd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PyTorch 的 autograd 如何计算？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么 autograd 能自动求导？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimizerzero_grad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        连续训练要用 optimizer.zero_grad()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么需要梯度累积？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        标准的训练步骤
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优化器、学习率与权重衰减
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="优化器、学习率与权重衰减">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgdadamadamw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD、Adam、AdamW 优化器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SGD、Adam、AdamW 优化器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD：沿梯度反方向更新参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mini-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mini-batch 计算梯度不同，模型仍然能够学好
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sgd-momentum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGD + Momentum：利用历史梯度形成惯性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adam：为不同参数自适应调整更新尺度
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学到这里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学到这里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学到这里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 学习率为什么影响收敛？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-warmup-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 warmup 与 scheduler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-weight-decay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 weight decay 与正则化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-batch-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Batch Size、精度与梯度稳定性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Batch Size、精度与梯度稳定性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-batch-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Batch Size 为什么影响训练？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-ampfp16bf16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 AMP、FP16、BF16
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cnn">CNN 与训练基础<a class="headerlink" href="#cnn" title="Permanent link">&para;</a></h1>
+<h2 id="_1">训练流程<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>图片 + 标签
+   ↓
+数据增强 / 归一化
+   ↓
+模型前向传播（forward） → 预测 logits
+   ↓                         ↓
+   └──────── 损失函数（loss） ← 真实标签
+                              ↓
+                        反向传播（backward）
+                              ↓
+                   优化器更新参数（optimizer.step）
+                              ↓
+                         下一批数据
+</code></pre></div>
+<ul>
+<li>epoch：完整看一遍训练集。</li>
+<li>batch：一次喂给显卡的一小批样本。</li>
+<li>iteration / step：处理一个 batch 并进行一次参数更新（使用梯度累积时，多个 batch 才对应一次更新）。</li>
+<li>train set / validation set / test set：训练、调参观察、最终一次性评测的数据。验证集不能参与参数学习。</li>
+</ul>
+<hr />
+<h2 id="_2">卷积与感受野<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="kernel">卷积核 Kernel<a class="headerlink" href="#kernel" title="Permanent link">&para;</a></h3>
+<p>卷积核可以想成一个小小的观察窗。它在图片上滑动，每到一个位置就对局部像素做加权求和，输出一个数。所有位置的输出排成一张新的图，叫 <strong>特征图（feature map）</strong>。</p>
+<p>如下图，左边的矩阵是输入图像中的像素值，右边的矩阵是一个3x3 卷积核：</p>
+<div class="highlight"><pre><span></span><code>输入图像局部        3×3 kernel        一个输出值
+[1 2 0]            [1 0 -1]
+[0 1 3]      ×     [1 0 -1]      →      -1
+[2 2 1]            [1 0 -1]
+</code></pre></div>
+<p>它覆盖在图像的某一小块上，把把两个矩阵 <strong>盖在一起，对应位置相乘</strong>：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} 1&amp;2&amp;0\\ 0&amp;1&amp;3\\ 2&amp;2&amp;1 \end{bmatrix} \odot \begin{bmatrix} 1&amp;0&amp;-1\\ 1&amp;0&amp;-1\\ 1&amp;0&amp;-1 \end{bmatrix} = \begin{bmatrix} 1\times1&amp;2\times0&amp;0\times(-1)\\ 0\times1&amp;1\times0&amp;3\times(-1)\\ 2\times1&amp;2\times0&amp;1\times(-1) \end{bmatrix}
+\]</div>
+<p>然后把这 9 个结果全部加起来 <span class="arithmatex">\(1+0+0+0+0-3+2+0-1=-1\)</span>，最终这个区域经过卷积核后，输出值为 <span class="arithmatex">\(-1\)</span>。</p>
+<h4 id="10-1">卷积核 <code>[1,0,-1]</code> 的含义<a class="headerlink" href="#10-1" title="Permanent link">&para;</a></h4>
+<p>因为这个卷积核 <span class="arithmatex">\(\begin{bmatrix} 1&amp;0&amp;-1\\ 1&amp;0&amp;-1\\ 1&amp;0&amp;-1 \end{bmatrix}\)</span> 实际上是在比较 <strong>左边和右边的像素差异</strong>。中间一列完全没参与，因为它乘的是 0。如果左边像素很大、右边像素很小，结果就是很大的正数；反过来则是很大的负数；如果左右差不多，结果就接近 0。<strong>这种左右方向上的剧烈变化，通常意味着这里存在一条竖直的边缘。</strong>例如：
+<div class="highlight"><pre><span></span><code>输入图像局部       3×3 kernel          一个输出值
+[10 2 0]            [1 0 -1]
+[10 2 0]      ×     [1 0 -1]   --加总→   30
+[10 2 0]            [1 0 -1]
+</code></pre></div>
+这个结果很大，说明这里左右差异非常明显，可能有一条竖直边缘。</p>
+<h4 id="_3">早期卷积核学到横线、竖线、斜线<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p>某种像素的排列遇到这个卷积核时，会产生特别强的输出，因此该位置的卷积核就对这种特征特别敏感。可以这样简单理解：</p>
+<table>
+<thead>
+<tr>
+<th>横边检测器</th>
+<th>竖边检测器</th>
+<th>斜边检测器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\begin{bmatrix} 1&amp;1&amp;1\\ 0&amp;0&amp;0\\ -1&amp;-1&amp;-1 \end{bmatrix}\)</span></td>
+<td><span class="arithmatex">\(\begin{bmatrix} 1&amp;0&amp;-1\\ 1&amp;0&amp;-1\\ 1&amp;0&amp;-1 \end{bmatrix}\)</span></td>
+<td><span class="arithmatex">\(\begin{bmatrix} 1&amp;1&amp;0\\ 1&amp;0&amp;-1\\ 0&amp;-1&amp;-1 \end{bmatrix}\)</span></td>
+</tr>
+<tr>
+<td>比较“上面 - 下面”</td>
+<td>比较“左边 - 右边”</td>
+<td>比较“斜边”</td>
+</tr>
+</tbody>
+</table>
+<p>卷积核初期通常没有明确意义，<strong>卷积核里的数字是训练过程中学习出来的参数</strong>。卷积核会 <strong>通过反向传播</strong>  调整里面的数字，训练很多次以后，逐渐变成类似上面的 “横边/竖边/斜边检测器”。</p>
+<p>可以把整个训练过程高度简化成：</p>
+<div class="arithmatex">\[
+\boxed{ \text{看图片} \rightarrow \text{预测} \rightarrow \text{和正确答案比较} \rightarrow \text{算Loss} \rightarrow \text{反向传播} \rightarrow \text{修改卷积核参数} }
+\]</div>
+<p>这个过程重复成千上万次。</p>
+<h4 id="_4">共有几个卷积核？<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<p>有几个卷积核是 <strong>提前设置的超参数</strong>，通常是设计 CNN 的人规定的。</p>
+<p>例如规定：卷积核大小为 3x3，卷积核数量为 32。在 <code>PyTorch</code> 中：</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">out_channels</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># 第一层</span>
+</code></pre></div>
+<p>这意味着你相当于告诉神经网络：第一层，我给你 32 个 3x3 的卷积核。至于这 32 个卷积核最后分别学什么，你自己通过训练决定。</p>
+<p>第一层的每一个卷积核，严格来说是 3x3x3，因为每个卷积核都必须同时看 RGB 三个通道。它会在图片位置上分别计算 RGB 三个输出值，最后相加得到一个数。它在整张图上不断滑动，就得到一张 <strong>特征图</strong>。</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">out_channels</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># 第二层</span>
+</code></pre></div>
+<p>继续设置第二层，规定用 64 个 3x3 卷积核处理第一层产生的 32 个通道。同理，第二层的每一个卷积核实际大小是 3x3x32，从这 32 张特征图的同一个位置全部取数据，最后得到一个输出值。</p>
+<h4 id="_5">深层卷积核能看到什么？<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<p>假设 CNN 的任务是识别猫，可以把整个过程想成不断把简单特征组合成复杂特征：</p>
+<ul>
+<li>第一层主要面对原始像素，所以容易学到非常基础的局部变化，例如：横线、竖线、斜线……</li>
+<li>第二层看到的就不再只是原始 RGB 像素了，而是第一层输出的很多特征图。因此第二层可以把第一层发现的简单边缘组合起来，发现了边缘在按照某种规律重复，逐渐学习：角、弧线、圆形、条纹、斑点、毛发纹理……</li>
+<li>继续往深层，这些特征又可以继续组合，学习出：眼睛、耳朵、鼻子……</li>
+</ul>
+<p>至于每一层到底学习什么，是训练通过反向传播自己形成的。而且真实网络里的一个神经元/通道未必能被解释成这个就是猫耳朵检测器。“线条 → 纹理 → 部件 → 物体” 只是非常方便理解的整体直觉。</p>
+<h4 id="_6">卷积为何适合图像？<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<p>三个关键词：<strong>局部连接、权重共享、平移等变性</strong>，它们都来自图像本身的特点。</p>
+<ul>
+<li>局部连接：看一个像素时，附近的像素最重要。为了判断某个地方是不是一条边，我们其实没必要同时观察整张图片。图像具有很强的局部性，一个像素与它附近的像素通常关系更加直接。边缘、角、纹理等视觉特征首先都是局部产生的。</li>
+<li>权重共享：同一个卷积核到处使用，假设我们已经有一个卷积核特别擅长检测竖边，图片左上角的竖边能检测，卷积核移动到图片右下角，出现的竖边同样能检测。对比全连接层，每个神经元都有参数。但 3x3 的卷积核只用 9 个参数，就可以在图片的任何地方使用，这就是权重共享。</li>
+<li>平移等变性：虽然目标位置变量，但特征不变。假如图片中的目标向右移动了，卷积核扫描后，特征图上的响应位置也向右移动了。因此 <strong>卷积是平移等变性</strong>。CNN 再配合其它机制，例如池化，最终的分类结果就是平移不变的。</li>
+</ul>
+<h4 id="_7">参数量和计算量<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<p><strong>参数量 <strong>表示模型需要学习和保存多少个权重；</strong>计算量 MACs</strong> 表示处理一张图片时，这些权重总共要被使用多少次。</p>
+<ul>
+<li>
+<p>不含偏置 bias 时，普通卷积参数量为：</p>
+<div class="arithmatex">\[
+Parameters= C_{out}\times\frac{C_{in}}{groups}\times K_h\times K_w
+\]</div>
+<p>其中 <span class="arithmatex">\(C_{in}\)</span> 是输入通道数，<span class="arithmatex">\(C_{out}\)</span> 是输出通道数，<span class="arithmatex">\(K_h,K_w\)</span> 是卷积核的高和宽，<code>groups</code> 可以理解成把通道分成几组分别卷积，普通卷积通常取 1。所以初学阶段直接看成：</p>
+<div class="arithmatex">\[
+Parameters=C_{out}\times C_{in}\times K_h\times K_w
+\]</div>
+<p>假设输入一张灰度图片，只有一个灰度通道 224x224x1，现在使用一个 3x3 卷积核并希望这一层学习 64 种不同特征，那么共有 64x1x3x3=576 个参数量。如果输入是 RGB 图片 224x224x3，卷积要给三个通道都看完，就是 64x3x3x3=1728 个参数量。</p>
+</li>
+<li>
+<p>计算量 MAC（Multiply-Accumulate）可以粗略理解成 <strong>1MAC≈一次乘加</strong>。每次卷积都要经过一次计算，公式为：</p>
+<div class="arithmatex">\[
+MACs\approx(H_{out}W_{out})\times C_{out}C_{in}K_hK_w
+\]</div>
+<p>高分辨率的早期层往往最耗算力，一张图一般会下采样：224x224 -&gt; 112x112 -&gt; 56x56 -&gt; 28x28。计算的 <span class="arithmatex">\(H_{out}W_{out}\)</span> 也会慢慢减小：50176 -&gt; 12544 - &gt; 3136 -&gt; 784。</p>
+<p>可以看到，分辨率降低 <span class="arithmatex">\(\frac{1}{n}\)</span>，空间位置直接减小 <span class="arithmatex">\(\frac{1}{n^2}\)</span>​。因此早期层虽然可能通道数没有后面那么多，但是 <span class="arithmatex">\(H\times W\)</span> 非常大，卷积核需要在大量位置上反复计算，这也是为什么很多 CNN 会比较早地进行下采样。</p>
+</li>
+</ul>
+<h4 id="1x1">1x1 卷积的作用<a class="headerlink" href="#1x1" title="Permanent link">&para;</a></h4>
+<p>假设某个像素位置上有 4 个通道 <span class="arithmatex">\([x_1,x_2,x_3,x_4]\)</span>​，一个 1x1 卷积可以学习：</p>
+<div class="arithmatex">\[
+y=w_1x_1+w_2x_2+w_3x_3+w_4x_4
+\]</div>
+<p>也就是 <strong>把不同通道的信息进行加权组合</strong>。所以 1x1 卷积虽然不观察周围像素，但非常擅长 <strong>混合通道信息、增加通道、减少通道</strong>。因此 1×1 卷积虽没有空间窗口，却可能因通道数大而非常昂贵。</p>
+<p>例如 4 个通道的图 56x56x512，通过 1x1 卷积变成 56x56x128。空间尺寸完全没变，但通道大幅减少。这也是很多现代 CNN 中 1x1 卷积非常重要的原因。</p>
+<h4 id="_8">模型加速关注什么？<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p>假设模型 A 有 5M 参数，模型 B 有 10M 参数，不能直接说 “A 参数只有一半，所以 A 运行速度一定是 B 的两倍”，这是错误的。</p>
+<p>因为真正运行一个 CNN，要考虑至少几个东西：<strong>参数量、MACs、实际延迟、显存/内存访问</strong>。它们分别回答不同问题：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>主要回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数量 Parameters</td>
+<td>模型有多少需要学习/保存的权重？</td>
+</tr>
+<tr>
+<td>MACs</td>
+<td>理论上需要做多少乘加计算？</td>
+</tr>
+<tr>
+<td>实际延迟 Latency</td>
+<td>在这台 GPU/CPU/手机上实际跑一次需要多久？</td>
+</tr>
+<tr>
+<td>内存/显存访问</td>
+<td>数据搬来搬去的成本有多高？</td>
+</tr>
+</tbody>
+</table>
+<p>例如一个网络 MACs 很低，但是计算过程中频繁读写显存，可能大量时间不是花在乘法上，而是在等数据。同样也有可能一个模型只有很少的参数，但这些参数在巨大的特征图上被反复使用很多次，于是计算量仍然很大。</p>
+<h3 id="stride-padding">步幅 Stride 与 填充 Padding<a class="headerlink" href="#stride-padding" title="Permanent link">&para;</a></h3>
+<p>卷积核像一个小窗口，在图片上从左到右、从上到下滑动。 stride 决定每次走几步，padding 决定图片四周要不要先加一圈：</p>
+<h4 id="stride">步幅 stride<a class="headerlink" href="#stride" title="Permanent link">&para;</a></h4>
+<p>步幅指的是 <strong>卷积窗口每次移动几格</strong>，如果 stride=1 就是每次移动一格，如果是 5x5 的图，输出特征图就是 3x3：
+$$
+5\times5 \xrightarrow{3\times3,\ stride=1} \boxed{3\times3}
+$$
+如果改成 stride=2，那卷积每次会移动两格，把特征图的宽高大约减半。所以 <strong>stride 越大，卷积核停留的位置越少</strong>。这就是为什么 stride=2 经常用来降采样。</p>
+<h4 id="padding">填充 padding<a class="headerlink" href="#padding" title="Permanent link">&para;</a></h4>
+<p>填充是 <strong>在图像边缘补零</strong>，每做一次卷积图片都变小了，如果连续做很多次，很快就没了，所以我们可以在原图周围补一圈 0。假设 padding=1：</p>
+<div class="arithmatex">\[
+\begin{array}{c}
+\begin{bmatrix} 1&amp;2&amp;3&amp;4&amp;5\\ 6&amp;7&amp;8&amp;9&amp;10\\ 11&amp;12&amp;13&amp;14&amp;15\\ 16&amp;17&amp;18&amp;19&amp;20\\ 21&amp;22&amp;23&amp;24&amp;25 \end{bmatrix}
+\quad \overset{\text{padding=1}}{\Longrightarrow} \quad
+\begin{bmatrix} 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\ 0&amp;1&amp;2&amp;3&amp;4&amp;5&amp;0\\ 0&amp;6&amp;7&amp;8&amp;9&amp;10&amp;0\\ 0&amp;11&amp;12&amp;13&amp;14&amp;15&amp;0\\ 0&amp;16&amp;17&amp;18&amp;19&amp;20&amp;0\\ 0&amp;21&amp;22&amp;23&amp;24&amp;25&amp;0\\ 0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0 \end{bmatrix}
+\end{array}
+\]</div>
+<p>也就是上下左右各补 1 格，所以总尺寸增加 2：</p>
+<div class="arithmatex">\[
+5\times5 \longrightarrow 7\times7
+\]</div>
+<p>然后再用 3x3 卷积核扫描这个 7x7，输出又变成 5x5，图片宽高不变。在 <code>PyTorch</code> 中：</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>padding 不只是为了保持尺寸</strong>，假设没有 padding，一个 3x3 卷积核扫描 5x5 图片时（如上图）左上角的数字 1 只能参与一次卷积，因为只有卷积核位于左上角的时候能覆盖到它。但是中间的 13 能参与很多次卷积，因为卷积核从不同位置都可能覆盖它。</p>
+<p>所以 <strong>边缘像素参与次数少，中央像素参与次数多</strong>。这意味着如果不 padding，随着网络越来越深，图像边缘的信息会更快受到削弱。加入 padding 后，原图最边缘的像素也能够处在更多卷积窗口中。</p>
+<p>所以 padding 有两个重要作用：</p>
+<ul>
+<li>控制/保持特征图尺寸</li>
+<li>让边缘信息得到更充分处理</li>
+</ul>
+<h4 id="dilation">空洞卷积 dilation<a class="headerlink" href="#dilation" title="Permanent link">&para;</a></h4>
+<p>空洞卷积就是 <strong>在卷积核元素间插入间隔</strong>，dilation 也叫空洞率/膨胀率。普通 3x3 卷积通常 d=1，看的是相邻位置；如果 d=2 则卷积核的采样位置之间隔一个位置：</p>
+<div class="highlight"><pre><span></span><code>d=1 相邻位置     d=2 隔一个位置
+                 ● ○ ● ○ ● 
+ ● ● ●           ○ ○ ○ ○ ○
+ ● ● ●           ● ○ ● ○ ● 
+ ● ● ●           ○ ○ ○ ○ ○
+                 ● ○ ● ○ ● 
+</code></pre></div>
+<p>其中 ● 是真正参与计算的位置，○ 是跳过去的位置。它仍然只有 3x3=9 个参数，但它实际覆盖的范围已经相当于 5x5 了。因为有效卷积核大小：</p>
+<div class="arithmatex">\[
+k_{\text{effective}}=d(k-1)+1=2(3-1)+1=5
+\]</div>
+<p>因此，dilation 的核心作用就是 <strong>不明显增加参数量，却让卷积看到更大的范围</strong>，但连续堆叠不当可能出现栅格效应，基础分类网络通常不必急着使用。</p>
+<h4 id="_9">尺寸计算公式<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<p>二维输出尺寸的常用公式：</p>
+<div class="arithmatex">\[
+out= \left\lfloor \frac{ in+2p-d(k-1)-1 }{s} +1 \right\rfloor
+\]</div>
+<p>其中：in 为输入尺寸，k 为卷积核尺寸，p 为 padding，s 为 stride，d 为 dilation，公式 <span class="arithmatex">\(\lfloor x\rfloor\)</span> 表示向下取整。为什么卷积需要向下取整？因为卷积核必须完整地放到允许的位置上。如果计算得出 3.5，只能取 3 个完整位置，剩下不够卷积核完整移动一步的部分就不能产生新的输出位置。</p>
+<p>这几个参数不要孤立地背，可以把它们理解成控制卷积窗口的四件事情：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>你可以理解成</th>
+<th>主要影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kernel_size</code></td>
+<td>窗口本身多大</td>
+<td>一次看多大范围</td>
+</tr>
+<tr>
+<td><code>stride</code></td>
+<td>每次走几格</td>
+<td>输出尺寸、计算量、降采样</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>四周补几格</td>
+<td>输出尺寸、边缘处理</td>
+</tr>
+<tr>
+<td><code>dilation</code></td>
+<td>窗口内部隔多远取一个点</td>
+<td>有效感受范围</td>
+</tr>
+</tbody>
+</table>
+<p>例如 in=5, k=3, p=1, s=1, d=1，代入公式得 <span class="arithmatex">\(out=\frac{5+2-(3-1)-1}{1}+1=5\)</span>，完全符合刚才手工滑动得到的结果。</p>
+<h3 id="groups">Groups 与深度卷积<a class="headerlink" href="#groups" title="Permanent link">&para;</a></h3>
+<p>假设上一层给我们的特征图是 HxWx64，则现在共 64 张特征图。可以粗略理解为不同通道记录了网络之前提取出来的不同信息，例如某些通道对竖边敏感，某些对斜边敏感，某些对纹理敏感等等。<strong>普通卷积</strong> 一次要做了两件事情：<strong>空间特征提取 + 通道信息融合，表达强但昂贵</strong>。</p>
+<h4 id="group">为什么需要分组 group？<a class="headerlink" href="#group" title="Permanent link">&para;</a></h4>
+<p>groups 本质上就是 <strong>限制不同通道之间谁可以和谁连接</strong>。例如，groups=2 就是别让所有 64 个输入通道全部混在一起算，把它们分成两组：</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<p>这个例子中，通道数从 64 -&gt; 128，且分成了两组，可以想成：
+$$
+\boxed{ X_1,\ldots,X_{32}  \longrightarrow  Y_1,\ldots,Y_{64} }
+\neq
+\boxed{ X_{33},\ldots,X_{64} \longrightarrow Y_{65},\ldots,Y_{128} }
+$$
+两组之间互相不连接，所以原来每个输出通道需要看 64 个通道，现在只需要看 32 个。参数量就从 128x64x3x3 变成 128x32x3x3，直接减少一半。</p>
+<h4 id="depthwise-groups-in_channels">depthwise 就是 groups = in_channels<a class="headerlink" href="#depthwise-groups-in_channels" title="Permanent link">&para;</a></h4>
+<p>深度卷积（depthwise convolution）是深度可分离卷积（depthwise separable conv）的第一步，给每个输入通道单独配一个卷积核，只在这个通道内部做空间卷积，<strong>通道之间互不通信</strong>。</p>
+<p>当 <span class="arithmatex">\(C_{in}\)</span>= group 时，即 <strong>每个输出通道只看一个输入通道</strong>。于是每个通道自己卷自己的：</p>
+<div class="highlight"><pre><span></span><code><span class="n">depthwise</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
+</code></pre></div>
+<p>这里 <span class="arithmatex">\(C_{in}\)</span> = group = 64，每个输入通道只需要一个自己的 3x3 卷积核，参数量直线下降。</p>
+<p><strong>Depthwise 最大的问题是没有跨通道信息融合</strong>，普通卷积产生一个新的通道时，都会融合所有输入通道。现在相当于 64 个专家分别关在 64 个房间里，各自处理自己的信息，虽然速度快了但没有交流，所以还需要让他们 “开一次会”。这个会议就是 1x1 Pointwise Convolution。</p>
+<h4 id="depthwise-1x1">depthwise 要接 1x1 卷积核<a class="headerlink" href="#depthwise-1x1" title="Permanent link">&para;</a></h4>
+<p>一个 1x1 卷积虽然空间上只看一个位置，但是它可以同时读取全部通道。假设某个空间位置有 64 个通道，用上 1x1 卷积核，不同通道重新融合了：</p>
+<div class="highlight"><pre><span></span><code><span class="n">depthwise</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
+<span class="n">pointwise</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p>普通卷积的一个卷积核要同时扫所有输入通道，一边提取空间特征、一边融合通道。而 <code>depthwise + 1x1 Pointwise Convolution</code> 把它拆成了两步：</p>
+<ul>
+<li>第一步：64 个通道自己处理空间信息</li>
+<li>第二步：把 64 个通道重新混合成 128 个通道</li>
+</ul>
+<p>这就是 <strong>深度可分离卷积（depthwise separable conv）</strong>在 depthwise 后接了一个 1x1 逐点卷积，组合成 <strong>depthwise + 1x1 Pointwise Convolution</strong>。可理解为：</p>
+<div class="arithmatex">\[
+\underbrace{\text{Depthwise }3\times3}_{\text{负责空间信息}} + \underbrace{\text{Pointwise }1\times1}_{\text{负责通道信息}}
+\]</div>
+<h4 id="_10">减少多少计算量？<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
+<p>继续假设 <span class="arithmatex">\(C_{in}=64,C_{out}=128,K=3\)</span>，普通卷积参数量：</p>
+<div class="arithmatex">\[
+3^2\times64\times128=9\times8192=73728
+\]</div>
+<p>现在换成深度可分离卷积：</p>
+<div class="arithmatex">\[
+\text{Depthwise：}3^2\times64=576\\
+\text{Pointwise：}1^2\times64\times128 = 8192
+\]</div>
+<p>合起来：</p>
+<div class="arithmatex">\[
+576+8192 =8768
+\]</div>
+<p>对比二者，深度可分离卷积的参数量减少了约 <strong>88.1%</strong>，如果输入输出的空间尺寸相同，MACs 的比例也基本是这个比例。</p>
+<p>这套 <code>depthwise 3×3 + pointwise 1×1</code> 是 <code>MobileNet</code> 高效的关键：<strong>空间特征提取和通道混合被拆开，明显减少计算量，同时保留足够的特征提取能力，适合边缘设备或显存紧张的场景</strong>。</p>
+<h3 id="receptive-field">感受野 Receptive Field<a class="headerlink" href="#receptive-field" title="Permanent link">&para;</a></h3>
+<p>感受野（Receptive Field，RF）指的是 <strong>某个特征图位置最终能看到原图的范围</strong>，它回答：深层某一个位置的特征，究竟受原图多大范围的像素影响？这个范围就是感受野。</p>
+<p><strong>CNN 必须让感受野越来越大</strong>，随着网络加深，才能提取到更完整的物体信息，越往后，感受野通常越大。例如，第一层是 3x3，第二层也是 3x3，两层卷积就看到了 5x5 的图像信息。因为第二层看的不是原图，而是第一层的输出。</p>
+<h4 id="_11">要堆多个小卷积核<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
+<p><strong>卷积核第一层看原图，后面每层看的都是上一层的输出</strong>。原图上的每个位置只对应自己 1 个像素，即 RF=1。经过第一个 3x3 每个位置就对应 3 个像素了，再经过一层 3x3 则对应 5 个像素。所以：</p>
+<div class="arithmatex">\[
+RF=1\xrightarrow{3\times3}3\xrightarrow{3\times3}5\xrightarrow{3\times3}7
+\]</div>
+<p>也就是说，在全部 stride=1 的情况下，每增加一个 3x3 卷积，感受野的边长增加2。所以三个 3x3 卷积之后，一个深层位置已经可以受到原图 7x7 的范围了。</p>
+<p>那为什么不直接用一个7x7 卷积呢？假设输入输出通道都为 C，一个 7x7 普通卷积的参数量为 <span class="arithmatex">\(7\times7\times C\times C = 49C^2\)</span>，而三个 3x3 卷积为 <span class="arithmatex">\(3\times (3\times3\times C\times C)=27C^2\)</span>。所以多层卷积叠加比单层卷积参数更少。</p>
+<p>更重要的是，如果每层卷积后都有 ReLU：</p>
+<div class="arithmatex">\[
+Conv\rightarrow ReLU\rightarrow Conv\rightarrow ReLU\rightarrow Conv\rightarrow ReLU
+\]</div>
+<p>那么三个 3x3 中间有更多非线性变换，而一个 7x7 只有一次。因此，在通道配置相同等条件下，堆多个小卷积核可以同时获得 <strong>较大的感受野 + 更多非线性 + 通常更少参数</strong>。这也是经典 CNN 经常使用大量 3x3 卷积的重要原因之一。</p>
+<p>不过这不是说大卷积核一定不好。现代网络中也有重新使用较大卷积核的设计，因为大核可以更直接地获取大范围上下文，特别是配合 depthwise convolution 时，大核的计算成本也可以控制下来。</p>
+<h4 id="_12">如何操作感受野？<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<p>如果这个输出位置需要同时读取周围多个空间位置，RF 会增大；如果它只是对当前位置做通道混合或数值变换，RF 基本不变。常见操作基本不会把已经形成的理论感受野重新缩小。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>感受野</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k &gt;1 的普通卷积</td>
+<td>增大</td>
+<td>一个输出同时看周围多个位置</td>
+</tr>
+<tr>
+<td>多层卷积堆叠</td>
+<td>增大</td>
+<td>后一层又组合前一层多个位置</td>
+</tr>
+<tr>
+<td>stride &gt;1</td>
+<td>增大</td>
+<td>下采样后相邻特征对应原图距离变大</td>
+</tr>
+<tr>
+<td>dilation &gt;1</td>
+<td>增大</td>
+<td>参数不增加很多，但采样范围拉开</td>
+</tr>
+<tr>
+<td>Pooling</td>
+<td>增大</td>
+<td>一个池化值来自一个局部区域</td>
+</tr>
+<tr>
+<td>1x1 卷积，stride=1</td>
+<td>不变</td>
+<td>只融合当前位置的通道，不看邻居</td>
+</tr>
+<tr>
+<td>ReLU / GELU 等激活</td>
+<td>不变</td>
+<td>每个位置独立做数值变换</td>
+</tr>
+<tr>
+<td>BatchNorm</td>
+<td>不变</td>
+<td>不把空间邻居混合起来</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>不变</td>
+<td>只是随机屏蔽部分值</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>不变</td>
+<td>主要改变边界和输出尺寸</td>
+</tr>
+<tr>
+<td>通道增加 / 减少</td>
+<td>不变</td>
+<td>改的是通道，不是空间观察范围</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_13">感受野越大越好吗？<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<p>假设我们计算得到 RF=31，也就是说理论上 31x31 区域里的所有输入像素，都有路径能够影响这个深层特征。但这不代表这 31x31里面每一个像素的影响力都一样。实际训练好的神经网络通常表现为 <strong>中心区域影响更强，靠近理论感受野边缘的影响更弱</strong>。因此可以区分：</p>
+<ul>
+<li>
+<p>理论感受野：根据网络结构计算，理论上哪些输入像素能够影响这个神经元。</p>
+</li>
+<li>
+<p>有效感受野：实际情况下，哪些区域对这个神经元的输出影响最大。</p>
+</li>
+</ul>
+<p>目标检测、分割特别关心感受野，同时也需要 “局部细节 + 全局上下文”。例如一个汽车目标是 100x100，但最后深层特征的 RF 只有 7x7，显然它很难识别到这是汽车，因此 RF 要足够看到目标。</p>
+<p>大感受野有助于理解上下文，但也 <strong>不能说 RF 越大越好</strong>，过早 / 过强下采样会损失小目标和精细定位信息。例如做语义分割，既希望模型看到附近非常精细的边缘，又希望它看到足够大的区域。所以现代视觉网络经常需要进行 <strong>多尺度特征融合</strong>，浅层提供高分辨率细节，深层提供大感受野和高级语义。</p>
+<hr />
+<h2 id="_14">常见网络积木<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<h3 id="fc">全连接层 FC<a class="headerlink" href="#fc" title="Permanent link">&para;</a></h3>
+<p>全连接层（Fully Connected Layer，FC）可以理解为：卷积层负责提取特征，全连接层负责 <strong>把这些特征综合起来做判断</strong>。在 PyTorch 里，全连接层就是：</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="p">,</span> <span class="n">out_features</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="_15">什么叫全连接？<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<p>所谓全连接，就是<strong>每一个输出神经元都连接所有输入</strong>。</p>
+<p>假设上一层只有 4 个输入 <span class="arithmatex">\(x= \begin{bmatrix} x_1\\ x_2\\ x_3\\ x_4 \end{bmatrix}\)</span>，全连接层有 3 个输出 <span class="arithmatex">\(y_1,y_2,y_3\)</span>，因此：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+y_1 &amp;= w_{11}x_1+w_{12}x_2+w_{13}x_3+w_{14}x_4+b_1\\
+y_2 &amp;= w_{21}x_1+w_{22}x_2+w_{23}x_3+w_{24}x_4+b_2\\
+y_3 &amp;= w_{31}x_1+w_{32}x_2+w_{33}x_3+w_{34}x_4+b_3
+\end{aligned}
+\]</div>
+<p>写成矩阵就是：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} y_1\\ y_2\\ y_3 \end{bmatrix} = \begin{bmatrix} w_{11}&amp;w_{12}&amp;w_{13}&amp;w_{14}\\ w_{21}&amp;w_{22}&amp;w_{23}&amp;w_{24}\\ w_{31}&amp;w_{32}&amp;w_{33}&amp;w_{34} \end{bmatrix} \begin{bmatrix} x_1\\ x_2\\ x_3\\ x_4 \end{bmatrix} + \begin{bmatrix} b_1\\ b_2\\ b_3 \end{bmatrix}
+\]</div>
+<p>这就是全连接层，没有卷积窗口，没有 kernel 在图片上滑动。它就是把所有输入数字按照不同权重进行加权组合。本质上就是一个非常普通的线性变换：</p>
+<div class="arithmatex">\[
+y=Wx+b
+\]</div>
+<h4 id="fatten">Fatten ≠ 全连接<a class="headerlink" href="#fatten" title="Permanent link">&para;</a></h4>
+<p>Fatten 本质是 reshape 操作，把多维张量摊平成一维向量，<strong>没有可训练参数</strong>，只是改变排布。例如输入图 <span class="arithmatex">\(\begin{bmatrix} 1&amp;2 \\ 3&amp;4 \end{bmatrix}\)</span>，Flatten 之后得到 <span class="arithmatex">\([1, 2, 3, 4]\)</span>，数字完全没变，只是拉直。</p>
+<p>早期 CNN 中，Flatten 相当于全连接层的 “前置准备”，FC 要求输入是向量，所以配合 Flatten 使用：</p>
+<div class="highlight"><pre><span></span><code><span class="n">Flatten</span><span class="p">()</span>
+<span class="n">Linear</span><span class="p">(</span><span class="mi">25088</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+</code></pre></div>
+<p>但后续全局平均池化（GAP）替代了 Flatten 接入 FC。</p>
+<h4 id="cnn_1">CNN 最后要接全连接层<a class="headerlink" href="#cnn_1" title="Permanent link">&para;</a></h4>
+<p>卷积层的特点是 “局部连接+权重共享”，同一个 kernel 可以拿到整张图片上反复使用，所以卷积特别适合提取空间局部特征。而全连接层没有 “附近” 这个概念。如果输入有 1000 个特征，那么一个输出神经元就可以同时使用这 1000 个特征。所以它更适合 <strong>综合已有特征进行最终决策</strong>。</p>
+<p>假如有一个三分类任务，CNN 经过多个步骤已经提取出了高级特征，维度为 1x1x512。最后：</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+<p>得到 <span class="arithmatex">\(z_{\text{cat}},z_{\text{dog}},z_{\text{car}}\)</span>，这三个数字叫 <strong>logits</strong>，可以理解为模型对三个类别给出的 <strong>原始分类分数</strong>。全连接层学习的就是 <strong>不同特征应该以什么权重组合，才能完成最终任务</strong>。例如三个分数为 7.2, 1.3, -2.1，最大的 7.2 对应 cat，于是模型预测为 cat。</p>
+<p>完整流程就是：</p>
+<div class="arithmatex">\[
+\text{Image} \rightarrow \text{CNN提取特征} \rightarrow \text{Global Average Pooling} \rightarrow \text{FC分类} \rightarrow \text{logits}
+\]</div>
+<h4 id="_16">全连接层的参数量<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h4>
+<p>全连接层有权重和偏置，一般公式为：</p>
+<div class="arithmatex">\[
+Parameters = N_{in}N_{out}+N_{out}
+\]</div>
+<p>例如一个全连接层 <code>nn.Linear(512, 1000)</code>，则权重为 512x1000，偏置为 1000，所以总参数：</p>
+<div class="arithmatex">\[
+512\times1000+1000 = 513000
+\]</div>
+<p>所以早期 CNN 的全连接层特别贵，经常占据大量参数的原因。因此经典 CNN 标配是 <strong>池化 + 全连接</strong>，把特征图长宽缩小，展平成一维向量，再接全连接做分类。</p>
+<h3 id="pooling">池化 Pooling<a class="headerlink" href="#pooling" title="Permanent link">&para;</a></h3>
+<p>池化（Pooling）和卷积一样会在空间上滑动窗口，<strong>在局部窗口取一个代表值</strong>，通常没有需要学习的权重。</p>
+<h4 id="maxpool">MaxPool：取最大值，突出最强响应<a class="headerlink" href="#maxpool" title="Permanent link">&para;</a></h4>
+<p>假设有一个 4x4 特征图，使用 2x2, stride=2 的 MaxPool，在 PyTorch 表示：</p>
+<div class="highlight"><pre><span></span><code><span class="n">pool</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MaxPool2d</span><span class="p">(</span><span class="n">kernel_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<p>变化如下：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} 1&amp;3&amp;2&amp;0\\ 4&amp;6&amp;5&amp;1\\ 2&amp;1&amp;7&amp;3\\ 0&amp;2&amp;8&amp;4 \end{bmatrix} \quad \xrightarrow{\text{MaxPool }2\times2,s=2} \quad \begin{bmatrix} 6&amp;5\\ 2&amp;8 \end{bmatrix}
+\]</div>
+<p>左上角 <span class="arithmatex">\(\begin{bmatrix} 1&amp;3\\ 4&amp;6 \end{bmatrix}\)</span> 的最大值是 6，右上角 <span class="arithmatex">\(\begin{bmatrix} 2&amp;0\\ 5&amp;1 \end{bmatrix}\)</span> 的最大值是 5，左下角 <span class="arithmatex">\(\begin{bmatrix} 2&amp;1\\ 0&amp;2 \end{bmatrix}\)</span> 的最大值是 2，右下角 <span class="arithmatex">\(\begin{bmatrix} 7&amp;3\\ 8&amp;4 \end{bmatrix}\)</span> 的最大值是 8。所以最终得到 <span class="arithmatex">\(\begin{bmatrix} 6&amp;5\\ 2&amp;8 \end{bmatrix}\)</span>。<strong>特征图大小压缩，空间尺寸减半</strong>。</p>
+<p>如果这个通道专门对竖边敏感，那么一个区域里只要某处出现很强的竖边响应，MaxPool 就会把这个强响应保留下来，所以它会带来一定的局部位置鲁棒性。</p>
+<p>但要注意，这并不意味着 MaxPool 让整个网络天然获得完全的平移不变性。它只是让网络对 <strong>小范围的位置变化不那么敏感</strong>。</p>
+<h4 id="avgpool">AvgPool：取平均值，信息更平滑<a class="headerlink" href="#avgpool" title="Permanent link">&para;</a></h4>
+<p>AvgPool 做的是：</p>
+<div class="arithmatex">\[
+y=\frac{1}{n}\sum_i x_i
+\]</div>
+<p>例如 <span class="arithmatex">\(\begin{bmatrix} 1&amp;3\\ 5&amp;7 \end{bmatrix}\)</span> 取平均 <span class="arithmatex">\(\frac{1+3+5+7}{4}=4\)</span>，所以 AvgPool 后保留的值为 4，而 MaxPool 会保留 7。因此 AvgPool 的结果通常更平滑，不会只依赖某一个极端大值。</p>
+<h4 id="_17">池化能减少计算量，扩大感受野<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h4>
+<p>在 CNN 中，池化的 stride 最常见是设置为 2，因为池化最常见的任务就是进行约 2x 下采样：</p>
+<div class="arithmatex">\[
+224\times224 \rightarrow112\times112 \rightarrow56\times56 \rightarrow28\times28
+\]</div>
+<p>这是一种计算效率、信息保留和网络层级设计之间比较实用的折中，温和不激进。</p>
+<p>前面例子均使用 2x2, stride=2 的池化，一个 4x4 的特征图会压缩为 2x2。通道数不变，但空间位置数量直接减少 <span class="arithmatex">\(\frac{1}{4}\)</span>。如果后面接一个普通卷积，那么 H 和 W 各减半之后，根据 <span class="arithmatex">\(MACs\approx HWC_{in}C_{out}K^2\)</span> 公式计算，后续卷积的空间计算量也直接减少约 <span class="arithmatex">\(\frac{1}{4}\)</span>。</p>
+<p>所以池化不仅是在做 <strong>特征汇总</strong>，也是经典 CNN <strong>控制计算成本</strong> 的重要手段。</p>
+<h4 id="adaptiveavgpool2d1"><code>AdaptiveAvgPool2d(1)</code>：每个通道压成一个数<a class="headerlink" href="#adaptiveavgpool2d1" title="Permanent link">&para;</a></h4>
+<p>这个操作非常常见，这是 <strong>全局平均池化</strong> 的典型形式，在 PyTorch 中：</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">AdaptiveAvgPool2d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p>假设输入 HxWx512，它会把每一个通道的整张 HxW 特征图求平均。所以：</p>
+<div class="arithmatex">\[
+H\times W\times512\xrightarrow{} 1\times1\times512
+\]</div>
+<p>也就是每个通道只留下一个数字，相当于 <strong>把每张特征图压缩成一个全局统计量</strong>。不管输入空间尺寸是多少，都会压缩为 1x1 且通道不变，这就是为什么名字叫 adaptive 适应的。</p>
+<p><code>nn.AdaptiveAvgPool2d()</code> 中的数字表达的是 <strong>最终输出的空间尺寸</strong>，例如设置为 3 则是将 HxW 压缩为 3x3。当然也可以设置 <code>nn.AdaptiveAvgPool2d((3, 5))</code>，意思是将 HxW 压缩为 3x5。</p>
+<h4 id="global-average-pooling-gap">全局平均池化（Global Average Pooling, GAP）<a class="headerlink" href="#global-average-pooling-gap" title="Permanent link">&para;</a></h4>
+<p>全局平均池化就是 <strong>对每一个通道，把这个通道整张特征图 H×W 所有像素求平均，输出一个值</strong>。因此，当 <code>nn.AdaptiveAvgPool2d()</code> 数字设置为 1 时，刚好把整个空间维度压缩掉，因此构成全局平均池化。它的提出是用来 <strong>替代全连接层（Fully Connected, FC）</strong>，解决大 FC 容易过拟合的问题。</p>
+<p>早期 CNN 经常把最后的特征图直接 flatten，例如 7x7x512 先全展开为 25088，然后接全连接层。假设接 1000 个神经元，参数量大约为：</p>
+<div class="arithmatex">\[
+7\times7\times512=25088\;,\;\;25088\times1000\approx 25\text{ million}
+\]</div>
+<p>如果先做 GAP 就变成 1x1x512，再接 1000 个神经元，只有：</p>
+<div class="arithmatex">\[
+512\times1000 = 512,000
+\]</div>
+<p>参数量大幅度下降，模型容量变小，更不容易过拟合。计算量、显存占用更低，训练更快。</p>
+<p><code>AdaptiveAvgPool2d(1)</code> 只是实现全局平均池化的一种方法，它的方便之处在于 <strong>不用提前知道 H 和 W</strong>。例如，已知输入为 7x7，那么 <code>nn.AvgPool2d(kernel_size=7)</code> 同样可以实现全局平均池化，甚至直接通过数学计算 <code>x.mean(dim=(2, 3), keepdim=True)</code> 也可以实现。</p>
+<p>为什么分类网络最后喜欢全局平均池化？因为分类网络最终通常更关心 “某种特征是否整体存在”，而不是它精确出现在第几个像素位置。因此 Global Average Pooling 降低了分类头对目标精确空间位置的依赖，无论特征出现在哪个位置，只要该通道整体激活程度接近，平均之后结果也比较接近。</p>
+<h4 id="cnn-stride2">现代 CNN 常用 stride=2 卷积替代部分池化<a class="headerlink" href="#cnn-stride2" title="Permanent link">&para;</a></h4>
+<p>传统使用 Pooling 方法：</p>
+<div class="arithmatex">\[
+Conv \rightarrow ReLU \rightarrow MaxPool
+\]</div>
+<p>现代网络经常直接用 3x3 卷积配合 stride=2 来完成，两者都能下采样，但是有本质区别。</p>
+<p>Pooling 会使用固定规则 MaxPool / AvgPool / AdaptiveAvgPool2d，这些规则就是这样规定的，不是训练出来的。而直接用 convolution 有权重，这些 <strong>权重可以通过反向传播学习</strong>，而不仅仅是机械地按照规则取最大值或平均值。</p>
+<p>二者都是下采样，因此都会出现 <strong>下采样信息丢失</strong>。所以检测小目标时经常强调不要过早丢掉高分辨率特征，这也是多尺度特征结构存在的重要原因之一。</p>
+<h4 id="aliasing">只要发生降采样，就应该考虑混叠（aliasing）<a class="headerlink" href="#aliasing" title="Permanent link">&para;</a></h4>
+<p>先用一个极端的一维例子理解。假设原始信号为：</p>
+<div class="arithmatex">\[
+1,0,1,0,1,0,1,0
+\]</div>
+<p>如果 stride=2，每隔一个位置取一次，则：</p>
+<ul>
+<li>
+<p>从第一个位置开始：<span class="arithmatex">\(1,1,1,1\)</span></p>
+</li>
+<li>
+<p>稍微错开一个位置开始：<span class="arithmatex">\(0,0,0,0\)</span></p>
+</li>
+</ul>
+<p>原本是非常快速变化的高频模式，下采样之后居然可能变成全1 / 全0，特征完全不同。直接 stride=2 等于在降采样前丢弃一半位置，<strong>高频细节经过不恰当下采样，被错误表现成另外一种低频模式</strong>，这就是一种典型的混叠。图像中，像素变化非常快的区域就是高频，混叠很可能会将 <strong>图像的纹理结构扭曲</strong>。</p>
+<p>普通分类任务通常可接受，因为最终只要输出正确类别，适量丢掉细节反而可以让网络更多关注稳定的高级语义。但如果任务是小目标检测、细粒度识别、高精度分割等，细节的重要性就大得多，这时候过强或过早的降采样就需要谨慎。</p>
+<h4 id="_18">如何减少混叠影响？<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h4>
+<p>减少混叠的核心原则是不要在信号还包含大量高频细节时，直接粗暴地下采样。也就是说，<strong>不要过早 / 过强地下采样</strong>，减少信息损失和混叠风险。如果任务非常依赖细节，可以让网络保留高分辨率分支或使用多尺度特征，这样即使深层进行了大量下采样，网络仍然有机会从高分辨率路径获得小目标和边缘信息。</p>
+<p>减少混叠影响一般采用 <strong>先低通滤波，再降采样</strong> 的方法，低通滤波把变化特别快的高频成分稍微平滑掉。例如原来 <span class="arithmatex">\(0,10,0,10,0,10\)</span> 先做了一个简单平均，得到 <span class="arithmatex">\(5,5,5,5,5,5\)</span>，然后再降采样得到 <span class="arithmatex">\(5,5,5\)</span>。虽然精细高频消失了，但至少没有被错误地解释成完全不同的结构。</p>
+<p>根据这个思想，有一些具体实现：</p>
+<ul>
+<li>
+<p><strong>AvgPool 可以减少一部分混叠</strong></p>
+<p>AvgPool 在这方面有一点天然优势，因为 AvgPool 本身具有一定平滑作用，本身具有一定低通效果。但它只是比较简单的低通，优点是简单、便宜；缺点是滤波特性比较粗糙。</p>
+</li>
+<li>
+<p><strong>BlurPool / Anti-aliased Pooling</strong></p>
+<p>Anti-aliased（抗锯齿）池化是一类思想：<strong>下采样前先低通滤波，满足奈奎斯特，消除混叠</strong>。奈奎斯特采样定理提出，要想采样之后不产生混叠，采样频率必须大于信号最高频率的 2 倍。</p>
+<p>BlurPool 是 Anti-aliased 池化里面最经典的一种实现，核心思路是把特征提取和降采样拆开。例如先进行 <code>MaxPool(k=2,s=1)</code>，注意这里 stride=1 暂时不急着降采样，然后再 Blur / Low-pass，最后下采样。整体变成：</p>
+<div class="arithmatex">\[
+\text{Feature} \rightarrow \text{Pooling/Conv} \rightarrow \text{Low-pass} \rightarrow \text{Downsample}
+\]</div>
+<p>相比简单 AvgPool，这种更平滑的滤波核通常具有更合理的低通效果。</p>
+</li>
+</ul>
+<h3 id="_19">激活函数<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>线性变换只能做旋转、缩放、平移，本身无法产生复杂组合模式，只是加权求和。非线性激活函数会不断 <strong>重塑特征空间几何结构</strong>，允许网络把低层特征组合成更复杂、高维、可分的特征空间。常见激活函数如下：</p>
+<ul>
+<li>
+<p><strong>Sigmoid</strong>：输出为概率，但梯度饱和导致隐藏层训练困难</p>
+<div class="arithmatex">\[
+\sigma(x) = \frac{1}{1 + e^{-x}}
+\]</div>
+<p>特性：输出在 (0,1)，正负输入梯度不平衡（梯度消失）。</p>
+<p>作用：形式上适合表示概率，因此常用于二分类输出层。</p>
+<p>问题：当输入绝对值较大时，输出接近 0 或 1，导数接近 0，梯度几乎消失，导致深层网络难以训练。此外输出始终为正，不以 0 为中心，会造成梯度更新方向偏移，降低优化效率。</p>
+</li>
+<li>
+<p><strong>Tanh</strong>：中心对称改善优化，但仍存在梯度消失</p>
+<div class="arithmatex">\[
+\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}
+\]</div>
+<p>特性：输出 (-1,1)，以 0 为中心，梯度消失仍存在，但优化比 Sigmoid 稳定。</p>
+<p>作用：相比 Sigmoid 的改进在于以 0 为中心，使正负梯度更平衡，优化更稳定。</p>
+<p>问题：仍然存在饱和区间（接近 -1 或 1 时梯度接近 0），因此在深层网络中同样会出现梯度消失问题，只是比 Sigmoid 稍好。</p>
+</li>
+<li>
+<p><strong>ReLU</strong>：通过截断负半轴避免梯度消失，成为默认选择</p>
+<div class="arithmatex">\[
+\text{ReLU}(x) = \max(0, x)
+\]</div>
+<p>特性：负数输出 0，正数保持不变，计算简单，训练效率高。</p>
+<p>作用：正区间梯度恒为 1，不会衰减，有效缓解梯度消失；部分神经元为 0 产生稀疏激活，提升表示能力。</p>
+<p>问题：<strong>ReLU 并非完全解决梯度消失</strong>，单元落在负半轴时梯度仍为 0。可能出现死亡 ReLU，即某单元长期输出 0，梯度也为 0，学习率过大或初始化不佳时更易发生。可尝试 SiLU/GELU 或 LeakyReLU。</p>
+</li>
+<li>
+<p><strong>GELU</strong>：平滑门控机制，更适合深层与Transformer结构</p>
+<div class="arithmatex">\[
+近似公式\;\;\text{GELU}(x) = 0.5 x \left(1 + \tanh\left[\sqrt{\frac{2}{\pi}} (x + 0.044715 x^3)\right]\right)
+\]</div>
+<p>特性：看作带概率权重的平滑版 <code>ReLU</code>，保留负值一部分概率，不是简单截断。</p>
+<p>作用：梯度变化更自然，信息保留更充分，在 Transformer 及其变体中成为默认激活函数。</p>
+</li>
+<li>
+<p><strong>Softmax</strong>：将向量转为概率分布，仅用于输出层</p>
+<div class="arithmatex">\[
+\text{Softmax}(x_i) = \frac{e^{x_i}}{\sum_j e^{x_j}}
+\]</div>
+<p>特性：作用于整个向量，将各维映射为 (0,1) 且总和为 1，形成一个概率分布。</p>
+<p>作用：用于多分类任务的最终输出。但它不是逐元素独立激活，而是全局归一化（每个输出依赖所有输入），因此不适合作为隐藏层激活函数。</p>
+</li>
+</ul>
+<h3 id="batchnorm-layernorm">归一化 BatchNorm 与 LayerNorm<a class="headerlink" href="#batchnorm-layernorm" title="Permanent link">&para;</a></h3>
+<p>归一化的目的是 <strong>控制神经网络中间特征的数值尺度，使训练更容易优化</strong>。其中 BatchNorm 和 LayerNorm 两者使用的数学公式非常接近，它们都有可学习的缩放 <span class="arithmatex">\(\gamma\)</span> 和平移 <span class="arithmatex">\(\beta\)</span>，不是简单把数据固定成标准正态。二者的区别在于计算均值和方差时，究竟把哪些数字放在一起。</p>
+<h4 id="_20">神经网络需要归一化<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h4>
+<p>假设某一层神经网络输出三个特征 <span class="arithmatex">\(x=[2, 1000, 0.01]\)</span>，第二个特征的数值远大于其他两个特征，它天生对输出的贡献占据主导，但并不意味它比其它两个重要。所以，当不同特征的尺度差异很大，或者训练过程中不断变化时，优化器需要同时适应这些尺度变化，训练可能变得困难。</p>
+<p>归一化的基本思想就是 <strong>先把数值调整到比较统一的尺度</strong>，最经典的公式是：</p>
+<div class="arithmatex">\[
+\hat{x}_i=\frac{x_i-\mu}{\sqrt{\sigma^2+\epsilon}}
+\]</div>
+<p>其中，<span class="arithmatex">\(\mu\)</span> 是参与归一化的数值的均值；<span class="arithmatex">\(\sigma^2\)</span> 是这些数值的方差；<span class="arithmatex">\(\epsilon\)</span> 是一个很小的正数，只是避免分母为零。</p>
+<p>例如给 <span class="arithmatex">\(x=[2,4,6]\)</span> 归一化，先计算均值：</p>
+<div class="arithmatex">\[
+\mu=\frac{2+4+6}{3}=4
+\]</div>
+<p>再计算方差（按总体方差计算）：</p>
+<div class="arithmatex">\[
+\sigma^2=\frac{(2-4)^2+(4-4)^2+(6-4)^2}{3}=\frac83
+\]</div>
+<p>忽略很小的 <span class="arithmatex">\(\epsilon\)</span>，标准差为：</p>
+<div class="arithmatex">\[
+\sigma=\sqrt{\frac83}\approx1.633
+\]</div>
+<p>最终结果：</p>
+<div class="arithmatex">\[
+x=[2,4,6]\rightarrow \hat{x}\approx[-1.225,\ 0,\ 1.225]
+\]</div>
+<p>原来的数值集中在 2～6，归一化后变成均值为 0、方差为 1 的一组数。注意：<strong>均值为 0、方差为 1，不等于服从标准正态分布</strong>。 归一化只是改变中心和尺度，并不会强制数据变成钟形分布。</p>
+<h4 id="bn-ln">BN 和 LN 不只是 “把数据标准化”<a class="headerlink" href="#bn-ln" title="Permanent link">&para;</a></h4>
+<p>传统归一化后的特征尺度受到固定约束，但是神经网络不一定希望每一层的输出始终保持这种尺度。<strong>某些特征适合被放大 / 缩小，或者需要整体平移</strong>，因此 BN 和 LN 在标准化之后增加：</p>
+<div class="arithmatex">\[
+y=\gamma\hat{x}+\beta
+\]</div>
+<p>这里涉及的两个参数是 <strong>可学习的缩放参数 <span class="arithmatex">\(\gamma\)</span> 和平移参数 <span class="arithmatex">\(\beta\)</span></strong>。给了网络可以学习的空间。例如归一化后的 <span class="arithmatex">\(\hat{x}=[-1,0,1]\)</span>，如果网络学到 <span class="arithmatex">\(\gamma=2,\;\beta=3\)</span>，那么输出就是 <span class="arithmatex">\(y=2[-1,0,1]+3\)</span>，最终得到 <span class="arithmatex">\(y=[1,3,5]\)</span>。</p>
+<p>所以归一化并不是强制网络后续永远只能看到均值为 0、方差为 1 的数据。它实际上做的是：</p>
+<div class="arithmatex">\[
+\boxed{\text{先标准化} \rightarrow \text{再让网络学习合适的尺度和偏移}}
+\]</div>
+<p>这就是 BN 和 LN 的共同数学基础。</p>
+<p>如果只是希望中间数据变成均值为 0、方差为 1，那么直接标准化就够了。但 BN 更重要的意义在于它改变了网络的参数化和优化过程。</p>
+<h4 id="batchnormbn">BatchNorm（批归一化，BN）<a class="headerlink" href="#batchnormbn" title="Permanent link">&para;</a></h4>
+<p>假设 CNN 某一层的输出是：</p>
+<div class="arithmatex">\[
+X\in\mathbb{R}^{N\times C\times H\times W}
+\]</div>
+<p>在 PyTorch 中，N 表示 Batch size，C 表示通道数，H 和 W 是特征图的高度和宽度。<strong>BatchNorm2d 的规则是：每个通道单独计算均值和方差，但同一通道会汇总 batch 中所有图片及其空间位置</strong>，这是 CNN 中最常用的方法。</p>
+<p>例如 <span class="arithmatex">\(X.shape=(4,64,32,32)\)</span>，意味着一次将输入 4 张图片，每张图片有 64 个特征通道，每个通道是一张 32x32 的特征图。拆解 BN 的计算逻辑：</p>
+<ul>
+<li>先对第一个通道 <span class="arithmatex">\(X[:,0,:,:]\)</span> 计算均值和方差，它包含 <span class="arithmatex">\(4\times32\times32=4096\)</span> 个数字；</li>
+<li>再对第二个通道 <span class="arithmatex">\(X[:,1,:,:]\)</span> 计算均值和方差，同样包含 <span class="arithmatex">\(4\times32\times32=4096\)</span> 个数字；</li>
+<li>一直计算到第 64 个通道，每个通道有自己的均值和方差。</li>
+</ul>
+<p>每个通道的计算，都会收集这个通道下 batch 内所有样本、所有空间位置的值一起算均值方差，图片的归一化结果，取决于 batch 内的所有图，因为是 batch 内所有图共同决定的 <span class="arithmatex">\(\mu\)</span> 和 <span class="arithmatex">\(\sigma^2\)</span>。因此 <strong>BN 依赖 batch 统计量，batch 太小效果差</strong>，因为图片少、特征差异大，计算结果容易波动。</p>
+<p>用一个极小的例子理解，假设 batch 中有两张图片，每张图片只有一个通道，每个通道只有 2x2，拆解计算逻辑如下：</p>
+<ul>
+<li>假设第一张是 <span class="arithmatex">\(X_1= \begin{bmatrix} 1&amp;3\\ 5&amp;7 \end{bmatrix}\)</span>，第二张是 <span class="arithmatex">\(X_2= \begin{bmatrix} 9&amp;11\\ 13&amp;15 \end{bmatrix}\)</span>；</li>
+<li>BN 会把两张图片同一通道的数字放在一起 <span class="arithmatex">\([ 1,3,5,7,9,11,13,15]\)</span>；</li>
+<li>计算均值 <span class="arithmatex">\(\mu=\frac{1+3+5+7+9+11+13+15}{8}=8\)</span>，方差 <span class="arithmatex">\(\sigma^2=21\)</span>；</li>
+<li>第一张图片里的 1 归一化后：<span class="arithmatex">\(\hat{x}=\frac{1-8}{\sqrt{21+\epsilon}}\approx-1.528\)</span>；</li>
+<li>第二张图片里的 9 归一化后：<span class="arithmatex">\(\hat{x}=\frac{9-8}{\sqrt{21+\epsilon}}\approx0.218\)</span>。</li>
+</ul>
+<p>可以看到，两张图是互相影响的，如果换掉 batch 中的第二张图片，第一张图片的归一化结果也会改变。这就是 BatchNorm 名字中 Batch 的含义。</p>
+<h4 id="layernormln">LayerNorm（层归一化，LN）<a class="headerlink" href="#layernormln" title="Permanent link">&para;</a></h4>
+<p>LayerNorm 的核心特点是 <strong>每个样本独立计算统计量，不依赖其他样本</strong>。在 Transformer 中最常用，小 batch 场景也更稳定。</p>
+<p>仍然使用刚才两张图片 <span class="arithmatex">\(X_1\)</span> 和 <span class="arithmatex">\(X_2\)</span>，使用 LN 对每张图片的全部四个数字归一化：</p>
+<ul>
+<li>先分别计算两张图均值：<span class="arithmatex">\(\mu_1=\frac{1+3+5+7}{4}=4,\;\mu_2=\frac{9+11+13+15}{4}=12\)</span>；</li>
+<li>再分别计算两张图方差：<span class="arithmatex">\(\sigma^2_1=5,\;\sigma^2_2=5\)</span>；</li>
+<li>最后，每张图用自己的均值和方差计算结果；</li>
+<li>第一张图片里的 1 归一化后：<span class="arithmatex">\(\hat{x}=\frac{1-4}{\sqrt{5+\epsilon}}\approx-1.342\)</span>；</li>
+<li>第二张图片里的 9 归一化后：<span class="arithmatex">\(\hat{x}=\frac{9-12}{\sqrt{5+\epsilon}}\approx-1.342\)</span>。</li>
+</ul>
+<p>原来的 1 和 9，归一化后竟然相同了。因为 LN 关心的是一个数相对于自己所在样本的均值和标准差处于什么位置。这也体现了 LN 的一个重要性质：<strong>第一张图片的 LN 结果不会因为第二张图片被替换而改变</strong>。这是 BN 和 LN 最本质的区别。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BatchNorm</th>
+<th>LayerNorm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>归一化维度</td>
+<td>跨样本（batch 维度），按通道</td>
+<td>跨特征，按单个样本</td>
+</tr>
+<tr>
+<td>依赖 Batch</td>
+<td>强依赖，小 batch 崩</td>
+<td>不依赖</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>CNN</td>
+<td>Transformer、NLP</td>
+</tr>
+<tr>
+<td>推理方式</td>
+<td>使用训练时滑动平均统计量</td>
+<td>和训练完全一样</td>
+</tr>
+<tr>
+<td>参数 <span class="arithmatex">\(\gamma\)</span> 和 <span class="arithmatex">\(\beta\)</span></td>
+<td>通道维度</td>
+<td>特征 (hidden) 维度</td>
+</tr>
+</tbody>
+</table>
+<h4 id="bn">为什么 BN 训练和推理时不一样？<a class="headerlink" href="#bn" title="Permanent link">&para;</a></h4>
+<p>BN 训练时使用当前 mini-batch 的均值和方差 <span class="arithmatex">\(\mu_B,\;\sigma_B^2\)</span>，但问题是：假设只想推理一张图片，此时 batch=1，如果 BN 在推理时仍然使用当前 batch 的均值和方差，那么同一张图片，和不同图片一起输入网络时，可能得到不同的预测结果。所以训练和推理要分开：</p>
+<ul>
+<li><strong>训练时</strong>：使用当前 mini-batch 的均值和方差，同时用滑动平均更新 <code>running_mean/running_var</code>。</li>
+<li><strong>推理时</strong>：一张张图或小 batch 的统计量不可靠，因此使用训练期间积累的 running 统计量。</li>
+</ul>
+<p>在训练时，BN 除了使用当前 batch 的统计量，还会积累一套运行统计量 <code>running_mean</code> 和 <code>running_var</code>，例如运行统计量采用 <strong>指数滑动平均</strong>，以均值为例：</p>
+<div class="arithmatex">\[
+\mu_{running}^{new} = (1-m)\mu_{running}^{old} + m\mu_B
+\]</div>
+<p>其中 m 指的是动量 momentum。简单理解就是 <strong>每来一个新的 batch，就用这个 batch 的统计量更新一次历史记录</strong>，保留了过去的统计信息，同时不断加入新 batch 的信息。</p>
+<p>假设只有一个通道，<code>momentum=0.1</code>，那么每次更新时：</p>
+<div class="arithmatex">\[
+\boxed{\text{新的 running 值}=90\%\times\text{旧值}+10\%\times\text{当前 batch 的值}}
+\]</div>
+<p>根据上面的公式，来看看具体的  <code>running_mean</code> 和 <code>running_var</code> 如何计算：</p>
+<ul>
+<li>
+<p><code>running_mean</code></p>
+<p>PyTorch 的 BN 默认将 <code>running_mean</code> 初始化为 0。假设连续三个 batch 的均值分别是 10、20、30：</p>
+<table>
+<thead>
+<tr>
+<th>训练过程</th>
+<th>当前 batch 均值</th>
+<th>running_mean 更新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始化</td>
+<td>—</td>
+<td>0</td>
+</tr>
+<tr>
+<td>第 1 个 batch</td>
+<td>10</td>
+<td>0×0.9+10×0.1=1</td>
+</tr>
+<tr>
+<td>第 2 个 batch</td>
+<td>20</td>
+<td>1×0.9+20×0.1=2.9</td>
+</tr>
+<tr>
+<td>第 3 个 batch</td>
+<td>30</td>
+<td>2.9×0.9+30×0.1=5.61</td>
+</tr>
+</tbody>
+</table>
+<p>所以处理完三个 batch 后，<span class="arithmatex">\(running\_mean=5.61\)</span>。注意，它不是三个 batch 均值的算术平均数 20，而是 <strong>指数滑动平均</strong>。</p>
+</li>
+<li>
+<p><code>running_var</code></p>
+<p>方法完全一样，只不过把均值换成方差。PyTorch 的 BN 默认将 <code>running_var</code> 初始化为 1。假设连续三个 batch 用于更新的方差分别是 4、9、16：</p>
+<table>
+<thead>
+<tr>
+<th>训练过程</th>
+<th>当前 batch 方差</th>
+<th>running_var 更新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始化</td>
+<td>—</td>
+<td>1</td>
+</tr>
+<tr>
+<td>第 1 个 batch</td>
+<td>4</td>
+<td>1×0.9+4×0.1=1.3</td>
+</tr>
+<tr>
+<td>第 2 个 batch</td>
+<td>9</td>
+<td>1.3×0.9+9×0.1=2.07</td>
+</tr>
+<tr>
+<td>第 3 个 batch</td>
+<td>16</td>
+<td>2.07×0.9+16×0.1=3.463</td>
+</tr>
+</tbody>
+</table>
+<p>最终结果，<span class="arithmatex">\(running\_var=3.463\)</span>。</p>
+</li>
+</ul>
+<p>训练结束后，这套 running statistics 就成为推理时使用的统计量：</p>
+<div class="highlight"><pre><span></span><code>训练：model.train()                        推理：model.eval()
+   同时更新 running_mean 和 running_var        不更新 running statistics
+
+        当前 mini-batch                             新输入图片
+               ↓                                       ↓
+        计算当前均值/方差                     读取已保存的 running 统计量
+               ↓                                       ↓
+         归一化当前特征                              归一化当前特征
+</code></pre></div>
+<p>同样，Dropout 在训练模式下随机丢弃部分激活，在评估模式下则不再随机丢弃。需要强调的是，<code>model.eval()</code> 不等于关闭梯度计算，验证或推理时通常还要使用 <code>torch.no_grad()</code> 或 <code>torch.inference_mode()</code>。</p>
+<p>另外，上述 BN 行为以 PyTorch 默认的 <code>track_running_stats=True</code> 为前提。如果关闭 running statistics 跟踪，BN 在评估时仍会使用当前 batch 统计量。</p>
+<h4 id="bn-batch">梯度累积不能解决 BN 的小 batch 问题<a class="headerlink" href="#bn-batch" title="Permanent link">&para;</a></h4>
+<p>假设显存只能放 2 张图片，但希望得到相当于 batch=32 的梯度更新。可以做：</p>
+<div class="arithmatex">\[
+16\text{次}\times2\text{张图片}
+\]</div>
+<p>每次反向传播累积梯度，最后更新一次参数。这就是 <strong>梯度累积（Gradient Accumulation）</strong>。</p>
+<p>但是 BN 的均值和方差是在每次前向传播时计算的。所以：</p>
+<div class="arithmatex">\[
+\text{实际发生的是:}\underbrace{2\text{张}}_{\text{BN计算一次}} \rightarrow \underbrace{2\text{张}}_{\text{BN再计算一次}} \rightarrow\cdots\quad\quad \text{而不是：}\underbrace{32\text{张}}_{\text{BN统一计算}}
+\]</div>
+<p>梯度累积虽然让参数更新时汇总了更多样本的梯度，却没有让 BN 在前向传播中看到更多样本。因此 <strong>梯度累积可以扩大有效优化 batch，但不能扩大 BN 的统计 batch</strong>。</p>
+<h4 id="batch">小 batch 时的替代方法<a class="headerlink" href="#batch" title="Permanent link">&para;</a></h4>
+<p>最常见的三个选择是 GroupNorm、SyncBatchNorm，以及冻结 BN。</p>
+<ul>
+<li>
+<p><strong>GroupNorm：把通道分组，在单个样本内部归一化</strong></p>
+<p>假设 <span class="arithmatex">\(X.shape=(N,64,H,W)\)</span>，使用 <code>nn.GroupNorm(num_groups=8, num_channels=64)</code>，那么 64 个通道被分成 8 组，每组 64/8=8 个通道。对每个样本，每组的 8xHxW 个数计算均值和方差。</p>
+<p>不同样本之间不混合，因此 GroupNorm 不需要依赖 batch 中有多少张图片。它可以理解为 BN 和 LN 之间的一种分组方案，但严格来说，BN 与 GN 的分组维度并不相同。还有两个特殊情况：</p>
+<ul>
+<li><code>GroupNorm(groups=1)</code> 相当于对每个样本的全部通道和空间位置一起归一化，统计范围类似于对整个 C,H,W 做 LN，但具体可学习参数的形状可能不同；</li>
+<li><code>GroupNorm(groups=C)</code> 则相当于每个通道独立对空间位置归一化，统计范围类似于 InstanceNorm。</li>
+</ul>
+</li>
+<li>
+<p><strong>SyncBatchNorm：多张 GPU 共同计算统计量</strong></p>
+<p>假设有 4 张 GPU，每张 GPU 上 batch=2，普通 BN 每张卡只统计自己看到的 2 张图片。SyncBatchNorm 则让不同 GPU 交换必要的统计信息，共同计算 4x2=8 张图片的 batch 统计量。因此 SyncBatchNorm 扩大的是跨设备的统计 batch，代价是GPU之间需要通信，训练可能产生额外开销。</p>
+</li>
+<li>
+<p><strong>冻结 BN：直接使用预训练时的统计量</strong></p>
+<p>迁移学习中，假设已经有一个在大规模数据集上训练好的 CNN，现在只用少量新图片进行微调。如果重新估计 BN 的统计量，可能由于新数据量不足、batch 太小，导致 running statistics 不稳定。此时可以让 BN 固定使用预训练得到的统计量。</p>
+<p>需要区分两个概念：冻结 BN 的 <span class="arithmatex">\(\gamma,\beta\)</span> 可学习参数，与冻结 <code>running_mean</code> 和 <code>running_var</code> 统计量并不是同一件事。实际使用时应明确冻结哪一部分。</p>
+</li>
+</ul>
+<h3 id="residual-connection">残差连接 Residual Connection<a class="headerlink" href="#residual-connection" title="Permanent link">&para;</a></h3>
+<p>残差在数学中的定义是真实值与预测值之差。深度学习中，残差的核心思想是让网络学习的 <span class="arithmatex">\(H(x)\)</span> 变为 <span class="arithmatex">\(H(x)=F(x)+x\)</span>。当最优解接近恒等映射时，<span class="arithmatex">\(F(x)\)</span> 接近零映射，参数自然收敛到小权值区域。</p>
+<h4 id="_21">普通深层网络会越来越难训练<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h4>
+<p>在深层网络中，<strong>并非每一层都必须产生新特征</strong>。其余中间层在最优状态下只需要维持信息稳定流动。如果强制这些层也去学习，它们反而会引入噪声，干扰后续层的表示。如果这一块在当前任务中无用，最优解是让该层学习恒等映射：</p>
+<div class="arithmatex">\[
+H(x)=x
+\]</div>
+<p>但是，对由卷积、归一化和非线性激活组成的多层网络来说，直接学出精确的恒等映射并不总是容易的。残差连接改变了网络需要学习的目标，定义：</p>
+<div class="arithmatex">\[
+H(x)=F(x)+x
+\]</div>
+<p>于是，如果想保留输入，残差分支只需要学到 <span class="arithmatex">\(F(x)=0\)</span> 即可，这比要求一个复杂的多层变换精确重建 <span class="arithmatex">\(x\)</span> 更容易优化。残差 <strong>不增加表达复杂度</strong>，在添加残差块时，不是在考虑哪一层该加，而是 <strong>哪些层需要具备被跳过的能力</strong>。</p>
+<h4 id="_22">残差网络更容易学习恒等映射<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h4>
+<p>残差连接公式中，<span class="arithmatex">\(F(x)\)</span> 是经过若干卷积层等操作后学到的特征变换，<span class="arithmatex">\(x\)</span> 同时通过快捷路径直接传递到输出端。最后，将两条路径的结果 <strong>逐元素相加</strong>，得到残差块的输出：</p>
+<p><img alt="image-20260210104503944" src="../assets/image-20260210104503944.png" /></p>
+<p><strong>逐元素相加</strong> 是指 <strong>将两张特征图中相同空间位置、相同通道的数值直接相加</strong>。相加会融合对应位置的数值，但不会增加特征图的数量。例如，两张 2x2 特征图相加后，仍然是一张 2x2 特征图。因此两条路径的输出通常需要 <strong>具有相同的形状</strong>，如果输入输出形状不同，就需要通过 1x1 卷积等方式进行对齐。</p>
+<p>这里需要区分逐元素相加与拼接，沿通道维度拼接不会执行加法，而是保留两张特征图，将它们排列为不同通道。因此，两张 2x2 特征图拼接后，会得到两个通道：</p>
+<p><img alt="image-20261112144934400" src="../assets/image-20261112144934400.png" /></p>
+<p><strong>残差连接更容易学习恒等映射，关键就在于它保留了输入 x，并让网络只需要学习需要补充或修改的部分 F(x)</strong>。假设输入特征图为 <span class="arithmatex">\(x=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\)</span>，如果当前输入已经足够好，不需要进一步修改，那么理想输出就是恒等映射 <span class="arithmatex">\(y=x\)</span>。对于残差网络，只要残差分支学到 <span class="arithmatex">\(F(x)=0\)</span>，就有：</p>
+<div class="arithmatex">\[
+y= \begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix} + \begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix} = \begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}
+\]</div>
+<p>也就是说，<strong>当不需要改变输入特征时，残差分支只需要输出零，快捷路径就能直接保留原始信息</strong>。若残差 F(x) 接近零，即使前面的卷积结构比较复杂，整个块仍然可以接近恒等映射。网络就不需要重新构造已经存在的特征，从而降低深层网络的优化难度。</p>
+<p>相比之下，普通网络没有直接保留输入的快捷路径。如果希望输出与输入完全相同，就必须依靠内部卷积、权重和非线性变换共同实现 <span class="arithmatex">\(y=x\)</span>。对于较深的网络，这种恒等变换不一定容易通过参数优化得到。</p>
+<p>需要注意，残差分支 <span class="arithmatex">\(F(x)=0\)</span> 并不一定意味着整个残差块的最终输出就是 <span class="arithmatex">\(x\)</span>，因为有些残差块在相加后还会经过一次 ReLU，而 ReLU 会把负数变成 0。例如一个带有负数的特征图，相加后经过 ReLU：</p>
+<div class="arithmatex">\[
+y=\operatorname{ReLU} \left( \begin{bmatrix}1&amp;-2\\3&amp;-4\end{bmatrix} + \begin{bmatrix}0&amp;0\\0&amp;0\end{bmatrix}  \right) = \begin{bmatrix}1&amp;0\\3&amp;0\end{bmatrix}
+\]</div>
+<p>显然 <span class="arithmatex">\(y\ne x\)</span>，虽然残差分支什么都没修改，但最后的 ReLU 把负数截断了，整个残差块没有严格保留原始输入。经典的 post-activation ResNet 是最后一个 ReLU 位于残差相加之后，相比之下，pre-activation ResNet 在结构上更容易保留真正的恒等传播路径：</p>
+<p><img alt="image-20261112153055745" src="../assets/image-20261112153055745.png" /></p>
+<h4 id="_23">残差连接有助于梯度传播<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h4>
+<p>ResNet 在反向传播时，梯度可以沿快捷路径直接回传，缓解深层网络的梯度衰减，因而能稳定训练几十到上百层。残差连接并不是彻底消除梯度消失，它只是给信息与梯度增加恒等捷径，让网络只需学习残差，显著改善深层网络的优化条件。</p>
+<ul>
+<li>
+<p><strong>普通网络：梯度只有一条路</strong></p>
+<p>假设我们有 3 层简单线性层 <span class="arithmatex">\(y = w_3 w_2 w_1 x\)</span>，正常计算下，这三个线性层的前向传播为：</p>
+<div class="arithmatex">\[
+z_1=w_1x,\;z_2 = w_2z_1,\;y= w_3z_2
+\]</div>
+<p>反向传播时，梯度从 y 传回 x，根据链式法则式法则：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x} = \frac{\partial L}{\partial y} \cdot \frac{\partial y}{\partial z_2} \cdot \frac{\partial z_2}{\partial z_1} \cdot \frac{\partial z_1}{\partial x}
+\]</div>
+<p>逐个算每个权重的导数 <span class="arithmatex">\(\frac{\partial y}{\partial z_2} = w_3,\;\; \frac{\partial z_2}{\partial z_1} = w_2,\;\; \frac{\partial z_1}{\partial x} = w_1\)</span>，所以：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x} = \frac{\partial L}{\partial y} \cdot w_3 \cdot w_2 \cdot w_1
+\]</div>
+<p>普通网络只有这一条传播路径，三个权重中任何一个非常接近 0，都会严重削弱沿这条路径传播的梯度。假设设置一个较大的权重 <span class="arithmatex">\(w_1=w_2=w_3=0.8\)</span>，计算梯度也会越来越小：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x} = \frac{\partial L}{\partial y}\cdot 0.8^3 = 0.512 \cdot \frac{\partial L}{\partial y}
+\]</div>
+<p>才三层就到 0.512 了，如果网络有 50 层 <span class="arithmatex">\(0.8^{50} \approx 0.000014\)</span>，这梯度几乎为零，这意味着最前面的层几乎收不到更新信号。</p>
+</li>
+<li>
+<p><strong>残差网络：每个块都有两条梯度路径</strong></p>
+<p>假设一个残差块 <span class="arithmatex">\(y=x+wx\)</span>，对 <span class="arithmatex">\(x\)</span> 求导时，分别计算两条路径：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x} = \underbrace{\frac{\partial L}{\partial y}\cdot1}_{\text{快捷路径：不经过 }w} + \underbrace{\frac{\partial L}{\partial y}\cdot w}_{\text{残差分支：经过 }w}
+\]</div>
+<p>第一项就是快捷路径传回来的梯度，因为输入 <span class="arithmatex">\(x\)</span> 直接参与加法，所以这条路径的导数为 1。第二项则经过权重 <span class="arithmatex">\(w\)</span>，因此需要乘以 <span class="arithmatex">\(w\)</span>。合并后得到：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x} = (1+w)\frac{\partial L}{\partial y}
+\]</div>
+<p>假设我们有 3 个简单的残差块，那么前向传播变为：</p>
+<div class="arithmatex">\[
+\begin{aligned} z_1&amp;=x+w_1x=(1+w_1)x\\ z_2&amp;=z_1+w_2z_1=(1+w_2)z_1\\ y&amp;=z_2+w_3z_2=(1+w_3)z_2 \end{aligned}
+\]</div>
+<p>仍然按照链式法则计算，反向传播得到：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x} = (1+w_1)(1+w_2)(1+w_3) \frac{\partial L}{\partial y}
+\]</div>
+<p>假设权重仍然为 <span class="arithmatex">\(w_1=w_2=w_3=0.8\)</span>，那么计算梯度：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial x} =(1+0.8)^3\frac{\partial L}{\partial y}=1.8^3\cdot\frac{\partial L}{\partial y}=5.832\cdot\frac{\partial L}{\partial y}
+\]</div>
+<p>可以看到，残差网络的梯度系数变成了 <span class="arithmatex">\(1.8^3=5.832\)</span>。这是因为残差连接让每个块的导数从 <span class="arithmatex">\(w_i\)</span> 变成了 <span class="arithmatex">\(1+w_i\)</span>，其中额外的 <span class="arithmatex">\(1\)</span> 来自恒等连接。即使三个权重都非常小，快捷路径依然能直接传回一份 <span class="arithmatex">\(\frac{\partial L}{\partial y}\)</span>。</p>
+</li>
+<li>
+<p><strong>残差示例</strong></p>
+</li>
+</ul>
+<p>这个例子中，<code>conv2</code> 这一层在训练中可以学到接近 0，从而等价于被跳过；残差成立的前提是输入输出 shape 完全一致。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 一个简单残差块示例，实际网络中会包含多个残差块</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleResidualBlock</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">channels</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">relu</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># 路径1：快捷路径，直接保留输入，跳过两个卷积层</span>
+        <span class="n">identity</span> <span class="o">=</span> <span class="n">x</span>                <span class="c1"># shape: [B, C, H, W]</span>
+
+        <span class="c1"># 路径2：残差分支，经过两个卷积层</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>       <span class="c1"># shape 必须仍是 [B, C, H, W]</span>
+
+        <span class="c1"># 两条路径在这里汇合</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span> <span class="o">+</span> <span class="n">identity</span>        <span class="c1"># 若 shape 不一致，这一步直接报错</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span>
+</code></pre></div>
+<p><code>conv1 + conv2</code> 共同构成 <span class="arithmatex">\(F(x)\)</span>。如果 <code>conv2</code> 学到接近 0，则整个块输出 <span class="arithmatex">\(\approx x\)</span>，该中间层在功能上被跳过，但结构仍然存在、梯度仍可回传。</p>
+<h3 id="initialization">初始化 Initialization<a class="headerlink" href="#initialization" title="Permanent link">&para;</a></h3>
+<p>参数初始化决定 <strong>训练的起点</strong>，而起点决定优化路径与收敛状态。神经网络本质是在高维参数空间中寻找最优解。全零初始化导致对称梯度更新，因此网络无法学习多样特征。权重尺度决定激活值方差，激活方差决定梯度方差，梯度方差决定训练是否稳定。</p>
+<h4 id="_24">如何影响梯度传播？<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h4>
+<p>深层网络面临两个核心问题：梯度消失与梯度爆炸，其根源在于多层线性变换的连续相乘，而初始化决定了每一层对信号的放大或缩小程度。</p>
+<ul>
+<li>
+<p><strong>权重过大</strong>：每层放大信号，多层叠加形成指数级增长；前向数值迅速增大，反向梯度同样被连乘放大，导致梯度爆炸，参数更新失控，训练发散。</p>
+</li>
+<li>
+<p><strong>权重过小</strong>：每层缩小信号，多层叠加形成指数级衰减；前向输出趋近 0，反向梯度逐层减弱，最终接近 0，浅层参数几乎无法更新。</p>
+</li>
+<li>
+<p><strong>权重为 0</strong>：所有神经元输出一致，反向梯度完全相同，参数更新保持同步，无法打破对称性，所有神经元收敛到相同特征，表达能力退化。bias 初始化为 0 通常没有问题。</p>
+</li>
+</ul>
+<h4 id="_25">什么样的初始化权重是好的？<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h4>
+<p>初始化的目标是 <strong>保持信号在多层传播中的尺度稳定</strong>。网络本质是缩放的连乘过程，任何轻微偏离都会被层数放大，因此需要约束每层的统计尺度，<strong>使信号既不放大也不衰减</strong>。</p>
+<ul>
+<li>
+<p><strong>权重的均值通常为 0</strong></p>
+<p>权重不能全部初始化为 0，但要尽量让均值接近 0。如果权重整体偏正或偏负，线性变换后的输出就会整体偏移，激活函数长期处于单侧区域。例如 sigmoid 长期接近 1 或 0，会进入饱和区，梯度接近 0。因此初始化时令权重均值为 0，使正负方向对称，保证激活分布居中。</p>
+</li>
+<li>
+<p><strong>控制权重的方差，使输出信号的尺度保持稳定</strong></p>
+<p>方差通常指每层神经元输出的波动范围，在初始化时，仅仅让权重均值为 0 还不够，还需要控制权重的方差。权重方差决定了随机权重的典型数值大小，而权重的大小会直接影响神经元输出的波动范围。假设一个神经元接受 n 个输入：</p>
+<div class="arithmatex">\[
+y=w_1x_1+w_2x_2+\cdots+w_nx_n
+\]</div>
+<p>这里的 n 表示有多少个输入值参与计算这个神经元的输出。例如，一个神经元接收 100 个输入，就需要把 100 个加权结果相加；如果接收 1000 个输入，就需要把 1000 个加权结果相加。这意味着，即使每个权重的大小保持不变，输入连接越多，输出累积的波动通常也越大。</p>
+<p>假设每个权重的方差都记为 <span class="arithmatex">\(\operatorname{Var}(w)\)</span>，每个输入的方差都记为 <span class="arithmatex">\(\operatorname{Var}(x)\)</span>，那么 n 项相加得到：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(y)
+=n\operatorname{Var}(w)\operatorname{Var}(x)
+\]</div>
+<p>这个公式说明，<strong>在其他条件相同的情况下，输入连接数 n 越大，输出方差就越大。</strong>因此，初始化时不能只考虑单个权重有多大，还必须考虑一个神经元连接了多少个输入。</p>
+<p>如果希望输出和输入具有相近的方差 <span class="arithmatex">\(\operatorname{Var}(y)\approx\operatorname{Var}(x)\)</span>，那么需要：</p>
+<div class="arithmatex">\[
+n\operatorname{Var}(w)\approx1 \rightarrow \operatorname{Var}(w)\approx \frac{1}{n}
+\]</div>
+<p>也就是说，<strong>一个神经元接收的输入越多，初始化权重的方差就应该越小</strong>，从而抵消多个加权输入相加带来的尺度增长，使每层输出的整体波动与输入相当，保证信号在多层传播中既不放大也不缩小，从而维持前向与反向传播的稳定。</p>
+</li>
+</ul>
+<h4 id="fan_in-fan_out"><span class="arithmatex">\(fan_{in}\)</span> 和 <span class="arithmatex">\(fan_{out}\)</span> 描述神经元的连接数量<a class="headerlink" href="#fan_in-fan_out" title="Permanent link">&para;</a></h4>
+<p>在神经网络初始化中，前面推导的 n 有一个专门的名称，叫作 <span class="arithmatex">\(fan_{in}\)</span>，表示一个输出神经元接收多少个输入连接。与之对应的 <span class="arithmatex">\(fan_{out}\)</span> 则表示一个输入单元向下一层提供输出时所涉及的连接数量。可以把它们理解为：</p>
+<ul>
+<li><span class="arithmatex">\(fan_{in}\)</span>：从当前层的一个输出神经元往前看，<strong>有多少个输入连接汇入它</strong>。</li>
+<li><span class="arithmatex">\(fan_{out}\)</span>：从当前层的一个输入神经元往后看，<strong>有多少个输出连接由它参与形成</strong>。</li>
+</ul>
+<p>例如全连接层 <code>nn.Linear(100, 50)</code>，每个输出神经元都需要对 100 个输入进行加权求和，因此 <span class="arithmatex">\(fan_{in}=100\)</span>；每个输入神经元都连接到 50 个输出神经元，因此 <span class="arithmatex">\(fan_{out}=50\)</span>。</p>
+<p>对于普通卷积层 <code>nn.Conv2d(64, 128, kernel_size=3)</code>，每个输出位置、每个输出通道，都需要使用全部 64 个输入通道上的 3x3 卷积核。因此：</p>
+<div class="arithmatex">\[
+fan_{in}=64\times3\times3=576\;,\;\;fan_{out}=128\times3\times3=1152
+\]</div>
+<p>需要注意，卷积层的 <span class="arithmatex">\(fan_{in}\)</span> 和 <span class="arithmatex">\(fan_{out}\)</span> 是用于分析权重传播尺度的连接数量，不是整张特征图的像素总数，因此不需要乘以特征图的宽度和高度。</p>
+<p>至此，就可以把前面的方差推导写成：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)\approx\frac{1}{fan_{in}}
+\]</div>
+<p>这就是为什么初始化公式中经常出现 <span class="arithmatex">\(fan_{in}\)</span>，它直接来自控制前向传播方差的要求。而  <span class="arithmatex">\(fan_{out}\)</span> 之所以重要，是因为反向传播时，梯度也需要经过权重进行加权累积，梯度方差与 <span class="arithmatex">\(fan_{out}\)</span> 有关。</p>
+<p>因此，Xavier 初始化会同时考虑 <span class="arithmatex">\(fan_{in}\)</span> 和 <span class="arithmatex">\(fan_{out}\)</span>，而 Kaiming 初始化则常结合 ReLU 的性质，重点按照 <span class="arithmatex">\(fan_{in}\)</span> 控制前向信号的尺度。</p>
+<h4 id="xavier">Xavier 初始化：兼顾前向和反向传播<a class="headerlink" href="#xavier" title="Permanent link">&para;</a></h4>
+<p>Xavier 初始化也称 Glorot 初始化。它的出发点是 <strong>既希望前向传播时输出方差稳定，也希望反向传播时梯度方差稳定</strong>。对于近似线性的网络，前向传播的方差控制倾向于要求：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)\approx\frac{1}{fan_{in}}
+\]</div>
+<p>而反向传播的方差控制倾向于要求：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)\approx\frac{1}{fan_{out}}
+\]</div>
+<p>当 <span class="arithmatex">\(fan_{in}\)</span> 和 <span class="arithmatex">\(fan_{out}\)</span> 不相等时，两者不能同时严格满足。因此 Xavier 使用一个折中方案：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)= \frac{2}{fan_{in}+fan_{out}}
+\]</div>
+<p>Xavier 正态分布初始化：</p>
+<div class="arithmatex">\[
+w\sim\mathcal N\left( 0,\frac{2}{fan_{in}+fan_{out}} \right)
+\]</div>
+<p>Xavier 均匀分布初始化：</p>
+<div class="arithmatex">\[
+w\sim U\left( -\sqrt{\frac{6}{fan_{in}+fan_{out}}}, \sqrt{\frac{6}{fan_{in}+fan_{out}}} \right)
+\]</div>
+<p>在 PyTorch 上使用如下：</p>
+<div class="highlight"><pre><span></span><code><span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">xavier_uniform_</span><span class="p">(</span><span class="n">linear</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>  <span class="c1"># Xavier 均匀分布初始化</span>
+<span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">xavier_normal_</span><span class="p">(</span><span class="n">linear</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>   <span class="c1"># Xavier 正态分布初始化</span>
+</code></pre></div>
+<p>例如全连接层 <code>nn.Linear(100, 50)</code>，使用 Xavier 正态初始化时：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)=\frac{2}{100+50}=\frac{1}{75}
+\]</div>
+<p>因此权重标准差为：</p>
+<div class="arithmatex">\[
+\sigma_w=\sqrt{\frac{1}{75}}\approx0.1155
+\]</div>
+<p>Xavier 初始化适用于线性激活 sigmoid，以及在合适条件下的 tanh 等激活函数。它并不能彻底解决深层 sigmoid 网络的梯度消失，因为 sigmoid 本身具有饱和区间，即输出接近 0 或 1 时，输出几乎不再变化，导致梯度接近 0。Xavier 初始化只能控制权重的初始大小，却无法改变 Sigmoid 在饱和区间导数接近 0 的性质。</p>
+<h4 id="kaimingherelu-2">Kaiming（He）初始化：ReLU 需要乘以 2<a class="headerlink" href="#kaimingherelu-2" title="Permanent link">&para;</a></h4>
+<p>ReLU 会将负值截断为 0，使有效信号减少，从统计上降低输出方差。若仍然采用 Xavier，连续经过多层 ReLU 后，信号的尺度可能不断减小。</p>
+<p>Kaiming 初始化针对 ReLU 的这一特点，把权重方差调整为：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)=\frac{2}{fan_{in}}
+\]</div>
+<p>He 正态分布初始化：</p>
+<div class="arithmatex">\[
+w\sim\mathcal N\left(0,\frac{2}{fan_{in}}\right)
+\]</div>
+<p>对应的标准差就是：</p>
+<div class="arithmatex">\[
+\sigma_w=\sqrt{\frac{2}{fan_{in}}}
+\]</div>
+<p>例如卷积层 <code>nn.Conv2d(64, 128, kernel_size=3)</code> 有 <span class="arithmatex">\(fan_{in}=64\times3\times3=576\)</span>，因此：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)=\frac{2}{576}\approx0.003472\\\sigma_w=\sqrt{\frac{2}{576}}\approx0.0589
+\]</div>
+<p>这意味着，初始化时权重仍然是随机数，但大部分数值会集中在 0 附近，尺度由卷积层的输入连接数决定。对于 LeakyReLU，Kaiming 初始化还可以根据负半轴斜率 a 调整：</p>
+<div class="arithmatex">\[
+\operatorname{Var}(w)= \frac{2}{(1+a^2)fan_{in}}
+\]</div>
+<p>所以 Kaiming 初始化并不是简单地把所有权重乘以 2，而是根据激活函数的性质控制权重的方差。</p>
+<h4 id="_26">初始化和训练过程的关系<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h4>
+<p>初始化只发生在训练开始之前。假设一个权重初始化为 <span class="arithmatex">\(w=0.05\)</span>，经过一次梯度下降：</p>
+<div class="arithmatex">\[
+w_{\text{new}}=w-\eta\frac{\partial L}{\partial w}
+\]</div>
+<p>如果学习率为 0.01，梯度为 0.2，那么：</p>
+<div class="arithmatex">\[
+w_{\text{new}}=0.05-0.01\times0.2=0.048
+\]</div>
+<p>训练过程中，权重会不断更新，不会始终服从初始化时设定的分布。因此 Xavier 和 Kaiming 并不是限制权重只能取某个范围，而是为优化过程提供一个合适的起点。</p>
+<p>需要特别注意，PyTorch 的常用层已有合理默认初始化，例如 <code>nn.Conv2d</code> 和 <code>nn.Linear</code>，但默认初始化不等于自动根据后续激活函数选择了最佳方案。 大多数情况下可以先使用框架或成熟模型的默认配置，自己设计较深网络时，再根据激活函数和结构选择初始化方法。</p>
+<hr />
+<h2 id="forwardbackward-autograd">forward、backward 与 autograd<a class="headerlink" href="#forwardbackward-autograd" title="Permanent link">&para;</a></h2>
+<h3 id="forward">forward：计算预测与损失<a class="headerlink" href="#forward" title="Permanent link">&para;</a></h3>
+<p><code>forward</code> 是神经网络的前向传播过程，它 <strong>按网络顺序执行的计算</strong>：输入数据依次经过卷积、激活函数、池化、全连接层等操作，最终得到预测结果。训练时，还需要把预测结果与真实标签进行比较，通过损失函数（Loss Function）衡量预测误差。</p>
+<h4 id="forward_1">forward 在计算什么？<a class="headerlink" href="#forward_1" title="Permanent link">&para;</a></h4>
+<p>假设我们训练一个三分类 CNN，输入一批图片 <code>images.shape=(4,3,32,32)</code> 表示一次输入 4 张尺寸为 32×32 的 RGB 图片。模型可以定义为：</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">SimpleCNN</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">AdaptiveAvgPool2d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">classifier</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">features</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">start_dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">classifier</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">x</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleCNN</span><span class="p">()</span>
+<span class="n">images</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+<span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>     <span class="c1"># torch.Size([4, 3])</span>
+</code></pre></div>
+<p>执行 <code>model(images)</code> 时，PyTorch 会调用模型的 <code>forward</code> 方法。数据依次经历：</p>
+<div class="arithmatex">\[
+\begin{aligned} [4,3,32,32] &amp;\xrightarrow{\text{Conv2d}}[4,16,32,32]\\ &amp;\xrightarrow{\text{ReLU}}[4,16,32,32]\\ &amp;\xrightarrow{\text{GAP}}[4,16,1,1]\\ &amp;\xrightarrow{\text{Flatten}}[4,16]\\ &amp;\xrightarrow{\text{Linear}}[4,3] \end{aligned}
+\]</div>
+<p>最终输出形状为 [4, 3]，表示这 4 张图片对应三个类别分数。这里的 <code>forward</code> 只负责计算输出，不会自动计算损失，也不会自动更新参数。</p>
+<h4 id="logits">什么是 logits？<a class="headerlink" href="#logits" title="Permanent link">&para;</a></h4>
+<p>假设模型对一张图片输出 <span class="arithmatex">\(logits=[2.0,\ 1.0,\ 0.1]\)</span>，三个数字分别对应三个类别。这些数字是模型输出的 <strong>原始分数</strong>，不是概率。Logit 可以是任意实数，包括负数，也不要求三个数字加起来等于 1。</p>
+<p>如果只想知道模型预测哪个类别，可以直接选择最大分数对应的索引：</p>
+<div class="highlight"><pre><span></span><code><span class="n">predicted_class</span> <span class="o">=</span> <span class="n">logits</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p>这里的 <code>dim=1</code> 表示沿类别维度寻找最大值。因为 softmax 不会改变各类别分数的大小顺序，所以对于普通多分类预测，直接对 logits 使用 <code>argmax</code>，与先 softmax 再 <code>argmax</code> 的结果相同。</p>
+<h4 id="softmax-logits">Softmax 把 logits 转换为概率<a class="headerlink" href="#softmax-logits" title="Permanent link">&para;</a></h4>
+<p>Softmax 的作用是把一组任意实数转换为非负、总和为 1 的数值：</p>
+<div class="arithmatex">\[
+p_i=\frac{e^{z_i}}{\sum_{j=1}^{C}e^{z_j}}
+\]</div>
+<p>其中，<span class="arithmatex">\(z_i\)</span> 是第 <span class="arithmatex">\(i\)</span> 个类别的 logit，<span class="arithmatex">\(p_i\)</span> 是 softmax 输出的对应概率。继续使用 <span class="arithmatex">\(logits=[2.0,\ 1.0,\ 0.1]\)</span> 计算指数：</p>
+<div class="arithmatex">\[
+e^{2.0}\approx7.389,\;\; e^{1.0}\approx2.718,\;\; e^{0.1}\approx1.105
+\]</div>
+<p>相加得 7.389+2.718+1.105=11.212，所以：</p>
+<div class="arithmatex">\[
+p_{\text{类1}}=\frac{7.389}{11.212}\approx0.659，\;\;p_{\text{类2}}=\frac{2.718}{11.212}\approx0.242,\;\;p_{\text{类2}}=\frac{1.105}{11.212}\approx0.099
+\]</div>
+<p>模型输出的最大 logit 是第一类，对应的 softmax 概率也最大。Softmax 只改变数值的表达方式，但不改变类别分数的排序。</p>
+<p>需要注意，softmax 输出虽然可以解释为模型给出的类别概率，但不代表这些概率一定经过良好校准。例如输出 0.99，不意味着在所有预测为 0.99 的样本中必然有 99% 正确。</p>
+<h4 id="crossentropyloss">CrossEntropyLoss 衡量预测误差<a class="headerlink" href="#crossentropyloss" title="Permanent link">&para;</a></h4>
+<p>继续上面的例子，模型经过 softmax 得到 <span class="arithmatex">\(p=[0.659,\ 0.242,\ 0.099]\)</span>​，交叉熵损失对于单个采用类别索引标签的样本，可以写成：</p>
+<div class="arithmatex">\[
+L=-\log(p_{\text{真实类别}})
+\]</div>
+<p>如公式所写，交叉熵需要使用真实类别的预测概率，因此计算损失为：</p>
+<div class="arithmatex">\[
+L=-\log(0.659)\approx0.417
+\]</div>
+<p>这个损失函数的含义是：<strong>模型分配给真实类别的概率越大，损失越小；分配给真实类别的概率越小，损失越大</strong>。下表直观地体会了二者关系：</p>
+<table>
+<thead>
+<tr>
+<th>真实类预测概率</th>
+<th>0.9</th>
+<th>0.5</th>
+<th>0.1</th>
+<th>0.01</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交叉熵</td>
+<td>0.105</td>
+<td>0.693</td>
+<td>2.303</td>
+<td>4.605</td>
+</tr>
+</tbody>
+</table>
+<p>如果真实类别的概率只有 0.01，那么损失就是 4.605 非常大。反向传播会根据这个损失计算梯度，推动模型调整参数。对于一批 N 个样本，默认情况下，<code>CrossEntropyLoss</code> 会对每个样本计算损失，再取平均值（不考虑类别权重和忽略标签等特殊设置）。</p>
+<p>PyTorch 的 <code>nn.CrossEntropyLoss()</code> 已经在内部完成了与 <code>log_softmax</code> 和负对数似然损失等价的计算，而且采用了数值稳定的实现。因此不需要 softmax，直接写：</p>
+<div class="highlight"><pre><span></span><code><span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+<span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="bcewithlogitsloss">二分类通常使用 BCEWithLogitsLoss<a class="headerlink" href="#bcewithlogitsloss" title="Permanent link">&para;</a></h4>
+<p>假设任务是判断图片中有没有猫，只有两个结果 <span class="arithmatex">\(y\in\{0,1\}\)</span>​，此时模型可以只输出一个 logit 分数。对于这种单 logit 二分类模型，通常约定：</p>
+<ul>
+<li>分数&gt;0：模型倾向于预测有猫。</li>
+<li>分数&lt;0：模型倾向于预测没有猫。</li>
+<li>分数=0：模型对两个类别给出相同概率。</li>
+</ul>
+<p>例如 logit 输出的分数是 2.0，通过 Sigmoid 将它转换为概率：</p>
+<div class="arithmatex">\[
+p=\sigma(z)=\frac{1}{1+e^{-z}}\approx0.881
+\]</div>
+<p>它表示模型给 “有猫” 这个类别分配了约 88.1% 的预测概率。因此 “没有猫” 这个概率就是 11.9%。一个 logit 加上 sigmoid，就足以表示二分类的两个类别概率，不需要输出两个独立分数。</p>
+<p>因为二分类就有两种情况：</p>
+<div class="arithmatex">\[
+L= \begin{cases} -\log(p),&amp;y=1\\ -\log(1-p),&amp;y=0 \end{cases}
+\]</div>
+<p>为了把这两个公式合并成一个公式，利用 y 只能取 0 或 1 的性质，二元交叉熵公式为：</p>
+<div class="arithmatex">\[
+L=-\left[y\log(p)+(1-y)\log(1-p)\right]
+\]</div>
+<p>这个公式看起来复杂，其实只是把两种情况下的损失计算合并到了一起，可以代入验证：</p>
+<ul>
+<li>当 y=1 时：<span class="arithmatex">\(L=-[1\cdot\log(p)+0\cdot\log(1-p)] =-\log(p)\)</span></li>
+<li>当 y=0 时：<span class="arithmatex">\(L=-[0\cdot\log(p)+1\cdot\log(1-p)] =-\log(1-p)\)</span></li>
+</ul>
+<p>回到上面的例子，当真实标签为 1，概率为 0.881 时：</p>
+<div class="arithmatex">\[
+L=-\log(0.881)\approx0.127
+\]</div>
+<p>这个 0.127 就是模型在这张图片上的损失值，用来衡量预测质量的训练指标。跟 CrossEntropyLoss 一样，真实类别概率越大，损失越小；真实类别概率越小，损失越大。</p>
+<p>PyTorch 的 <code>BCEWithLogitsLoss</code> 同样把 sigmoid 和二元交叉熵结合在一起，使用数值稳定的实现。因此不需要提前 sigmoid，直接写：</p>
+<div class="highlight"><pre><span></span><code><span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCEWithLogitsLoss</span><span class="p">()</span>
+
+<span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>  <span class="c1"># 例如 [N, 1]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">labels</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+</code></pre></div>
+<p>对于二分类，也可以使用两个 logits 配合 <code>CrossEntropyLoss</code>，但如果模型只输出一个 logit，<code>BCEWithLogitsLoss</code> 通常更直接。多标签分类中，每个类别独立判断是否存在，也通常使用 <code>BCEWithLogitsLoss</code>，而不是对所有类别做 softmax。</p>
+<h4 id="forwardlossbackward">forward、loss、backward 和参数更新的关系<a class="headerlink" href="#forwardlossbackward" title="Permanent link">&para;</a></h4>
+<p>前向传播只是训练的第一部分，一个完整的训练步骤通常是：</p>
+<div class="highlight"><pre><span></span><code><span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="mi">32</span> <span class="o">*</span> <span class="mi">32</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">)</span>
+
+<span class="n">images</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">)</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>              <span class="c1"># 清除上一次的梯度</span>
+<span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>             <span class="c1"># forward：计算原始类别分数</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>   <span class="c1"># 计算损失</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                    <span class="c1"># backward：计算参数梯度</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                   <span class="c1"># 根据梯度更新参数</span>
+</code></pre></div>
+<p>其中，<code>model(images)</code> 执行前向计算，<code>criterion(logits, labels)</code> 计算预测误差，<code>loss.backward()</code> 根据计算图和链式法则求梯度，<code>optimizer.step()</code> 才真正修改模型参数。<strong>forward 负责产生 logits，损失函数负责根据 logits 和真实标签计算误差</strong>。</p>
+<p>训练和推理也要区分。训练时通常直接使用 logits 计算损失；推理时如果只需要预测类别，可以直接使用 <code>argmax</code>，如果需要输出类别概率，再使用 softmax。可以记住以下对应关系：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>模型输出</th>
+<th>损失函数</th>
+<th>标签形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单标签多分类</td>
+<td><code>[N, C]</code> 原始 logits</td>
+<td><code>CrossEntropyLoss</code></td>
+<td><code>[N]</code>，<code>long</code> 类别索引</td>
+</tr>
+<tr>
+<td>单 logit 二分类</td>
+<td><code>[N, 1]</code> 或 <code>[N]</code> 原始 logits</td>
+<td><code>BCEWithLogitsLoss</code></td>
+<td>与 logits 同形状的浮点 0/1</td>
+</tr>
+<tr>
+<td>多标签分类</td>
+<td><code>[N, C]</code> 原始 logits</td>
+<td><code>BCEWithLogitsLoss</code></td>
+<td><code>[N, C]</code>，浮点 0/1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="backward">backward：链式法则改参数<a class="headerlink" href="#backward" title="Permanent link">&para;</a></h3>
+<p>反向传播的核心任务是 <strong>计算损失函数 L 对神经网络中每个可训练参数的梯度，再利用这些梯度更新参数，使损失逐步减小</strong>。 PyTorch 的 <code>autograd</code>（自动微分）负责计算梯度，<code>optimizer</code>（优化器）负责利用梯度更新参数。</p>
+<h4 id="_27">为什么计算梯度就能更新模型参数？<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h4>
+<p>假设一个模型只有一个参数 <span class="arithmatex">\(w\)</span>，输入为 <span class="arithmatex">\(x\)</span>，则预测值为 <span class="arithmatex">\(\hat y=wx\)</span>。设真实标签为 <span class="arithmatex">\(y\)</span>，使用平方误差作为损失：</p>
+<div class="arithmatex">\[
+L=(\hat y-y)^2=(wx-y)^2
+\]</div>
+<p>可以看到，损失 <span class="arithmatex">\(L\)</span> 是参数 <span class="arithmatex">\(w\)</span> 的函数。只要改变 <span class="arithmatex">\(w\)</span>，预测值就会改变，损失也会随之变化。因此，我们利用梯度来算出这种变化。损失 <span class="arithmatex">\(L\)</span> 对权重 <span class="arithmatex">\(w\)</span> 的梯度为：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w}
+\]</div>
+<p><strong>梯度描述的是：当 <span class="arithmatex">\(w\)</span> 发生微小变化时，损失 <span class="arithmatex">\(L\)</span> 会如何变化</strong>。如果梯度为正，说明在当前位置增大 <span class="arithmatex">\(w\)</span> 会使损失增大，因此梯度下降应该减小 <span class="arithmatex">\(w\)</span>；如果梯度为负，则应该增大 <span class="arithmatex">\(w\)</span>​。<strong>梯度指向损失增大的方向，因此要减小损失，就沿梯度的反方向调整参数</strong>。</p>
+<p>假设把参数是 <span class="arithmatex">\(w\)</span> 改变一个很小的量 <span class="arithmatex">\(\Delta w\)</span>，根据一阶泰勒展开，很容易看出损失的变化量 <span class="arithmatex">\(\Delta L\)</span>：</p>
+<div class="arithmatex">\[
+L(w+\Delta w)\approx L(w)+\underbrace{\frac{\partial L}{\partial w}\Delta w}_{\text{损失的变化量}}\; \Longrightarrow\; \Delta L\approx\frac{\partial L}{\partial w}\Delta w
+\]</div>
+<p>我们希望损失下降，即 <span class="arithmatex">\(\Delta L&lt;0\)</span>，因此右边的乘积必须小于 0，这意味着梯度 <span class="arithmatex">\(\frac{\partial L}{\partial w}与\)</span> 参数变化量 <span class="arithmatex">\(\Delta w\)</span> 必须符号相反：梯度为正，就让参数减小；梯度为负，就让参数增大。最直接的选择就是：</p>
+<div class="arithmatex">\[
+\Delta w=-\eta\frac{\partial L}{\partial w}
+\]</div>
+<p>其中 <span class="arithmatex">\(\eta\)</span> 是学习率，用于控制调整幅度，让 <span class="arithmatex">\(\eta&gt;0\)</span>，就能保证 <strong>梯度与参数变化量的乘积为负</strong>，公式中的负号实现了这一点。再把参数变化量加到原参数上：</p>
+<div class="arithmatex">\[
+w_{\text{new}}=w+\Delta w
+\]</div>
+<p>代入上式，就得到梯度下降的更新公式：</p>
+<div class="arithmatex">\[
+w_{\text{new}} = w-\eta\frac{\partial L}{\partial w}
+\]</div>
+<p>例如 <span class="arithmatex">\(w=2,\; \frac{\partial L}{\partial w}=6,\; \eta=0.1\)</span>，更新后的参数就是 <span class="arithmatex">\(w_{\text{new}}=2-0.1\times6=1.4\)</span>。因此，神经网络训练的基本逻辑就是：前向传播计算预测和损失，反向传播计算损失对参数的梯度，优化器根据梯度调整参数。</p>
+<h4 id="_28">反向传播需要链式法则<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h4>
+<p>假设模型只有两层线性变换：<span class="arithmatex">\(z=w_1x\)</span> 和 <span class="arithmatex">\(\hat y=w_2z\)</span>，损失函数为 <span class="arithmatex">\(L=(\hat y-y)^2\)</span>。计算顺序分别是：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\text{前向传播：}&amp;x\xrightarrow{\times w_1}z \xrightarrow{\times w_2}\hat y \xrightarrow{\text{计算损失}}L\\
+\text{反向传播：}&amp;L\longrightarrow\hat y\longrightarrow z\longrightarrow x
+\end{aligned}
+\]</div>
+<p>不过，我们训练的目的是更新 <span class="arithmatex">\(w_1\)</span> 和 <span class="arithmatex">\(w_2\)</span> ，让损失 <span class="arithmatex">\(L\)</span> 尽量减小，因此还要在反向传播经过每一层时，计算该层权重的梯度。梯度告诉我们每个权重应该朝哪个方向调整，以及损失对该权重变化有多敏感。</p>
+<ul>
+<li>
+<p><strong>第一步：从损失 <span class="arithmatex">\(L\)</span> 反向传到预测值 <span class="arithmatex">\(\hat y\)</span></strong></p>
+<p>因为 <span class="arithmatex">\(L=(\hat y-y)^2\)</span>，所以损失函数 <span class="arithmatex">\(L\)</span> 对预测值 <span class="arithmatex">\(\hat y\)</span> 的梯度是：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial\hat y}=2(\hat y-y)
+\]</div>
+<p>这表示损失对最终预测值的敏感程度。接下来，这个梯度会被传给第二层。</p>
+</li>
+<li>
+<p><strong>第二步：反向经过第二层 <span class="arithmatex">\(\hat y=w_2z\)</span></strong></p>
+<p>第二层的输入是权重 <span class="arithmatex">\(w_2\)</span> 和上一层输出 <span class="arithmatex">\(z\)</span>。因此，反向传播经过这一层时，会产生两个梯度。</p>
+<p>一方面是 <strong>计算损失 <span class="arithmatex">\(L\)</span> 对第二层权重 <span class="arithmatex">\(w_2\)</span> 的梯度</strong>：</p>
+<div class="arithmatex">\[
+\begin{aligned} \frac{\partial L}{\partial w_2} &amp;=\frac{\partial L}{\partial\hat y} \cdot\frac{\partial\hat y}{\partial w_2}\\ &amp;=\underbrace{2(\hat y-y)}_{\text{上游传来的梯度}} \cdot\underbrace{z}_{\text{第二层局部导数}} \end{aligned}
+\]</div>
+<p>得到：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w_2}=2(\hat y-y)z
+\]</div>
+<p>另一方面是 <strong>计算损失 <span class="arithmatex">\(L\)</span> 对第二层输入 <span class="arithmatex">\(z\)</span> 的梯度</strong>：</p>
+<div class="arithmatex">\[
+\begin{aligned} \frac{\partial L}{\partial z} &amp;=\frac{\partial L}{\partial\hat y} \cdot\frac{\partial\hat y}{\partial z}\\ &amp;=\underbrace{2(\hat y-y)}_{\text{上游传来的梯度}} \cdot\underbrace{w_2}_{\text{第二层局部导数}} \end{aligned}
+\]</div>
+<p>得到：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial z}=2(\hat y-y)w_2
+\]</div>
+<p>这一步是整条链最重要的连接点：<span class="arithmatex">\(\frac{\partial L}{\partial z}\)</span> 是第二层计算出来的梯度，同时又是第一层接收到的上游梯度。</p>
+</li>
+<li>
+<p><strong>第三步：把 <span class="arithmatex">\(\frac{\partial L}{\partial z}\)</span> 继续传给第一层 <span class="arithmatex">\(z=w_1x\)</span></strong></p>
+<p>现在第一层接收到的，是经过第二层计算后的 <span class="arithmatex">\(\frac{\partial L}{\partial z}=2(\hat y-y)w_2\)</span>，第一层再乘以自己的局部导数：</p>
+<div class="arithmatex">\[
+\frac{\partial z}{\partial w_1}=x
+\]</div>
+<p>于是：</p>
+<div class="arithmatex">\[
+\begin{aligned} \frac{\partial L}{\partial w_1} &amp;=\underbrace{\frac{\partial L}{\partial z}}_{\text{第二层传来的梯度}} \cdot\underbrace{\frac{\partial z}{\partial w_1}}_{\text{第一层局部导数}}\\ &amp;=\underbrace{\left[2(\hat y-y)w_2\right]}_{\text{前面已经算好的结果}} \cdot x \end{aligned}
+\]</div>
+<p>最终得到：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w_1}=2(\hat y-y)w_2x
+\]</div>
+<p>可以看到，计算 <span class="arithmatex">\(w_2\)</span> 的梯度时，必须使用经过第二层传播得到的 <span class="arithmatex">\(\frac{\partial L}{\partial z}\)</span>​。这就是链式法则：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w_1} = \underbrace{\frac{\partial L}{\partial\hat y}}_{\text{损失提供}} \cdot \underbrace{\frac{\partial\hat y}{\partial z}}_{\text{经过第二层}} \cdot \underbrace{\frac{\partial z}{\partial w_1}}_{\text{经过第一层}}
+\]</div>
+</li>
+</ul>
+<p>需要区分的是，<strong>反向传播负责计算梯度，梯度下降负责利用梯度更新权重</strong>。上面的链式法则是反向传播计算，最终得到两个用于更新参数的梯度公式：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w_2}=2(\hat y-y)z\;,\;\; \frac{\partial L}{\partial w_1}=2(\hat y-y)w_2x
+\]</div>
+<p>有了这两个梯度，就可以通过梯度下降更新参数：</p>
+<div class="arithmatex">\[
+w_2^{new}=w_2-\eta\frac{\partial L}{\partial w_2}=w_2-\eta\cdot2(\hat y-y)z\\
+w_1^{new}=w_1-\eta\frac{\partial L}{\partial w_1}=w_1-\eta\cdot2(\hat y-y)w_2x
+\]</div>
+<h4 id="_29">用具体数字手动计算一次反向传播<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h4>
+<p>仍然沿用上面两层线性变换的例子 <span class="arithmatex">\(z=w_1x\)</span> 和 <span class="arithmatex">\(\hat y=w_2z\)</span>，假设 <span class="arithmatex">\(x=2, y=10, w_1=3, w_2=2\)</span>，首先进行前向传播：
+$$
+z=w_1x=3\times2=6,\quad \hat y=w_2z=2\times6=12,\quad L=(12-10)^2=4
+$$</p>
+<p>算出来的预测值 <span class="arithmatex">\(\hat{y}=6\)</span>，损失 <span class="arithmatex">\(L=4\)</span>。开始进行反向传播，先计算 <span class="arithmatex">\(L\)</span> 对 <span class="arithmatex">\(\hat{y}\)</span> 的导数：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial\hat y}=2(12-10)=4
+\]</div>
+<p>计算 <span class="arithmatex">\(w_2\)</span>​ 的梯度：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w_2}=4\times z=4\times6=24
+\]</div>
+<p>计算 <span class="arithmatex">\(w_1\)</span> 的梯度：</p>
+<div class="arithmatex">\[
+\frac{\partial L}{\partial w_1}=4\times w_2\times x=4\times2\times2=16
+\]</div>
+<p>反向传播结束，得到 $\frac{\partial L}{\partial w_1}=16,\; \frac{\partial L}{\partial w_2}=24 $。如果学习率 <span class="arithmatex">\(\eta=0.01\)</span>，使用普通 SGD 更新：</p>
+<div class="arithmatex">\[
+w_1^{new}=3-0.01\times16=2.84\\
+w_2^{new}=2-0.01\times24=1.76
+\]</div>
+<p>更新后的预测值为：</p>
+<div class="arithmatex">\[
+\hat y_{\text{new}}=2.84\times1.76\times2=9.9968
+\]</div>
+<p>新的损失为：</p>
+<div class="arithmatex">\[
+L_{\text{new}}=(9.9968-10)^2=0.00001024
+\]</div>
+<p>在这个例子中，一次参数更新就使损失从 4 降到了 0.00001024。实际神经网络的损失函数更加复杂，<strong>梯度下降并不保证每一步都降低损失</strong>，但优化的基本原理相同。</p>
+<h4 id="pytorch-autograd">PyTorch 的 autograd 如何计算？<a class="headerlink" href="#pytorch-autograd" title="Permanent link">&para;</a></h4>
+<p>PyTorch 不需要我们手动推导每个参数的导数，因为它有自动微分系统 <code>autograd</code>。仍然使用上面的数值例子：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 配置参数</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">w1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">w2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 前向传播</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">w1</span> <span class="o">*</span> <span class="n">x</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">w2</span> <span class="o">*</span> <span class="n">z</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">prediction</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+
+<span class="c1"># 反向传播</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"预测值："</span><span class="p">,</span> <span class="n">prediction</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>   <span class="c1"># 预测值： 12.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"损失："</span><span class="p">,</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>           <span class="c1"># 损失： 4.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"w1 的梯度："</span><span class="p">,</span> <span class="n">w1</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>   <span class="c1"># w1 的梯度： 16.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"w2 的梯度："</span><span class="p">,</span> <span class="n">w2</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>   <span class="c1"># w2 的梯度： 24.0</span>
+</code></pre></div>
+<p>从运行结果可以看出，PyTorch 计算的梯度与手动推导完全一致。PyTorch 的 <code>autograd</code> 是自动运行的机制，不需要在代码中显式写出 <code>autograd</code>。在这段代码中，autograd 主要发挥作用的地方有两处：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 第一处</span>
+<span class="n">w1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">w2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 第二处</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</code></pre></div>
+<p>这里，<strong><code>requires_grad=True</code> 表示需要追踪该张量参与的可微运算</strong>，它告诉 PyTorch 这两个张量需要计算梯度。当执行前向传播时，PyTorch 就会自动建立建立动态计算图，用于反向传播。</p>
+<p>对于 <code>nn.Linear</code>、<code>nn.Conv2d</code> 等模块中的可训练权重，PyTorch 默认已经将它们设置为需要梯度，因此不必逐个手动设置。</p>
+<p><code>loss.backward()</code> 在调用 PyTorch 的 autograd 引擎执行反向传播。 它会根据计算图，利用链式法则自动计算梯度，并保存到 <code>w1.grad</code> 和 <code>w2.grad</code>。</p>
+<p>整体自动微分系统 <code>autograd</code> 的步骤就是：</p>
+<ul>
+<li>开启相关张量的梯度追踪 <code>requires_grad=True</code>，让 PyTorch 建立动态计算图；</li>
+<li>再调用 <code>loss.backward()</code>，让 PyTorch 自动从损失开始，沿着之前的计算过程反过来逐步求导，最终算出每个参数的梯度。</li>
+</ul>
+<h4 id="autograd">为什么 autograd 能自动求导？<a class="headerlink" href="#autograd" title="Permanent link">&para;</a></h4>
+<p>PyTorch 在执行前向传播时，会为需要梯度的运算建立动态计算图（Computation Graph），记录张量之间的运算依赖关系，以及反向传播所需的信息。</p>
+<p>在前面例子中，执行前向传播时：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 前向传播</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">w1</span> <span class="o">*</span> <span class="n">x</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">w2</span> <span class="o">*</span> <span class="n">z</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">prediction</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+</code></pre></div>
+<p>PyTorch 会记录乘法、减法、平方等操作所形成的依赖关系。随后调用 <code>loss.backward()</code> 自动微分系统就会从损失节点开始，按照计算图的反向拓扑顺序，应用各运算对应的求导规则。</p>
+<p>PyTorch 的 <code>autograd</code> 使用的是反向模式自动微分（reverse-mode automatic differentiation），它依据运算的导数规则和链式法则计算梯度，通常不需要为每个参数单独重新运行一次完整的前向传播。</p>
+<h4 id="optimizerzero_grad">连续训练要用 <code>optimizer.zero_grad()</code><a class="headerlink" href="#optimizerzero_grad" title="Permanent link">&para;</a></h4>
+<p>默认情况下，调用 <code>loss.backward()</code> <strong>不会覆盖已有的</strong> <code>.grad</code>，而是把新梯度累加到其中。仍然假设 <span class="arithmatex">\(w_1=3,w_2=2\)</span>，第一次执行 <code>loss.backward()</code> 得到：
+$$
+w_1.grad=16,\;\; w_2.grad=24
+$$
+如果不清空梯度，又对相同参数重新进行一次前向传播并调用 <code>backward()</code>，新的梯度会累加：
+$$
+w_1.grad=16+16=32,\;\;w_2.grad=24+24=48
+$$
+也就是说，第二次计算结束后，<code>.grad</code> 保存的不是第二次单独计算的梯度，而是两次梯度的总和。如果训练时不需要累积梯度，就应当在每次反向传播前清空已有梯度：</p>
+<div class="highlight"><pre><span></span><code><span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>其中，<code>set_to_none=True</code> 表示将梯度属性设置为 <code>None</code>，而不是保留一个全零张量，这样通常可以减少内存操作；下一次反向传播时，PyTorch 会重新创建需要的梯度。它与把梯度设为零在某些情况下有区别：如果某个参数本轮没有收到梯度，<code>.grad=None</code> 通常会让优化器跳过该参数，而 <code>.grad=0</code> 仍可能触发优化器的某些更新行为。</p>
+<p>需要强调，梯度累加本身不是错误。梯度累积正是有意利用这个机制，把多个小批次的梯度累积起来，再统一更新一次参数。</p>
+<h4 id="_30">为什么需要梯度累积？<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h4>
+<p>梯度累积是指 <strong>连续处理多个小批次，只累积梯度，不立即更新参数，最后统一更新一次</strong>。 主要用于显存不足、无法直接使用大 batch 的情况。</p>
+<p>例如，我希望使用 batch_size=32 训练 CNN，但显存只能容纳 batch_size=8，那就需要连续执行 4 次 <code>backward()</code>，最后执行一次 <code>optimizer.step()</code>。也就是每次只向 GPU 输入 8 张图片，连续计算 4 次梯度，再更新一次参数。这样就能在不同时保存 32 张图片的计算图的情况下，得到与大批次训练相对应的梯度。</p>
+<p>下面是一个完整示例，实际批次大小为 8，累积 4 次，相当于每 32 个样本更新一次参数：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 配置：每 4 个小批次更新一次参数</span>
+<span class="n">accumulation_steps</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">step</span><span class="p">,</span> <span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">loader</span><span class="p">):</span>
+    <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+
+    <span class="p">(</span><span class="n">loss</span> <span class="o">/</span> <span class="n">accumulation_steps</span><span class="p">)</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">accumulation_steps</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>这里有三个关键点：</p>
+<ul>
+<li><code>loss / accumulation_steps</code> 用于计算平均梯度，如果不除以 4，累积得到的梯度就是四个小批次梯度之和，数值会比平均梯度大 4 倍；</li>
+<li>不能在每个小批次开始时执行 <code>zero_grad()</code>，否则之前累积的梯度会被清除。应该在每组累积开始前清空一次，并在 <code>optimizer.step()</code> 后清空，为下一组累积做准备；</li>
+<li><code>optimizer.step()</code> 只在达到累积步数后执行。前面 3 次 <code>backward()</code> 只是累积梯度，不更新参数。</li>
+</ul>
+<p>在模型参数保持不变、损失按样本正确平均、各样本计算相互独立的条件下，<strong>梯度累积与一次性使用大 batch 计算得到的梯度在数学上等价</strong>，实际浮点计算可能存在微小差异。</p>
+<p>但如果网络使用 Batch Normalization，情况就不同了。因为 BN 在训练时使用当前小批次的均值和方差，分成 4 个 batch_size=8 的小批次，与一次使用 batch_size=32，得到的 BN 统计量不同，因此前向输出和梯度也不一定相同。Dropout 等随机操作也会影响逐次计算结果。</p>
+<h4 id="_31">标准的训练步骤<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h4>
+<p>一个标准的训练步骤是：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 配置参数</span>
+<span class="n">batch_size</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">input_dim</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">num_classes</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">0.01</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">)</span>
+
+<span class="n">images</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">input_dim</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">)</span>
+
+<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 清空上一次的参数梯度</span>
+<span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>                 <span class="c1"># 前向传播：计算预测</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>       <span class="c1"># 计算损失</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                        <span class="c1"># 反向传播：计算梯度</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                       <span class="c1"># 利用梯度更新参数</span>
+</code></pre></div>
+<p>这段代码中，每一步的职责都不同：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>作用</th>
+<th>是否修改参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zero_grad()</code></td>
+<td>清空已有梯度</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>model(images)</code></td>
+<td>计算预测并建立自动微分所需的计算图</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>criterion(...)</code></td>
+<td>根据预测与标签计算损失</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>loss.backward()</code></td>
+<td>计算梯度并累加到 <code>.grad</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>optimizer.step()</code></td>
+<td>根据梯度更新参数</td>
+<td><strong>是</strong></td>
+</tr>
+</tbody>
+</table>
+<p>特别注意，<code>loss.backward()</code> 和 <code>optimizer.step()</code> 不能混为一谈。前者是计算每个参数应该往哪个方向调整，后者才真正执行调整。</p>
+<hr />
+<h2 id="_32">优化器、学习率与权重衰减<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h2>
+<h3 id="sgdadamadamw">SGD、Adam、AdamW 优化器<a class="headerlink" href="#sgdadamadamw" title="Permanent link">&para;</a></h3>
+<p>优化器（Optimizer）是 <strong>利用</strong> <code>loss.backward()</code> <strong>计算出的梯度，决定每个参数应该如何更新</strong>。优化器是执行参数更新算法的具体机制，SGD、SGD + Momentum、Adam、AdamW 都属于优化器，它们的区别在于如何利用梯度计算参数变化量 <span class="arithmatex">\(\Delta w\)</span>。经典优化器如下：</p>
+<table>
+<thead>
+<tr>
+<th>优化器</th>
+<th>思想</th>
+<th>常用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SGD + momentum</td>
+<td>用历史梯度形成惯性，方向更平滑</td>
+<td>经典 CNN、大规模视觉训练</td>
+</tr>
+<tr>
+<td>Adam</td>
+<td>每个参数自适应调整步长</td>
+<td>快速原型、Transformer、复杂训练</td>
+</tr>
+<tr>
+<td>AdamW</td>
+<td>将权重衰减与 Adam 更新解耦</td>
+<td>当前通用首选，尤其预训练模型微调</td>
+</tr>
+</tbody>
+</table>
+<p>对于 CNN，从头训练时 SGD + Momentum 是重要的经典基线；对于预训练模型微调、Transformer 和多数需要快速建立基线的任务，AdamW 通常是更方便的起点。但不存在适用于所有任务的最优优化器。</p>
+<h4 id="sgd">SGD：沿梯度反方向更新参数<a class="headerlink" href="#sgd" title="Permanent link">&para;</a></h4>
+<p>前面提到的梯度下降就是一种基本优化原理，SGD（Stochastic Gradient Descent，随机梯度下降）则是这一原理的具体应用。所以 SGD 用的就是梯度下降的公式，假设某个参数为 <span class="arithmatex">\(w\)</span>，损失函数为 <span class="arithmatex">\(L\)</span>，学习率为 <span class="arithmatex">\(\eta\)</span>，则更新公式为：
+$$
+w_{\text{new}}=w-\eta\frac{\partial L}{\partial w}
+$$
+例如，当前参数为 2，梯度为 0.6，学习率为 0.1，则计算出 <span class="arithmatex">\(w_{\text{new}}=2-0.1\times0.6=1.94\)</span>。SGD 的计算就是梯度下降，应用主要体现在 <strong>SGD 规定了梯度是根据哪些训练样本计算出来的</strong>，SGD 一般有三种方式（假设训练集有 10000 张图）：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>每次使用的数据</th>
+<th>对应的更新次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch Gradient Descent（批量梯度下降）</td>
+<td>10,000 张</td>
+<td>1 次</td>
+</tr>
+<tr>
+<td>Stochastic Gradient Descent（严格意义的随机梯度下降）</td>
+<td>1 张</td>
+<td>10,000 次</td>
+</tr>
+<tr>
+<td>Mini-batch SGD（小批量随机梯度下降）</td>
+<td>例如 100 张</td>
+<td>100 次</td>
+</tr>
+</tbody>
+</table>
+<p>SGD 通常使用随机抽取的 mini-batch 计算梯度，因为每次样本不同，对参数的调整要求不同，所以每次算出来的梯度方向也会不同。<strong>不需要让每次梯度都相同，而是要让这些存在随机波动的梯度，在多次更新后仍然能够推动模型整体朝降低损失的方向前进。</strong> Mini-batch 梯度存在波动是正常现象，并不意味着计算错误。</p>
+<p>那为什么不直接使用整个训练集计算梯度？使用整个训练集计算梯度，确实能够得到当前参数下训练集平均损失的精确梯度，但有两个实际问题：</p>
+<ul>
+<li>首先，数据集可能非常大，一次处理全部数据需要大量显存和计算资源；</li>
+<li>其次，必须遍历全部数据才能更新一次参数，更新频率较低。</li>
+</ul>
+<p>Mini-batch SGD 则利用一小部分样本的平均梯度来估计整个训练集的梯度。<strong>虽然单次估计存在噪声，但可以更频繁地更新参数，并且适合 GPU 并行计算</strong>。</p>
+<h4 id="mini-batch">Mini-batch 计算梯度不同，模型仍然能够学好<a class="headerlink" href="#mini-batch" title="Permanent link">&para;</a></h4>
+<p>完整训练集计算出的平均梯度为 <span class="arithmatex">\(\frac{\partial L_{\text{全数据}}}{\partial w}=2\)</span>，如果每次只抽取部分图片，得到的梯度可能是：</p>
+<table>
+<thead>
+<tr>
+<th>Mini-batch</th>
+<th>计算出的梯度</th>
+<th>学习率为 0.1 时，参数变化量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 批</td>
+<td>3.0</td>
+<td>−0.30</td>
+</tr>
+<tr>
+<td>第 2 批</td>
+<td>1.0</td>
+<td>−0.10</td>
+</tr>
+<tr>
+<td>第 3 批</td>
+<td>−0.5</td>
+<td>+0.05</td>
+</tr>
+<tr>
+<td>第 4 批</td>
+<td>4.5</td>
+<td>−0.45</td>
+</tr>
+</tbody>
+</table>
+<p>可以看到，第三批甚至产生了与整体梯度相反的方向。但所有变化量加起来为：
+$$
+-0.30-0.10+0.05-0.45=-0.80
+$$
+整体上，参数仍然朝减小 <span class="arithmatex">\(w\)</span> 的方向移动，与完整训练集梯度为正所指示的下降方向一致。关键在于：在均匀随机抽样、使用适当的平均损失等条件下，<strong>mini-batch 梯度是完整训练集梯度的无偏估计</strong>。也就是说，如果固定当前参数，反复随机抽取 mini-batch，梯度的期望等于完整训练集梯度：
+$$
+\mathbb E\left[ \frac{\partial L_{\text{mini-batch}}}{\partial w} \right] = \frac{\partial L_{\text{全数据}}}{\partial w}
+$$
+因此，虽然单次梯度有偏离，但从统计意义上看，它仍然提供了正确的优化方向信息。不同 mini-batch 算出的梯度会有一些随机变化，这并非完全有害，因为 <strong>随机性有时能帮助模型摆脱某些不理想的位置</strong>，继续寻找损失更低的参数。</p>
+<p>实际训练中，主要通过以下几种方法减轻 mini-batch 梯度的波动，但不能彻底消除它：</p>
+<ul>
+<li><strong>使用合适的 batch size</strong>。 让 batch size 增大，每次梯度由更多样本平均得到，通常更接近完整训练集的梯度，随机波动相应减小。但这通常需要越多显存，因此需要在梯度稳定性和资源开销之间权衡。</li>
+<li><strong>使用 Momentum</strong>。 这是你接下来学习 SGD + Momentum 的直接原因。普通 SGD 只看当前梯度，而 Momentum 会综合历史梯度。</li>
+<li><strong>调整学习率。</strong> 学习率过大时，即使梯度只是短暂偏离，也可能导致参数剧烈震荡；学习率适当减小后，每次更新幅度更小，训练通常更加稳定。因此，训练中经常使用学习率衰减，让模型在训练后期以更小的步长逐渐接近较好的解。</li>
+</ul>
+<h4 id="sgd-momentum">SGD + Momentum：利用历史梯度形成惯性<a class="headerlink" href="#sgd-momentum" title="Permanent link">&para;</a></h4>
+<p>动量（Momentum）<strong>在 SGD 的基础上增加一个变量 <span class="arithmatex">\(v\)</span>，用于保存历史梯度的累积信息</strong>。更新过程分为两步：</p>
+<ul>
+<li>
+<p>第一步，根据旧的动量 <span class="arithmatex">\(v\)</span> 和当前梯度，计算新的动量：
+  $$
+  v_{\text{new}} = \mu v+\frac{\partial L}{\partial w}
+  $$
+  其中，<span class="arithmatex">\(\mu\)</span> 是动量系数，常用值为 0.9。</p>
+</li>
+<li>
+<p>第二步，使用新的动量更新参数：
+  $$
+  w_{\text{new}} = w-\eta\, v_{\text{new}}=w-\eta\,(\mu v+\frac{\partial L}{\partial w})
+  $$</p>
+</li>
+</ul>
+<p>注意这里的先后关系：<strong>先计算 <span class="arithmatex">\(v_{new}\)</span>，再用 <span class="arithmatex">\(v_{new}\)</span> 更新参数</strong>，而不是使用旧的 <span class="arithmatex">\(v\)</span>。假设模型有参数 <span class="arithmatex">\(w\)</span>，动量系数为 <span class="arithmatex">\(\mu=0.9\)</span>，初始动量都为 0。根据计算出的梯度不同，会有两种情况：</p>
+<ul>
+<li>稳定方向：动量不断积累</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>更新次数</th>
+<th>当前梯度</th>
+<th>旧动量 <span class="arithmatex">\(v\)</span></th>
+<th>新动量 <span class="arithmatex">\(v_{new}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>+2</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9\times0+2=2\)</span></td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>+2</td>
+<td>2</td>
+<td><span class="arithmatex">\(0.9\times2+2=3.8\)</span></td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>+2</td>
+<td>3.8</td>
+<td><span class="arithmatex">\(0.9\times3.8+2=5.42\)</span></td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>+2</td>
+<td>5.42</td>
+<td><span class="arithmatex">\(0.9\times5.42+2=6.878\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>可以看到，虽然每次当前梯度都是 +2，但由于历史梯度不断积累，参数沿负方向移动的越来越快。</p>
+<ul>
+<li>震荡方向：正负梯度相互抵消</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>更新次数</th>
+<th>当前梯度</th>
+<th>旧动量 <span class="arithmatex">\(v\)</span></th>
+<th>新动量 <span class="arithmatex">\(v_{new}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>+2</td>
+<td>0</td>
+<td><span class="arithmatex">\(0.9\times0+2=2\)</span></td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>−2</td>
+<td>2</td>
+<td><span class="arithmatex">\(0.9\times2+(-2)=-0.2\)</span></td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>+2</td>
+<td>-0.2</td>
+<td><span class="arithmatex">\(0.9\times(-0.2)+2=1.82\)</span></td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>−2</td>
+<td>1.82</td>
+<td><span class="arithmatex">\(0.9\times1.82+(-2)=-0.362\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>注意第二次，虽然当前梯度突然变成 −2，但由于历史动量仍为 +2，新动量不是 −2 而是 −0.2。</p>
+<p>对比普通 SGD，如果没有动量，梯度在 +2 和 −2 之间交替，就会使参数每次分别移动 −0.2 和 +0.2。加入动量后，反向移动的幅度明显受到历史梯度的影响。</p>
+<p>在 PyTorch 中实现如下：</p>
+<div class="highlight"><pre><span></span><code><span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">momentum</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+</code></pre></div>
+<p>SGD + Momentum 在经典 CNN（例如 ResNet）的从头训练中应用广泛，通常需要结合学习率调度策略。</p>
+<h4 id="adam">Adam：为不同参数自适应调整更新尺度<a class="headerlink" href="#adam" title="Permanent link">&para;</a></h4>
+<p>SGD + Momentum 使用历史梯度改善更新方向，但不同参数仍然共享同一个基础学习率。Adam 则进一步考虑，不同参数的梯度大小和变化情况可能不同，因此应该 <strong>根据各自的历史梯度调整更新尺度</strong>。</p>
+<p>Adam 为每个参数维护两个变量：
+- <span class="arithmatex">\(m\)</span>：梯度的一阶矩估计，可以理解为历史梯度的指数加权平均。
+- <span class="arithmatex">\(v\)</span>：梯度平方的二阶原始矩估计，可以理解为历史梯度平方的指数加权平均。</p>
+<p>更新过程分为以下步骤：</p>
+<ul>
+<li>第一步：更新一阶矩</li>
+</ul>
+<p>$$
+  m_{\text{new}}=\beta_1m+(1-\beta_1)\frac{\partial L}{\partial w}
+  $$</p>
+<p>其中，\beta_1 通常取 0.9。这一步与 Momentum 类似，用历史梯度信息反映主要更新方向。</p>
+<ul>
+<li>第二步：更新二阶矩</li>
+</ul>
+<p>$$
+  v_{\text{new}}=\beta_2v+(1-\beta_2)\left(\frac{\partial L}{\partial w}\right)^2
+  $$</p>
+<p>其中，<span class="arithmatex">\(\beta_2\)</span> 通常取 0.999。因为梯度被平方，所以无论梯度为正还是负，都会对 <span class="arithmatex">\(v_{\text{new}}\)</span> 产生非负贡献。梯度平方长期较大的参数，其二阶矩通常也较大。</p>
+<ul>
+<li>第三步：进行偏差修正</li>
+</ul>
+<p>由于 Adam 通常把初始的 <span class="arithmatex">\(m\)</span> 和 <span class="arithmatex">\(v\)</span> 设置为 0，刚开始得到的一阶矩和二阶矩会受到零初始化的影响，因此需要进行偏差修正。假设当前是第 <span class="arithmatex">\(k\)</span> 次参数更新：</p>
+<p>$$
+  \hat m_{\text{new}}=\frac{m_{\text{new}}}{1-\beta_1^k}\;,\;\;\hat v_{\text{new}}=\frac{v_{\text{new}}}{1-\beta_2^k}
+  $$</p>
+<p>这里的 <span class="arithmatex">\(k\)</span> 只是已经执行到第几次更新，并不是参数的新旧下标。</p>
+<ul>
+<li>第四步：更新参数</li>
+</ul>
+<p>$$
+  w_{\text{new}}=w-\eta\frac{\hat m_{\text{new}}}{\sqrt{\hat v_{\text{new}}}+\epsilon}
+  $$</p>
+<p>其中，<span class="arithmatex">\(\epsilon\)</span> 是一个很小的正数，常用值为 <span class="arithmatex">\(10^{-8}\)</span>，用于数值稳定。</p>
+<p>理解 Adam 最重要的是这个分式：</p>
+<div class="arithmatex">\[
+\frac{\hat m_{\text{new}}}
+{\sqrt{\hat v_{\text{new}}}+\epsilon}
+\]</div>
+<p>分子反映梯度的主要方向，分母根据梯度平方的历史尺度调整更新幅度。如果某个参数的梯度长期较大，分母也通常较大，从而对更新进行缩放；梯度长期较小时，分母也相应较小。</p>
+<p>这不意味着小梯度一定产生更大的更新，因为分子和分母会同时变化。</p>
+<p>PyTorch 实现：</p>
+<p><div class="highlight"><pre><span></span><code><span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span>
+    <span class="n">lr</span><span class="o">=</span><span class="mf">1e-3</span>
+<span class="p">)</span>
+</code></pre></div>
+Adam 通常能较快建立训练基线，适用于多种复杂优化任务。</p>
+<p>【学到 <strong>四、AdamW：将权重衰减与 Adam 更新分开</strong>】</p>
+<h3 id="_33">学到这里<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h3>
+<h3 id="_34">学到这里<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h3>
+<h3 id="_35">学到这里<a class="headerlink" href="#_35" title="Permanent link">&para;</a></h3>
+<h3 id="62">6.2 学习率为什么影响收敛？<a class="headerlink" href="#62" title="Permanent link">&para;</a></h3>
+<p>学习率 <code>lr</code> 是每次沿负梯度走多远：</p>
+<div class="highlight"><pre><span></span><code>参数新值 = 参数旧值 - lr × 梯度
+</code></pre></div>
+<p>把 loss 想成一座有雾的山：</p>
+<ul>
+<li><strong>太大</strong>：一步跨过山谷，到两侧来回震荡，loss 不降甚至发散（出现 NaN）。</li>
+<li><strong>太小</strong>：每步像挪脚，稳定但训练极慢，有限 epoch 内还没到谷底。</li>
+<li><strong>合适</strong>：能较快下降，又能在谷底附近细调。</li>
+</ul>
+<p>学习率通常是训练中最重要的超参数。遇到不收敛，先检查学习率、数据和标签，再怀疑模型结构。</p>
+<blockquote>
+<p><strong>实际与面试都应会说：如何找 lr？</strong> 用短跑实验看 train loss：发散就降 3～10 倍，下降极慢就升 3～10 倍，再在合适数量级细调；也可以做 LR range test。不要只看最终 accuracy，它可能掩盖早期的不稳定。</p>
+</blockquote>
+<h3 id="63-warmup-scheduler">6.3 warmup 与 scheduler<a class="headerlink" href="#63-warmup-scheduler" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Warmup</strong>：开始几百/几千步从很小 lr 逐渐升到目标 lr。训练初期权重随机、统计量未稳定，尤其大 batch 或预训练模型微调时更安全。</li>
+<li><strong>Scheduler</strong>：让 lr 随训练过程变化。常见 <code>CosineAnnealingLR</code> 平滑衰减，<code>StepLR</code> 定期下降，<code>ReduceLROnPlateau</code> 在验证指标停滞时下降。</li>
+</ul>
+<p>直觉：前期步子大，快速到达较好区域；后期步子小，精细收敛。</p>
+<p>调度器还涉及一个常见工程陷阱：有些按 <strong>epoch</strong> 调用，有些按 <strong>optimizer update</strong> 调用。若使用梯度累积或分布式训练，必须先明确 <code>T_max</code>、warmup steps 和总 step 数对应哪个单位，否则学习率曲线会被悄悄拉长或压缩。</p>
+<h3 id="64-weight-decay">6.4 weight decay 与正则化<a class="headerlink" href="#64-weight-decay" title="Permanent link">&para;</a></h3>
+<p>weight decay 倾向于限制权重不要无限变大，降低模型死记硬背训练数据的机会。它是常用正则化手段，但通常不对 BN/LN 的缩放偏移参数和 bias 使用 weight decay。</p>
+<p>不要混淆：对 SGD 而言 L2 正则与 weight decay 很接近；对 Adam，推荐直接使用 AdamW，因为其 weight decay 定义更清晰。</p>
+<hr />
+<h2 id="7-batch-size">7. Batch Size、精度与梯度稳定性<a class="headerlink" href="#7-batch-size" title="Permanent link">&para;</a></h2>
+<h3 id="71-batch-size">7.1 Batch Size 为什么影响训练？<a class="headerlink" href="#71-batch-size" title="Permanent link">&para;</a></h3>
+<p>一个 batch 的梯度只是全体训练数据梯度的估计。</p>
+<ul>
+<li><strong>小 batch</strong>：估计噪声大，曲线抖动；有时这种噪声帮助跳出差的局部区域，泛化不错，但吞吐低、BN 不稳定。</li>
+<li><strong>大 batch</strong>：梯度更接近全局平均，训练曲线稳、GPU 利用率高；但吃显存，往往需要调整学习率和 warmup，泛化未必更好。</li>
+</ul>
+<p>经验上，有效 batch 增大 <code>k</code> 倍时，可以把学习率近似提高 <code>k</code> 倍作为起点（线性缩放规则），但不是定律，必须观察 loss。显存受限时优先使用梯度累积，而不是盲目缩小图像或模型。</p>
+<p>更深一层看，batch size 控制的是梯度估计噪声与每个 epoch 的更新次数：同样训练一个 epoch，batch 从 32 增到 256，参数更新次数会减少 8 倍。比较不同 batch 的实验时，应同时报告总 update 数、训练样本数和学习率策略；只固定 epoch 数往往不公平。</p>
+<h3 id="72-ampfp16bf16">7.2 AMP、FP16、BF16<a class="headerlink" href="#72-ampfp16bf16" title="Permanent link">&para;</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

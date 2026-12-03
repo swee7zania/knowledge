@@ -1,0 +1,284 @@
+
+/* MkDocs Material 极简导航栏样式 */
+
+/* 浅色模式 */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-bg-color: #24292f;
+  --md-accent-fg-color: #555555;
+  --md-typeset-a-color: #444444;
+}
+
+/* 深色模式 */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #1e1e1e;
+  --md-primary-bg-color: #e5e5e5;
+  --md-accent-fg-color: #bdbdbd;
+}
+
+/* 顶部导航栏 */
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* 顶部标签导航 */
+.md-tabs {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* 左侧导航文字 */
+.md-nav__link {
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+/* 当前选中项 */
+.md-nav__item .md-nav__link--active {
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+
+/* 鼠标悬停 */
+.md-nav__link:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* 去掉顶部导航多余阴影 */
+.md-header--shadow {
+  box-shadow: none;
+}
+
+
+/* 首页hero区域 */
+.home-hero {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+.home-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+.home-hero h1 {
+  margin:0 0 0.6rem;
+}
+.home-hero p {
+  font-size:1.05rem;
+  color:#555;
+}
+
+/* 分割间隔，代替 ---，可自由调大小 */
+.divider-space {
+  height: 1.8rem;
+}
+
+/* 卡片网格 */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem; /* 卡片之间间距，比原来缩小 */
+  margin: 0.5rem 0;
+}
+.home-card {
+  display:block;
+  padding:1.2rem;
+  border:1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+.home-card:hover {
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.home-card-icon {
+  font-size:1.4rem;
+  display:block;
+  margin-bottom:0.4rem;
+}
+.home-card h3 {
+  margin:0 0 0.3rem;
+  font-size:1.1rem;
+}
+.home-card p {
+  margin:0 0 0.5rem;
+  color:#555;
+  font-size:0.92rem;
+}
+.home-card-arrow {
+  color: var(--md-primary-fg-color);
+  font-weight: bold;
+}
+
+/* 关于知识库底部空白 */
+.bottom-blank {
+  height: 8rem;
+}
+
+/* 手机端自动单列 */
+@media screen and (max-width: 600px) {
+  .home-hero {
+    padding: 1.5rem 0;
+  }
+  .home-hero h1 {
+    font-size: 1.9rem;
+  }
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+  .md-typeset .home-card {
+    min-height: 130px;
+  }
+}
+
+
+/* ===== 极简左侧导航 ===== */
+
+/* 一级分类：深灰色、半粗体 */
+.md-sidebar--primary .md-nav--primary
+.md-nav__item--nested > .md-nav__link {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+  margin: .8rem 0 .4rem;
+}
+
+/* 二级笔记：较小字号、浅灰色 */
+.md-sidebar--primary .md-nav--primary
+.md-nav__item--nested > .md-nav
+.md-nav__link {
+  font-size: .72rem;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.7;
+}
+
+/* 子笔记缩进 */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav--primary
+  .md-nav__item--nested > .md-nav {
+    padding-left: .8rem;
+  }
+}
+
+/* 当前页面：无背景，仅文字加深 */
+.md-sidebar--primary .md-nav__link--active {
+  background: transparent !important;
+  color: var(--md-default-fg-color) !important;
+  font-weight: 600 !important;
+}
+
+/* 当前笔记：左侧细竖线 */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav--primary
+  .md-nav__item--nested > .md-nav
+  .md-nav__link--active {
+    border-left: 2px solid var(--md-default-fg-color);
+    padding-left: .5rem;
+    margin-left: -.6rem;
+  }
+}
+
+/* 悬停：只改变文字颜色 */
+.md-sidebar--primary .md-nav__link:hover {
+  color: var(--md-default-fg-color);
+}
+
+/* 去掉导航项背景与圆角 */
+.md-sidebar--primary .md-nav__link {
+  background: transparent !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 分类之间适当留白 */
+.md-sidebar--primary .md-nav__item--nested {
+  margin-bottom: .35rem;
+}
+
+/* ========== 正文标题 h1-h4 加粗｜稳重区分色 ========== */
+[data-md-color-scheme="default"] .md-typeset h1 {
+  font-weight: 750 !important;
+  color: #00796B !important; /* 原h2：深青绿 */
+  border-bottom: 1px solid #c6e8e5;
+  padding-bottom: 0.35rem;
+}
+[data-md-color-scheme="default"] .md-typeset h2 {
+  font-weight: 720 !important;
+  color: #1565C0 !important; /* 原h1：深蓝 */
+  border-bottom: 1px solid #c8def4;
+  padding-bottom: 0.25rem;
+}
+[data-md-color-scheme="default"] .md-typeset h3 {
+  font-weight: 700 !important;
+  color: #8E24AA !important; /* 更鲜亮一点的紫，区别于黑色 */
+}
+[data-md-color-scheme="default"] .md-typeset h4 {
+  font-weight: 700 !important;
+  color: #E65100 !important; /* 暗橙 */
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  font-weight: 750 !important;
+  color: #4DB6AC !important;
+  border-bottom: 1px solid #20524d;
+  padding-bottom: 0.35rem;
+}
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  font-weight: 720 !important;
+  color: #64B5F6 !important;
+  border-bottom: 1px solid #244466;
+  padding-bottom: 0.25rem;
+}
+[data-md-color-scheme="slate"] .md-typeset h3 {
+  font-weight: 700 !important;
+  color: #CE93D8 !important; /* 浅紫，深色模式很清晰 */
+}
+[data-md-color-scheme="slate"] .md-typeset h4 {
+  font-weight: 700 !important;
+  color: #FF9800 !important;
+}
+
+.md-typeset h1 {
+  margin-top: 2em !important;
+  margin-bottom: 0.8em !important;
+}
+.md-typeset h2 {
+  margin-top: 1.7em !important;
+  margin-bottom: 0.65em !important;
+}
+.md-typeset h3 {
+  margin-top: 1.4em !important;
+  margin-bottom: 0.5em !important;
+}
+.md-typeset h4 {
+  margin-top: 1.2em !important;
+  margin-bottom: 0.4em !important;
+  font-size: 1.15em !important;
+}
+
+/* 中间文档区域：左右侧边栏宽度不变，中间自适应拉伸 */
+.md-grid {
+  max-width: 1400px !important;
+}
+
+/* 右侧目录（toc）层级缩进加大 */
+.md-nav--secondary .md-nav__item {
+  padding-left: 0.2rem !important;
+}
+.md-nav--secondary .md-nav__item .md-nav__item {
+  padding-left: 0.35rem !important;
+}
+
+/* 右侧目录（TOC）加宽 */
+.md-sidebar--secondary {
+  width: 14rem !important;
+}
+
+/* 右侧目录内公式字号 */
+.md-nav--secondary .MathJax {
+  font-size: 1em !important;
+}
