@@ -21,17 +21,17 @@
   <span class="home-card-arrow">↗</span>
 </a>
 
-<a class="home-card" href="高等数学/demo/">
+<a class="home-card" href="高等数学/高等数学基础/">
   <span class="home-card-icon">◇</span>
   <h3>高等数学</h3>
   <p>微积分、线性代数、概率与统计。</p>
   <span class="home-card-arrow">↗</span>
 </a>
 
-<a class="home-card" href="阅读笔记/demo/">
+<a class="home-card" href="图像处理/demo/">
   <span class="home-card-icon">▤</span>
-  <h3>阅读笔记</h3>
-  <p>阅读记录、思考与知识总结。</p>
+  <h3>图像处理</h3>
+  <p>图像基础、变换与视觉算法原理。</p>
   <span class="home-card-arrow">↗</span>
 </a>
 
