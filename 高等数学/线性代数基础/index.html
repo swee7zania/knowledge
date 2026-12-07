@@ -1,0 +1,3134 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A personal sanctuary of knowledge, discovery, and endless curiosity.">
+      
+      
+      
+      
+        <link rel="prev" href="../%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80/">
+      
+      
+        <link rel="next" href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>线性代数基础 - Zania's Athenaeum</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-header__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zania's Athenaeum
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              线性代数基础
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey"  aria-label="切换深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="grey"  aria-label="切换浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CNN%E4%B8%8E%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
+          
+  
+  
+  深度学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../%E5%BE%AE%E7%A7%AF%E5%88%86%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
+          
+  
+  
+  高等数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-tabs__link">
+          
+  
+  
+  图像处理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/%E9%83%A8%E7%BD%B2/" class="md-tabs__link">
+          
+  
+  
+  学习资料
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-nav__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Zania's Athenaeum
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    深度学习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    深度学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CNN%E4%B8%8E%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN与训练基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高等数学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    高等数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%BE%AE%E7%A7%AF%E5%88%86%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数基础
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代数基础
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="代数基础">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自然常数 \(e\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="自然常数 \(e\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(e^x\) 的重要性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ln-x-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自然对数 \(\ln x\)：以 \(e\) 为底的对数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在深度学习中的应用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        虚数与复数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="虚数与复数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        虚数和复数的定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共轭复数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        复数的乘法：为什么与旋转有关？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        复平面：复数的极坐标形式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        欧拉公式：指数与复数的联系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性代数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="线性代数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向量与范数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="向量与范数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向量的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#norm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向量长度：范数（Norm）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内积（点积）与正交
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="内积（点积）与正交">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内积（点积）：衡量两个向量有多大程度的方向一致性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正交：两个向量互相垂直
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性组合与张成空间
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="线性组合与张成空间">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性组合：向量的加权相加
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        张成空间：所有线性组合能到达的范围
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性相关与线性无关
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基与维度
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="基与维度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基：用最少的独立方向描述整个空间
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        维度：一个空间有多少个独立方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        理解 Embedding 和特征空间
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        矩阵与线性变换
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="矩阵与线性变换">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么矩阵的每一列都很重要？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        矩阵乘法：行乘列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        矩阵乘法通常不能交换顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        秩、行列式与逆矩阵
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="秩、行列式与逆矩阵">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        秩（Rank）：矩阵保留了多少独立方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        行列式：矩阵把面积或体积改变了多少倍
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        逆矩阵：如何撤销一个线性变换？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        特征值与特征向量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="特征值与特征向量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        特征值的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对角化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="对角化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对角化的公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何得到 \(AP=PD\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么对角化有用？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积与张量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="外积与张量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积：两个向量生成一个矩阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积与叉积的区别
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        张量：深度学习中的 Tensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积和张量的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图像处理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    图像处理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/%E9%83%A8%E7%BD%B2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代数基础
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="代数基础">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自然常数 \(e\)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="自然常数 \(e\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(e^x\) 的重要性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ln-x-e" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自然对数 \(\ln x\)：以 \(e\) 为底的对数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在深度学习中的应用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        虚数与复数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="虚数与复数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        虚数和复数的定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共轭复数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        复数的乘法：为什么与旋转有关？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        复平面：复数的极坐标形式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        欧拉公式：指数与复数的联系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性代数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="线性代数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向量与范数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="向量与范数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向量的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#norm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        向量长度：范数（Norm）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内积（点积）与正交
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="内积（点积）与正交">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内积（点积）：衡量两个向量有多大程度的方向一致性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正交：两个向量互相垂直
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性组合与张成空间
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="线性组合与张成空间">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性组合：向量的加权相加
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        张成空间：所有线性组合能到达的范围
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性相关与线性无关
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基与维度
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="基与维度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基：用最少的独立方向描述整个空间
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        维度：一个空间有多少个独立方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        理解 Embedding 和特征空间
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        矩阵与线性变换
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="矩阵与线性变换">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么矩阵的每一列都很重要？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        矩阵乘法：行乘列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        矩阵乘法通常不能交换顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        秩、行列式与逆矩阵
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="秩、行列式与逆矩阵">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        秩（Rank）：矩阵保留了多少独立方向
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        行列式：矩阵把面积或体积改变了多少倍
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        逆矩阵：如何撤销一个线性变换？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        特征值与特征向量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="特征值与特征向量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        特征值的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对角化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="对角化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对角化的公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何得到 \(AP=PD\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么对角化有用？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积与张量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="外积与张量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积：两个向量生成一个矩阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积与叉积的区别
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        张量：深度学习中的 Tensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        外积和张量的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">线性代数基础<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">代数基础<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><strong>指数与对数是互逆运算，复数是实数的扩展。</strong> 对深度学习而言，指数和自然对数直接出现在 Softmax、交叉熵损失函数和概率计算中；复数主要用于傅里叶变换、信号处理及部分特殊神经网络。</p>
+<h3 id="e">自然常数 <span class="arithmatex">\(e\)</span><a class="headerlink" href="#e" title="Permanent link">&para;</a></h3>
+<p>自然常数 <span class="arithmatex">\(e\)</span> 和 <span class="arithmatex">\(pi\)</span> 一样，是一个自然出现的基本常数，大约等于 <span class="arithmatex">\(e \approx 2.71828\)</span>。它来自连续复利，假设存入 1 元，年利率 100%，一年后获得多少取决于计息方式：</p>
+<ul>
+<li>
+<p>如果一年只计息一次：<span class="arithmatex">\(本金 + 利息 = 1 \times (1+1) = 2\)</span></p>
+</li>
+<li>
+<p>如果半年计息一次，每次利率为 50%：<span class="arithmatex">\(1 \times \left(1 + \frac{1}{2}\right)^2 = 2.25\)</span></p>
+</li>
+<li>
+<p>如果每月计息一次：<span class="arithmatex">\(1 \times \left(1 + \frac{1}{12}\right)^{12} \approx 2.613\)</span></p>
+</li>
+<li>
+<p>如果天天计息一次：<span class="arithmatex">\(1 \times \left(1 + \frac{1}{365}\right)^{365} \approx 2.714\)</span></p>
+</li>
+<li>当复利次数无限多，结果就趋近于 <span class="arithmatex">\(e=1+1+\frac{2!}{1}+\frac{3!}{1}+\frac{4!}{1}+\dots \approx 2.71828\)</span>。</li>
+</ul>
+<p>换句话说，<strong><span class="arithmatex">\(e\)</span>​ 描述了增长达到极限时的最大速度</strong>。因此 <span class="arithmatex">\(e\)</span>​ 的极限定义为自然常数：</p>
+<div class="arithmatex">\[
+e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.71828
+\]</div>
+<h4 id="ex"><span class="arithmatex">\(e^x\)</span> 的重要性<a class="headerlink" href="#ex" title="Permanent link">&para;</a></h4>
+<p>指数函数可以有不同的底数，例如 <span class="arithmatex">\(2^x,3^x,10^x\)</span>，但以 <span class="arithmatex">\(e\)</span> 为底数的指数函数有一个非常特殊的性质：</p>
+<div class="arithmatex">\[
+\frac{d}{dx}e^x=e^x
+\]</div>
+<p>也就是说，<strong>函数在某个位置的值，恰好等于它在这个位置的变化率</strong>。举几个例子：</p>
+<ul>
+<li>
+<p>在 <span class="arithmatex">\(x=0\)</span> 时：<span class="arithmatex">\(e^0=1\)</span>，所以 <span class="arithmatex">\((e^x)'|_{x=0}=1\)</span></p>
+</li>
+<li>
+<p>在 <span class="arithmatex">\(x=1\)</span> 时：<span class="arithmatex">\(e^1\approx2.718\)</span>，所以 <span class="arithmatex">\((e^x)'|_{x=1}\approx2.718\)</span></p>
+</li>
+</ul>
+<p>如果函数值变大，它的变化率也同步变大。这让 <span class="arithmatex">\(e^x\)</span> 在求导和构建数学模型时非常方便。相比之下，一般指数函数 <span class="arithmatex">\(a^x\)</span> 求导比较麻烦：</p>
+<div class="arithmatex">\[
+\frac{d}{dx}a^x=a^x\ln a
+\]</div>
+<p>可以看到，一般指数函数求导以后，额外多出来个 <span class="arithmatex">\(\ln a\)</span>，就不利于计算了。直接选择底数 (a=e$，由于 <span class="arithmatex">\(\ln e=1\)</span>，公式就简化成 <span class="arithmatex">\(e^x\)</span>，<strong>完全没有多出来的系数</strong>。所以 <span class="arithmatex">\(e^x\)</span> 在增长、衰减、复利、人口增长、放射性衰减、物理振动等模型里无处不在。</p>
+<h4 id="ln-x-e">自然对数 <span class="arithmatex">\(\ln x\)</span>：以 <span class="arithmatex">\(e\)</span> 为底的对数<a class="headerlink" href="#ln-x-e" title="Permanent link">&para;</a></h4>
+<p>自然对数的定义是：</p>
+<div class="arithmatex">\[
+\ln x=\log_e x
+\]</div>
+<p>它回答的问题是 <strong>(e$ 的多少次方等于 <span class="arithmatex">\(x\)</span></strong>，例如：</p>
+<div class="arithmatex">\[
+e^0=1\implies\ln1=0\\e^1=e\implies\ln e=1\\e^2\approx7.389\implies\ln7.389\approx2
+\]</div>
+<p>因为指数和对数互为反函数，所以：</p>
+<div class="arithmatex">\[
+\ln(e^x)=x\,;\quad e^{\ln x}=x,\;x&gt;0
+\]</div>
+<p>自然对数的导数为：</p>
+<div class="arithmatex">\[
+\frac{d}{dx}\ln x=\frac1x
+\]</div>
+<p>这说明 <span class="arithmatex">\(x\)</span> 越大，自然对数增长得越慢。例如，在 <span class="arithmatex">\(x=1\)</span> 时，斜率为 1；在 <span class="arithmatex">\(x=10\)</span> 时，斜率只有 0.1；在 <span class="arithmatex">\(x=100\)</span> 时，斜率只有 0.01。因此，自然对数能够把很大的正数压缩到相对较小的数值范围。</p>
+<h4 id="_3">在深度学习中的应用<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p>在深度学习中，<strong>指数负责构造正数和概率，对数负责处理概率乘积并构造适合优化的损失函数</strong>。例如，模型先使用Softmax 把输出分数转换成概率，再使用交叉熵计算预测结果与真实答案之间的差距。</p>
+<ul>
+<li>
+<p><strong>Softmax：把模型输出转换为概率</strong></p>
+<p>假设一个三分类模型，最后得到原始 logits 分数 <span class="arithmatex">\(z=[2,1,0]\)</span>。接着使用 Softmax 转换成概率，公式为：</p>
+<div class="arithmatex">\[
+p_i=\frac{e^{z_i}}{\sum_j e^{z_j}}
+\]</div>
+<p>这里的 <span class="arithmatex">\(e\)</span> 首先有一个非常方便的性质，即 <span class="arithmatex">\(e^x&gt;0\)</span>，所以无论 <span class="arithmatex">\(z_i\)</span> 是正数、负数还是 0，始终有 <span class="arithmatex">\(e^{z_i}&gt;0\)</span>，这样得到的 <span class="arithmatex">\(p_i\)</span> 就一定是正数。</p>
+<p>而且分母是所有 <span class="arithmatex">\(e^{z_j}\)</span> 的总和，因此给全部 p_i 相加总是等于 1，所以它天然可以变成一组概率。例子中的 <span class="arithmatex">\(z=[2,1,0]\)</span> 计算过程如下：</p>
+<div class="arithmatex">\[
+\sum_i p_i
+=\frac{e^2}{e^2+e^1+e^0}
++\frac{e^1}{e^2+e^1+e^0}
++\frac{e^0}{e^2+e^1+e^0}=1
+\]</div>
+<p>代入 <span class="arithmatex">\(e\approx2.718\)</span>，得到三类概率为：<span class="arithmatex">\(p\approx[0.665,0.245,0.090]\)</span>。</p>
+<p>为什么 Softmax 要使用 <span class="arithmatex">\(e\)</span>？实际不用 <span class="arithmatex">\(e\)</span> 同样能把分数转换成概率，例如使用 2 为底数 <span class="arithmatex">\(p_i=\frac{2^{z_i}}{\sum_j2^{z_j}}\)</span>。因此，使用 <span class="arithmatex">\(e\)</span> 的一个重要原因就是求导特别自然，它不会多出一个 <span class="arithmatex">\(\ln a\)</span>。神经网络还要计算损失函数，然后进行反向传播，也就是不断求导，所以 <span class="arithmatex">\(e^x\)</span> 的导数恰好还是 <span class="arithmatex">\(e^x\)</span>，会让整个求导过程非常简洁。</p>
+</li>
+<li>
+<p><strong>交叉熵：为什么损失函数需要对数？</strong></p>
+<p>假设真实类别是猫，模型预测猫的概率为 <span class="arithmatex">\(p\)</span>。对于单个真实类别，交叉熵损失可以写为：</p>
+<div class="arithmatex">\[
+L=-\ln p
+\]</div>
+<p>看看不同预测概率对应的损失：</p>
+<table>
+<thead>
+<tr>
+<th>正确类别的预测概率 <span class="arithmatex">\(p\)</span></th>
+<th>损失 <span class="arithmatex">\(-\ln p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.99</td>
+<td>0.010</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td>0.105</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>0.693</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td>2.303</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>4.605</td>
+</tr>
+</tbody>
+</table>
+<p>可以看到，<span class="arithmatex">\(-\ln p\)</span> 的结果完全符合损失的用处。当模型给正确答案很高的概率时，损失很小；当模型给正确答案很低的概率时，损失很大。尤其是当模型非常自信地给出错误判断时，交叉熵会产生较大的惩罚。</p>
+<p>对数还有一个重要作用：在概率模型中，多个独立观测的联合概率往往涉及大量概率相乘。例如 <span class="arithmatex">\(P=p_1\cdot p_2\cdot p_3\)</span>，取自然对数后为 <span class="arithmatex">\(\ln P=\ln p_1+\ln p_2+\ln p_3\)</span>。这样既方便数学处理，也有助于避免大量小概率相乘造成的数值下溢。</p>
+</li>
+</ul>
+<h3 id="_4">虚数与复数<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>在数学发展过程中，不断遇到 现有数字无法解决的问题，所以不得不扩建数字体系。例如：</p>
+<table>
+<thead>
+<tr>
+<th>遇到的问题</th>
+<th>现有数字不够用</th>
+<th>新定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(3 − 5 = ?\)</span></td>
+<td>自然数做不到</td>
+<td>负数</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(2 \div 3 = ?\)</span></td>
+<td>整数不够用</td>
+<td>分数（有理数）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sqrt2 = ?\)</span></td>
+<td>分数不够用</td>
+<td>实数</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x^2 + 1 = 0\)</span></td>
+<td>实数没解</td>
+<td><strong>虚数</strong></td>
+</tr>
+<tr>
+<td>实数 + 虚数 = ？ 实数 × 虚数 = ？</td>
+<td>运算结果超出原集合</td>
+<td><strong>复数</strong></td>
+</tr>
+</tbody>
+</table>
+<p>在实数里，没有任何 <span class="arithmatex">\(x\)</span> 能让 <span class="arithmatex">\(x^2 = -1\)</span>，为了让这些方程也有解，必须扩展出新的数。</p>
+<h4 id="_5">虚数和复数的定义<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<p>数学中定义了虚数单位：</p>
+<div class="arithmatex">\[
+i^2=-1\,\quad i=\sqrt{-1}
+\]</div>
+<p>于是 <span class="arithmatex">\(x^2+1=0\)</span> 就有两个复数解：<span class="arithmatex">\(x=i\)</span> 和 <span class="arithmatex">\(x=-i\)</span>。</p>
+<p>有了虚数，那虚数的计算结果也要能表示，因此又定义了复数。一般复数写为：</p>
+<div class="arithmatex">\[
+z=a+bi
+\]</div>
+<p>其中 a 是实部，b 是虚部，i 是虚数单位。例如 <span class="arithmatex">\(z=3+4i\)</span> 的实部为 3，虚部为 4。</p>
+<p>复数最容易理解的方式，是把它看成二维平面上的一个点 <span class="arithmatex">\((a,b)\)</span>，实部对应 x 轴，虚部对应 y 轴：</p>
+<p><img alt="image-20251128111248666" src="../assets/image-20251128111248666.png" width="50%" /></p>
+<p>复数虽然可以用二维坐标表示，但它不只是普通的二维向量，因为复数还定义了具有特殊几何意义的乘法。</p>
+<ul>
+<li>
+<p>复数的 <strong>模长</strong>（也叫绝对值）的几何意义是 <strong>该点到原点的距离</strong>，定义为：</p>
+<div class="arithmatex">\[
+|z| = \sqrt{a^2 + b^2}
+\]</div>
+<p>例如，复数对应的点 <span class="arithmatex">\((a,b)\)</span> 到 <span class="arithmatex">\((0,0)\)</span> 的距离公式正是 <span class="arithmatex">\(\sqrt{(a-0)^2 + (b-0)^2}\)</span>。</p>
+</li>
+<li>
+<p>复数的 <strong>幅角</strong> 的几何意义是 <strong>复数在复平面上指向的方向角</strong>，定义为：</p>
+<div class="arithmatex">\[
+\arg z = \tan^{-1}\left(\frac{b}{a}\right)
+\]</div>
+<p>例如 <span class="arithmatex">\(1+i\)</span> 方向是右上，所以它的幅角是 <span class="arithmatex">\(45^\circ\)</span> 或 <span class="arithmatex">\(\pi/4\)</span>；<span class="arithmatex">\(−1+i\)</span> 是左上，幅角是 <span class="arithmatex">\(135^\circ\)</span> 或 <span class="arithmatex">\(3\pi/4\)</span>。</p>
+</li>
+</ul>
+<h4 id="_6">共轭复数<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<p>从几何上看，共轭复数就是把原来的点沿实轴翻转。对于 <span class="arithmatex">\(z=a+bi\)</span>，它的共轭复数定义为：</p>
+<div class="arithmatex">\[
+\bar z=a-bi
+\]</div>
+<p>例如 <span class="arithmatex">\(z=3+4i\)</span>，其共轭复数为 <span class="arithmatex">\(\bar z=3-4i\)</span></p>
+<p>为什么共轭复数有用？因为：</p>
+<div class="arithmatex">\[
+z\bar z=(a+bi)(a-bi)
+\]</div>
+<p>利用平方差公式：</p>
+<div class="arithmatex">\[
+z\bar z=a^2-(bi)^2
+\]</div>
+<p>由于 <span class="arithmatex">\(i^2=-1\)</span>，得：</p>
+<div class="arithmatex">\[
+z\bar z=a^2+b^2
+\]</div>
+<p>因此：</p>
+<div class="arithmatex">\[
+z\bar z=|z|^2
+\]</div>
+<p>这条性质在复数除法、信号处理和复数矩阵运算中很常见。</p>
+<h4 id="_7">复数的乘法：为什么与旋转有关？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<p>普通实数乘法通常改变数值大小和符号，而复数乘法还可以改变方向。例如：</p>
+<div class="arithmatex">\[
+(1+i)(1+i)=1+2i+i^2
+\]</div>
+<p>因为 <span class="arithmatex">\(i^2=-1\)</span>，所以：</p>
+<div class="arithmatex">\[
+(1+i)^2=2i
+\]</div>
+<p>观察几何位置：</p>
+<ul>
+<li><span class="arithmatex">\(1+i\)</span> 对应点 <span class="arithmatex">\((1,1)\)</span>，方向为 <span class="arithmatex">\(45^\circ\)</span>。</li>
+<li><span class="arithmatex">\(2i\)</span> 对应点 <span class="arithmatex">\((0,2)\)</span>，方向为 <span class="arithmatex">\(90^\circ\)</span>。</li>
+</ul>
+<p>两次相同的复数相乘，方向角从 <span class="arithmatex">\(45^\circ\)</span> 加到了 <span class="arithmatex">\(90^\circ\)</span>。</p>
+<h4 id="_8">复平面：复数的极坐标形式<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p><strong>复数世界不是一条线（数轴），而是一个二维平面</strong>。一般复数是平面上的一个点，如果模长为 <span class="arithmatex">\(r\)</span>，幅角为 <span class="arithmatex">\(\theta\)</span>，那么它的实部 a 就是 <span class="arithmatex">\(r\; cos \theta\)</span>，虚部 b 就是 <span class="arithmatex">\(r\; sin \theta\)</span>。</p>
+<p><img alt="image-20251128112417670" src="../assets/image-20251128112417670.png" width="50%" /></p>
+<p>这意味着，复数除了能写成 <span class="arithmatex">\(z=a+bi\)</span>，还可以用长度和角度表示复数：</p>
+<div class="arithmatex">\[
+z=r\,cos \theta + i\cdot r\,sin \theta=r(cos\theta +i\,sin\theta)
+\]</div>
+<p>其中：</p>
+<div class="arithmatex">\[
+r=|z|=\sqrt{a^2+b^2}
+\]</div>
+<p>而 <span class="arithmatex">\(\theta\)</span> 是复数与正实轴之间的夹角，称为幅角。</p>
+<h4 id="_9">欧拉公式：指数与复数的联系<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<p>欧拉公式把复数的极坐标形式写得更加简洁，欧拉公式定义：</p>
+<div class="arithmatex">\[
+e^{i\theta}=\cos\theta+i\sin\theta
+\]</div>
+<p>这个公式恰好可以带入上面的复数公式，用 <span class="arithmatex">\(e^{i\theta}\)</span> 替换后：</p>
+<div class="arithmatex">\[
+z=r(\cos\theta+i\sin\theta) =re^{i\theta}
+\]</div>
+<p>现在考虑两个复数：<span class="arithmatex">\(z_1=r_1e^{i\theta_1}\)</span> 和 <span class="arithmatex">\(z_2=r_2e^{i\theta_2}\)</span>，将它们相乘：</p>
+<div class="arithmatex">\[
+z_1z_2=r_1r_2e^{i(\theta_1+\theta_2)}
+\]</div>
+<p>所以得到两个重要结论：<strong>复数相乘时，模长相乘，幅角相加</strong>。例如，复数乘以 <span class="arithmatex">\(i=e^{i\pi/2}\)</span> 就相当于把复平面上的向量逆时针旋转 <span class="arithmatex">\(90^\circ\)</span>，同时保持模长不变。验证一下：</p>
+<div class="arithmatex">\[
+(3+4i)i=3i+4i^2=-4+3i
+\]</div>
+<p>原来是点 <span class="arithmatex">\((3,4)\)</span>，乘以 <span class="arithmatex">\(i\)</span> 后变成点 <span class="arithmatex">\((-4,3)\)</span>，恰好逆时针旋转了 <span class="arithmatex">\(90^\circ\)</span>。</p>
+<p>复数经常出现在傅里叶变换（FFT）、语音处理、频谱分析以及一些基于频域计算的神经网络中。<strong>复数之所以适合信号处理，是因为它能够同时表示幅度和相位，并且通过乘法自然地描述旋转</strong>。</p>
+<p>例如，一段声音信号可以看成许多不同频率的波叠加而成。傅里叶变换可以把信号从时间域转换到频率域，分析其中包含哪些频率以及它们的幅度和相位。</p>
+<hr />
+<h2 id="_10">线性代数<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>线性代数是 <strong>研究向量、矩阵和线性关系</strong>，简单线性函数很好理解，例如 <span class="arithmatex">\(f(x)=2x\)</span>，特点是：</p>
+<ul>
+<li>输入扩大多少倍，输出也扩大多少倍，即 <span class="arithmatex">\(f(2x)=2f(x)\)</span></li>
+<li>两个输入相加后再计算，与分别计算后再相加，结果相同，即 <span class="arithmatex">\(f(x_1+x_2)=f(x_1)+f(x_2)\)</span></li>
+</ul>
+<p>对于向量，线性变换需要同时满足：</p>
+<div class="arithmatex">\[
+T(\alpha\mathbf u+\beta\mathbf v)=\alpha T(\mathbf u)+\beta T(\mathbf v)
+\]</div>
+<p>这里不需要死记公式，理解两个关键词即可：</p>
+<ul>
+<li><strong>缩放保持</strong>：输入扩大几倍，变换结果也按照相同倍数缩放。</li>
+<li><strong>叠加保持</strong>：先把两个向量相加再变换，等于分别变换后再相加。</li>
+</ul>
+<p>例如，<span class="arithmatex">\(T(x,y)=(2x,2y)\)</span> 是线性变换，意思是把平面上所有向量的长度扩大两倍，方向保持不变。但 <span class="arithmatex">\(T(x)=2x+1\)</span> 就不是线性变换，因为它额外增加了 1，不满足 <span class="arithmatex">\(T(0)=0\)</span>。</p>
+<p>深度学习中的神经网络并不只是线性变换，它通常会在矩阵运算后加入 ReLU 等非线性激活函数，从而获得学习复杂关系的能力。</p>
+<h3 id="_11">向量与范数<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>可以把向量理解为 <strong>一个装有数字的有序列表</strong>。向量通常写成：</p>
+<div class="arithmatex">\[
+\mathbf x= \begin{bmatrix} x_1\\ x_2\\ \vdots\\ x_n \end{bmatrix}
+\]</div>
+<p>其中 <span class="arithmatex">\(n\)</span> 表示向量包含多少个数字，也称为向量的维度。例如：</p>
+<div class="arithmatex">\[
+\mathbf x= \begin{bmatrix} 2\\ 5\\ 8 \end{bmatrix}
+\]</div>
+<p>是一个三维向量，它包含三个数字：2、5 和 8。</p>
+<h4 id="_12">向量的计算<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<p>向量的加法就是 <strong>对应位置的数字分别相加</strong>。假设有两个向量 <span class="arithmatex">\(u\)</span> 和 <span class="arithmatex">\(v\)</span> 相加：</p>
+<div class="arithmatex">\[
+\mathbf u=\begin{bmatrix} 1\\ 2 \end{bmatrix},\;\; \mathbf v= \begin{bmatrix} 3\\ 4 \end{bmatrix}\quad \Longrightarrow \quad \mathbf u+\mathbf v= \begin{bmatrix} 1+3\\ 2+4 \end{bmatrix} = \begin{bmatrix} 4\\ 6 \end{bmatrix}
+\]</div>
+<p>从几何角度看，就是把两个向量首尾连接，得到一个新的向量。</p>
+<p>向量还可以乘以一个普通数字。例如向量 <span class="arithmatex">\(u\)</span> 与 3 和 -1 分别相乘：</p>
+<div class="arithmatex">\[
+\mathbf u=\begin{bmatrix}1\\2\end{bmatrix},\quad
+3\mathbf u=3\begin{bmatrix}1\\2\end{bmatrix}=\begin{bmatrix}3\cdot1\\3\cdot2\end{bmatrix}
+=\begin{bmatrix}3\\6\end{bmatrix},\quad
+-\mathbf u=(-1)\begin{bmatrix}1\\2\end{bmatrix}=\begin{bmatrix}-1\\-2\end{bmatrix}
+\]</div>
+<p>每个分量都乘以 3，向量长度也扩大 3 倍，方向保持不变。乘以 -1 则是向量方向反转。</p>
+<h4 id="norm">向量长度：范数（Norm）<a class="headerlink" href="#norm" title="Permanent link">&para;</a></h4>
+<p>在二维平面中，一个向量的长度可以根据勾股定理计算，例如：</p>
+<div class="arithmatex">\[
+\mathbf x= \begin{bmatrix} 3\\ 4 \end{bmatrix},\quad \text{长度：}\|\mathbf x\|_2 =\sqrt{3^2+4^2} =\sqrt{25}=5
+\]</div>
+<p>这个长度在数学中称为 L2 范数，一般形式为：</p>
+<div class="arithmatex">\[
+\|\mathbf x\|_2 =\sqrt{\sum_{i=1}^{n}x_i^2}
+\]</div>
+<p>范数可以理解为 <strong>衡量向量大小</strong> 的一种方法。不过，向量的大小不只有一种衡量方式，因此产生了 L1、L2、L∞ 等不同范数：</p>
+<ul>
+<li>
+<p><strong>L1 范数：绝对值之和</strong></p>
+<p>L1 范数的特点是 <strong>把每个分量的绝对值直接相加</strong>，可以理解为不考虑方向，只统计所有分量的总量，公式为：</p>
+<div class="arithmatex">\[
+\|\mathbf x\|_1=\sum_i|x_i|
+\]</div>
+<p>例如：</p>
+<div class="arithmatex">\[
+\mathbf x= \begin{bmatrix} 3\\ -4 \end{bmatrix},\quad \text{L1 范数：}\|\mathbf x\|_1=|3|+|-4|=7
+\]</div>
+</li>
+<li>
+<p><strong>L2 范数：平方和再开根号</strong></p>
+<p>L2 范数就是我们通常理解的 <strong>几何长度</strong>，2 维向量可用勾股定理推导出，公式为：</p>
+<div class="arithmatex">\[
+\|\mathbf x\|_2=\sqrt{\sum_{i=1}^{n}x_i^2}
+\]</div>
+<p>例如：</p>
+<div class="arithmatex">\[
+\mathbf x= \begin{bmatrix} 3\\ -4 \end{bmatrix},\quad \text{L2 范数：}\|\mathbf x\|_2=\sqrt{3^2+(-4)^2}=5
+\]</div>
+</li>
+<li>
+<p><strong>L<span class="arithmatex">\(\infty\)</span> 范数：只看最大分量</strong></p>
+<p>L<span class="arithmatex">\(\infty\)</span> 范数是 <strong>取向量各分量绝对值中的最大值</strong>，非常简单，公式：</p>
+<div class="arithmatex">\[
+\|\mathbf x\|_\infty=\max_i|x_i|
+\]</div>
+<p>例如：</p>
+<div class="arithmatex">\[
+\mathbf x= \begin{bmatrix} 3\\ -4\\2 \end{bmatrix},\quad \text{L}\infty \text{ 范数：}\|\mathbf x\|_\infty=4
+\]</div>
+</li>
+</ul>
+<h4 id="_13">与深度学习的关系<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<p>范数在深度学习中有一个重要用途：<strong>控制模型参数的大小</strong>。例如，模型有一组参数 <span class="arithmatex">\(w\)</span>，如果参数的数值过大，模型可能对输入变化过于敏感。因此，可以在损失函数中增加一个惩罚项：</p>
+<ul>
+<li><strong>L1 正则化</strong>：<span class="arithmatex">\(L_{\text{new}}=L+\lambda\|\mathbf w\|_1\)</span></li>
+<li><strong>L2 正则化</strong>：<span class="arithmatex">\(L_{\text{new}}=L+\lambda\|\mathbf w\|_2^2\)</span></li>
+</ul>
+<p>其中，<span class="arithmatex">\(L\)</span> 是原来的损失函数，<span class="arithmatex">\(\lambda\)</span> 是控制正则化强度的参数，<span class="arithmatex">\(\mathbf w\)</span> 是模型参数。</p>
+<p><strong>L1 正则化倾向于让部分参数变成零</strong>，因此常与稀疏性联系在一起；<strong>L2 正则化倾向于让参数整体变小</strong>，通常不会直接使参数精确变为零。这也是为什么 L1 和 L2 范数在机器学习中经常出现。需要注意，深度学习中常见的 L2 正则化使用的是平方 L2 范数，而不是直接使用 L2 范数。</p>
+<h3 id="_14">内积（点积）与正交<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>这是线性代数中非常重要的一部分。尤其是内积（点积），在神经网络的计算中几乎无处不在。</p>
+<h4 id="_15">内积（点积）：衡量两个向量有多大程度的方向一致性<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<p>先看两个向量 <span class="arithmatex">\(\mathbf u= \begin{bmatrix} 1\\ 2 \end{bmatrix}\)</span> 和  <span class="arithmatex">\(\mathbf v= \begin{bmatrix} 3\\ 4 \end{bmatrix}\)</span>，它们的内积就是对应位置相乘，再把结果相加：</p>
+<div class="arithmatex">\[
+\mathbf u^\top \mathbf v = \begin{bmatrix}1 &amp; 2\end{bmatrix} \begin{bmatrix}3 \\ 4\end{bmatrix}=(1\times 3)+(2\times 4)= 3 + 8 = 11
+\]</div>
+<p>因此：</p>
+<div class="arithmatex">\[
+\mathbf u^\top\mathbf v =\sum_{i=1}^{n}u_iv_i
+\]</div>
+<p>这里的上标 <span class="arithmatex">\(T\)</span> 表示转置。原本竖着排列的列向量转置后变成横向量，横向量与列向量相乘就得到一个数字。为什么要这样计算？可以从两个角度理解：</p>
+<ul>
+<li>
+<p>第一，计算两个向量对应分量的乘积，能够 <strong>反映对应位置上的数值是否同向</strong>。例如正数乘正数为正，正数乘负数为负。</p>
+</li>
+<li>
+<p>第二，把所有分量的乘积加起来，可以 <strong>衡量两个向量整体上的方向关系</strong>。</p>
+</li>
+</ul>
+<p>点积还有一个非常重要的几何公式，就是 <strong>余弦相似度</strong>：</p>
+<div class="arithmatex">\[
+\mathbf u^\top\mathbf v =\|\mathbf u\|_2\|\mathbf v\|_2\cos\theta \quad\Longrightarrow\quad \cos\theta
+=\frac{\mathbf u^\top\mathbf v}
+{\|\mathbf u\|_2\|\mathbf v\|_2}
+\]</div>
+<p>其中，<span class="arithmatex">\(\theta\)</span> 是两个向量之间的夹角。这个公式把点积与向量长度、方向联系起来。因为两个向量的长度都是非负数，所以点积的正负主要取决于 <span class="arithmatex">\(\cos\theta\)</span>。因此：</p>
+<ul>
+<li>点积大于 0（<span class="arithmatex">\(\cos\theta=1\)</span>）：两个向量夹角小于 90°，整体方向较为一致。</li>
+<li>点积等于 0（<span class="arithmatex">\(\cos\theta=0\)</span>）：两个非零向量互相垂直，称为正交。</li>
+<li>点积小于 0（<span class="arithmatex">\(\cos\theta=-1\)</span>）：两个向量夹角大于 90°，整体方向相反。</li>
+</ul>
+<p><img alt="image-20261119165347944" src="../assets/image-20261119165347944.png" /></p>
+<p>这里需要注意，点积的大小不仅受夹角影响，也受两个向量长度影响。只有在向量长度相同或已经归一化时，才适合直接用点积大小比较方向相似程度。</p>
+<h4 id="_16">正交：两个向量互相垂直<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h4>
+<p>例如 <span class="arithmatex">\(\mathbf u= \begin{bmatrix} 1\\ 0 \end{bmatrix}\)</span> 和 <span class="arithmatex">\(\mathbf v= \begin{bmatrix} 0\\ 1 \end{bmatrix}\)</span> 的点积为：</p>
+<div class="arithmatex">\[
+\mathbf u^\top\mathbf v =1\times0+0\times1=0
+\]</div>
+<p>所以两个向量正交。在二维平面中，可以理解为一个向量沿水平方向，另一个沿垂直方向。在更高维空间中，虽然我们无法直接画出图像，但数学定义仍然相同：
+$$
+\mathbf u^\top\mathbf v=0
+$$</p>
+<h4 id="_17">与深度学习的关系<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h4>
+<p>点积是神经网络中最基础的计算之一。例如，一个神经元接收三个输入及其对应的权重：</p>
+<div class="arithmatex">\[
+\mathbf x= \begin{bmatrix} 2\\ 3\\ 5 \end{bmatrix},\quad \mathbf w= \begin{bmatrix} 0.1\\ 0.2\\ 0.3 \end{bmatrix}
+\]</div>
+<p>神经元首先计算点积：</p>
+<div class="arithmatex">\[
+\begin{aligned} z&amp;=\mathbf w^\top\mathbf x\\ &amp;=0.1\times2+0.2\times3+0.3\times5\\ &amp;=0.2+0.6+1.5\\ &amp;=2.3 \end{aligned}
+\]</div>
+<p>如果还有偏置 <span class="arithmatex">\(b\)</span>，则：</p>
+<div class="arithmatex">\[
+z=\mathbf w^\top\mathbf x+b
+\]</div>
+<p>这就是神经网络中一个神经元的基本计算方式。在 Transformer 中，注意力机制也会使用点积衡量 Query 和 Key 之间的匹配程度：</p>
+<div class="arithmatex">\[
+\operatorname{Attention}(Q,K,V) = \operatorname{softmax} \left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+\]</div>
+<p>这里的 <span class="arithmatex">\(QK^\top\)</span> 本质上就是大量向量之间的点积运算。所以，点积不仅是一个数学公式，也是理解神经网络和 Transformer 的重要基础。</p>
+<h3 id="_18">线性组合与张成空间<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<h4 id="_19">线性组合：向量的加权相加<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h4>
+<p>假设有两个向量 <span class="arithmatex">\(\mathbf u= \begin{bmatrix} 1\\ 0 \end{bmatrix}\)</span> 和 <span class="arithmatex">\(\mathbf v= \begin{bmatrix} 0\\ 1 \end{bmatrix}\)</span>，对它们分别乘以任意数字再相加，得到：</p>
+<div class="arithmatex">\[
+\mathbf x=2\mathbf u+3\mathbf v =2 \begin{bmatrix} 1\\ 0 \end{bmatrix} +3 \begin{bmatrix} 0\\ 1 \end{bmatrix}= \begin{bmatrix} 2\\ 0 \end{bmatrix} + \begin{bmatrix} 0\\ 3 \end{bmatrix} = \begin{bmatrix} 2\\ 3 \end{bmatrix}
+\]</div>
+<p>这就是线性组合。一般形式：</p>
+<div class="arithmatex">\[
+c_1\mathbf v_1+c_2\mathbf v_2+\cdots+c_k\mathbf v_k
+\]</div>
+<p>其中 <span class="arithmatex">\(c_1,c_2,\ldots,c_k\)</span> 是任意实数，称为系数。你可以把它理解为：<strong>通过调整已有向量的权重，再把它们加起来，得到新的向量。</strong></p>
+<h4 id="_20">张成空间：所有线性组合能到达的范围<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h4>
+<p>继续使用向量 <span class="arithmatex">\(\mathbf u\)</span> 和 <span class="arithmatex">\(\mathbf v\)</span>，我们可以构造：</p>
+<div class="arithmatex">\[
+a\mathbf u+b\mathbf v = \begin{bmatrix} a\\ b \end{bmatrix}
+\]</div>
+<p>因为 <span class="arithmatex">\(a,b\)</span> 可以取任意实数，所以能够得到二维平面上的任意一个点。因此：</p>
+<div class="arithmatex">\[
+\operatorname{span}\{\mathbf u,\mathbf v\}=\mathbb R^2
+\]</div>
+<p>这里的 span 就是张成空间，表示 <strong>这些向量通过任意线性组合能够产生的全部向量集合</strong>。</p>
+<p>再看一个例子，如果只有一个向量 <span class="arithmatex">\(\mathbf u= \begin{bmatrix} 1\\ 2 \end{bmatrix}\)</span>，那么它的线性组合只能是：</p>
+<div class="arithmatex">\[
+c\mathbf u= \begin{bmatrix} c\\ 2c \end{bmatrix}
+\]</div>
+<p>无论 <span class="arithmatex">\(c\)</span> 如何变化，得到的点始终满足 <span class="arithmatex">\(y=2x\)</span>。因此，<strong>单个非零二维向量只能张成一条经过原点的直线</strong>。</p>
+<h4 id="_21">线性相关与线性无关<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h4>
+<p>这是理解基和维度之前必须掌握的概念。假设有两个向量 <span class="arithmatex">\(\mathbf u= \begin{bmatrix} 1\\ 2 \end{bmatrix}\)</span> 和 <span class="arithmatex">\(\mathbf v= \begin{bmatrix} 2\\ 4 \end{bmatrix}\)</span>，你会发现：</p>
+<div class="arithmatex">\[
+\mathbf v=2\mathbf u
+\]</div>
+<p>也就是说，第二个向量完全可以由第一个向量通过数乘得到，它 <strong>没有提供新的方向</strong>，这种情况称为 <strong>线性相关</strong>。</p>
+<p>再看两个向量 <span class="arithmatex">\(\mathbf u= \begin{bmatrix} 1\\ 0 \end{bmatrix}\)</span> 和 <span class="arithmatex">\(\mathbf v= \begin{bmatrix} 0\\ 1 \end{bmatrix}\)</span>，这两个向量无法通过其中一个的数乘得到另一个，也无法由其中一个单独表示另一个。它们 <strong>提供了两个独立方向</strong>，因此 <strong>线性无关</strong>。</p>
+<p>一般来说，一组向量线性相关，意味着其中至少有一个向量可以由其他向量线性组合得到；如果不存在这种情况，就称为线性无关。更严格的判断方法是：</p>
+<div class="arithmatex">\[
+c_1\mathbf v_1+\cdots+c_k\mathbf v_k=0
+\]</div>
+<p>如果这个方程只有所有系数都为零这一种解：</p>
+<div class="arithmatex">\[
+c_1=c_2=\cdots=c_k=0
+\]</div>
+<p>那么这些向量线性无关；如果存在不全为零的系数解，那么它们线性相关。</p>
+<h3 id="_22">基与维度<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<h4 id="_23">基：用最少的独立方向描述整个空间<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h4>
+<p>现在把前面几个概念联系起来，假设我们想描述二维平面上的任意一个向量，最简单的方法是使用：</p>
+<div class="arithmatex">\[
+\mathbf e_1= \begin{bmatrix} 1\\ 0 \end{bmatrix}, \qquad \mathbf e_2= \begin{bmatrix} 0\\ 1 \end{bmatrix}
+\]</div>
+<p>对于任意二维向量 <span class="arithmatex">\(\mathbf x= \begin{bmatrix} a\\ b \end{bmatrix}\)</span> 都可以表示为：</p>
+<div class="arithmatex">\[
+\mathbf x=a\mathbf e_1+b\mathbf e_2
+\]</div>
+<p>这两个向量具有两个特点：</p>
+<ul>
+<li>
+<p>第一，它们线性无关，彼此不能通过线性组合相互表示。</p>
+</li>
+<li>
+<p>第二，它们能够张成整个二维平面。</p>
+</li>
+</ul>
+<p>因此，它们构成二维平面的一组基，<strong>基就是一组既线性无关，又能张成整个空间的向量</strong>。为什么需要基？因为基能够用最少的独立方向来表示整个空间中的所有向量。</p>
+<h4 id="_24">维度：一个空间有多少个独立方向<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h4>
+<p>维度可以理解为：描述一个空间需要多少个独立方向。例如：</p>
+<table>
+<thead>
+<tr>
+<th>空间</th>
+<th>维度</th>
+<th>需要的独立方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一条直线</td>
+<td>1</td>
+<td>1 个</td>
+</tr>
+<tr>
+<td>一个平面</td>
+<td>2</td>
+<td>2 个</td>
+</tr>
+<tr>
+<td>普通三维空间</td>
+<td>3</td>
+<td>3 个</td>
+</tr>
+<tr>
+<td>四维空间</td>
+<td>4</td>
+<td>4 个</td>
+</tr>
+</tbody>
+</table>
+<p>二维空间需要两个独立方向，例如水平和垂直；三维空间需要三个独立方向，例如长、宽、高。需要注意，维度不是某个向量中数字的大小，而是 <strong>整个空间所需要的独立方向数量</strong>。</p>
+<h4 id="embedding">理解 Embedding 和特征空间<a class="headerlink" href="#embedding" title="Permanent link">&para;</a></h4>
+<p>维度与基是理解大语言模型时非常重要的部分。例如，一个词经过 Embedding 层后，可以表示为一个 768 维向量，这意味着这个词被表示成了 768 个数字：</p>
+<div class="arithmatex">\[
+\mathbf x\in\mathbb R^{768}
+\]</div>
+<p>为什么需要这么多维度？因为模型需要利用这些数字表达词语的语义、上下文关系和其他特征。模型通过训练学习这些向量的表示方式。例如，词语之间的语义关系可以通过向量之间的距离和方向进行分析。</p>
+<p>需要注意，Embedding 的每一个维度通常不对应一个明确的人类语义概念，而是模型从数据中学习到的特征表示。</p>
+<h3 id="_25">矩阵与线性变换<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<p>矩阵就是 <strong>按照行和列排列的数字</strong>，可以理解为一台变换向量的机器。例如：</p>
+<div class="arithmatex">\[
+A= \begin{bmatrix} 2&amp;0\\ 0&amp;3 \end{bmatrix}
+\]</div>
+<p>这是一个 <span class="arithmatex">\(2\times2\)</span> 矩阵，表示它有两行、两列。现在有一个二维向量 <span class="arithmatex">\(\mathbf x= \begin{bmatrix} 1\\ 2 \end{bmatrix}\)</span>，让矩阵作用在向量上：</p>
+<div class="arithmatex">\[
+\begin{aligned} \mathbf y=A\mathbf x &amp;= \begin{bmatrix} 2&amp;0\\ 0&amp;3 \end{bmatrix} \begin{bmatrix} 1\\ 2 \end{bmatrix}\\ &amp;= \begin{bmatrix} 2\times1+0\times2\\ 0\times1+3\times2 \end{bmatrix}\\ &amp;= \begin{bmatrix} 2\\ 6 \end{bmatrix} \end{aligned}
+\]</div>
+<p>原来的向量是 <span class="arithmatex">\((1,2)\)</span>，经过矩阵变换后变成 <span class="arithmatex">\((2,6)\)</span>。这说明矩阵 <span class="arithmatex">\(A\)</span> 对向量做了两件事：水平方向的分量扩大两倍，垂直方向的分量扩大三倍。因此，矩阵不仅是一张数字表，还可以代表一个<strong>线性变换</strong>。</p>
+<p>不同的矩阵能够实现不同的空间变换，可以将形状拉伸、旋转、剪切、翻转或压扁。矩阵改变的不只是某一个向量，而是整个空间中的向量。</p>
+<p><img alt="image-20261119174317845" src="../assets/image-20261119174317845.png" /></p>
+<h4 id="_26">为什么矩阵的每一列都很重要？<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h4>
+<p>考虑一般的二维矩阵：</p>
+<div class="arithmatex">\[
+A= \begin{bmatrix} a&amp;b\\ c&amp;d \end{bmatrix}
+\]</div>
+<p>二维空间有两个标准基向量：</p>
+<div class="arithmatex">\[
+\mathbf e_1= \begin{bmatrix}1\\0\end{bmatrix}, \quad \mathbf e_2= \begin{bmatrix}0\\1\end{bmatrix}
+\]</div>
+<p>分别让矩阵作用在它们上面：</p>
+<div class="arithmatex">\[
+A\mathbf e_1= \begin{bmatrix}a\\c\end{bmatrix}, \quad  A\mathbf e_2= \begin{bmatrix}b\\d\end{bmatrix}
+\]</div>
+<p>发现了吗？<strong>矩阵的第一列，就是第一个标准基向量变换后的结果；第二列，就是第二个标准基向量变换后的结果。</strong></p>
+<p>任意二维向量都可以写成：</p>
+<div class="arithmatex">\[
+\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2
+\]</div>
+<p>利用线性性质：
+$$
+A\mathbf x=x_1A\mathbf e_1+x_2A\mathbf e_2
+$$</p>
+<p>因此，只要知道矩阵如何变换两个基向量，就能确定它如何变换整个二维空间，这也是矩阵是线性变换的坐标表示的具体含义。</p>
+<h4 id="_27">矩阵乘法：行乘列<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h4>
+<p>先考虑一个矩阵乘向量的计算：</p>
+<div class="arithmatex">\[
+A= \begin{bmatrix} 1&amp;2\\ 3&amp;4 \end{bmatrix},\; \mathbf x= \begin{bmatrix} 5\\ 6 \end{bmatrix}\quad \Longrightarrow \quad A\mathbf x= \begin{bmatrix} 1\times5+2\times6\\ 3\times5+4\times6 \end{bmatrix} = \begin{bmatrix} 17\\ 39 \end{bmatrix}
+\]</div>
+<p>可以把它理解为 <strong>矩阵的每一行，都和输入向量做一次点积</strong>。第一行 <span class="arithmatex">\((1,2)\)</span> 与输入 <span class="arithmatex">\((5,6)\)</span> 点积，得到 17；第二行 <span class="arithmatex">\((3,4)\)</span> 与输入点积，得到 39。因此，一个两行的矩阵会产生两个输出数字。</p>
+<p>矩阵和矩阵相乘，就是把上面的操作重复很多次。例如计算 <span class="arithmatex">\(A\times B\)</span>：</p>
+<div class="arithmatex">\[
+\begin{array}{c}
+A=\begin{bmatrix} 2&amp;1&amp;3\\ 4&amp;0&amp;2 \end{bmatrix},\;
+B=\begin{bmatrix} 5&amp;2\\ 1&amp;4\\ 3&amp;7 \end{bmatrix} \\
+AB=\begin{bmatrix}2\times5+1\times1+3\times3 &amp; 2\times2+1\times4+3\times7\\
+4\times5+0\times1+2\times3 &amp; 4\times2+0\times4+2\times7
+\end{bmatrix}
+=\begin{bmatrix} 20&amp;29\\ 26&amp;22 \end{bmatrix}
+\end{array}
+\]</div>
+<p>矩阵乘法的规则可以概括为：<strong>结果矩阵第</strong> <span class="arithmatex">\(i\)</span> <strong>行、第</strong> <span class="arithmatex">\(j\)</span> <strong>列的元素，等于左矩阵第</strong> <span class="arithmatex">\(i\)</span> <strong>行与右矩阵第</strong> <span class="arithmatex">\(j\)</span> <strong>列的点积。</strong></p>
+<p><img alt="image-20261119174941767" src="../assets/image-20261119174941767.png" /></p>
+<p>从这个例子可以看出，矩阵 A（<span class="arithmatex">\(m\times n\)</span>）乘以矩阵 B（<span class="arithmatex">\(n\times p\)</span>）时，<strong>A 的列数必须等于 B 的行数</strong>，也就是 n 相同，乘积才存在，结果是 <span class="arithmatex">\(m\times p\)</span>。记为：</p>
+<div class="arithmatex">\[
+\underbrace{A}_{m\times n}\;\underbrace{B}_{n\times p}\;=\;AB_{m\times p}
+\]</div>
+<h4 id="_28">矩阵乘法通常不能交换顺序<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h4>
+<p>普通数字满足 <span class="arithmatex">\(2\times3=3\times2\)</span>，但矩阵一般不满足 <span class="arithmatex">\(AB=BA\)</span>。原因是矩阵代表变换，而 <strong>变换的先后顺序会影响结果</strong>。</p>
+<p>假设 <span class="arithmatex">\(B\)</span> 先把水平方向拉伸两倍，<span class="arithmatex">\(A\)</span> 再把平面逆时针旋转 <span class="arithmatex">\(90^\circ\)</span>。那么表示先拉伸，再旋转：</p>
+<div class="arithmatex">\[
+AB\mathbf x=A(B\mathbf x)
+\]</div>
+<p>如果交换顺序，则表示先旋转，再沿原来的水平方向拉伸：</p>
+<div class="arithmatex">\[
+BA\mathbf x=B(A\mathbf x)
+\]</div>
+<p>这两个过程通常得到不同的结果。用具体矩阵验证：</p>
+<div class="arithmatex">\[
+A= \begin{bmatrix} 0&amp;-1\\ 1&amp;0 \end{bmatrix}, \quad B= \begin{bmatrix} 2&amp;0\\ 0&amp;1 \end{bmatrix}
+\]</div>
+<p>计算得：</p>
+<div class="arithmatex">\[
+AB= \begin{bmatrix} 0&amp;-1\\ 2&amp;0 \end{bmatrix}, \quad BA= \begin{bmatrix} 0&amp;-2\\ 1&amp;0 \end{bmatrix}
+\]</div>
+<p>因此：</p>
+<div class="arithmatex">\[
+\boxed{AB\ne BA}
+\]</div>
+<p>神经网络中，不同层的矩阵变换也具有顺序性，不能随意交换。</p>
+<h3 id="_29">秩、行列式与逆矩阵<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
+<h4 id="rank">秩（Rank）：矩阵保留了多少独立方向<a class="headerlink" href="#rank" title="Permanent link">&para;</a></h4>
+<p>秩是 <strong>矩阵列向量张成空间的维度</strong>，也就是矩阵保留了多少独立方向。一个矩阵 <span class="arithmatex">\(A= \begin{bmatrix} 1&amp;2\\ 2&amp;4 \end{bmatrix}\)</span>，它的两列分别是 <span class="arithmatex">\(\mathbf a_1= \begin{bmatrix} 1\\ 2 \end{bmatrix}\)</span> 和 <span class="arithmatex">\(\mathbf a_2= \begin{bmatrix} 2\\ 4 \end{bmatrix}\)</span>，可以观察到第二列是第一列的两倍：</p>
+<div class="arithmatex">\[
+\mathbf a_2=2\mathbf a_1
+\]</div>
+<p>第二列完全由第一列决定，因此这两个列向量只有一个独立方向，所以：</p>
+<div class="arithmatex">\[
+\operatorname{rank}(A)=1
+\]</div>
+<p>那么对于一个 <span class="arithmatex">\(m\times n\)</span> 矩阵，有：</p>
+<div class="arithmatex">\[
+\operatorname{rank}(A)\le\min(m,n)
+\]</div>
+<p>如果一个 <span class="arithmatex">\(3\times3\)</span> 矩阵的秩为 3，说明它有三个线性无关的列向量；如果秩为 2，说明只有两个独立方向；如果秩为 1，说明所有列向量都落在同一条直线上。因此，秩可以理解为 <strong>矩阵真正具有多少个独立方向</strong>，而不是矩阵表面上有多少行、多少列。</p>
+<p><strong>矩阵把空间压得越扁（秩越低），丢掉的维度和信息就越多</strong>。继续使用矩阵 <span class="arithmatex">\(A= \begin{bmatrix} 1&amp;2\\ 2&amp;4 \end{bmatrix}\)</span>，这次让它作用在任意二维向量 $\mathbf x= \begin{bmatrix} x\ y \end{bmatrix} $上，得到：</p>
+<div class="arithmatex">\[
+A\mathbf x= \begin{bmatrix} 1&amp;2\\ 2&amp;4 \end{bmatrix} \begin{bmatrix} x\\ y \end{bmatrix}= \begin{bmatrix} x+2y\\ 2x+4y \end{bmatrix}= (x+2y) \begin{bmatrix} 1\\ 2 \end{bmatrix}
+\]</div>
+<p>可以看到，这输出的第二个分量 <span class="arithmatex">\(2x+4y\)</span> 不恰好是第一个分量 <span class="arithmatex">\(x+2y\)</span> 的 2 倍么，那所有的输出就都固定在直线 <span class="arithmatex">\(y=2x\)</span> 上了呀，二维平面被压成了一维直线，只剩下一个独立方向，这就是 <strong>降维</strong>。例如：</p>
+<div class="arithmatex">\[
+\mathbf x_1=\begin{bmatrix}1\\1\end{bmatrix}\longrightarrow A\mathbf x_1=\begin{bmatrix}3\\6\end{bmatrix},\quad \mathbf x_2=\begin{bmatrix}-1\\2\end{bmatrix}\longrightarrow A\mathbf x_2=\begin{bmatrix}3\\6\end{bmatrix}
+\]</div>
+<p>无论输入的是 <span class="arithmatex">\((1,1)\)</span> 还是 <span class="arithmatex">\((-1,2)\)</span>，输出结果都完全相同。所以，高维被压到低维，同一输出对应多个输入，丢失了被压掉那个方向上的信息，且事后无法恢复。</p>
+<h4 id="_30">行列式：矩阵把面积或体积改变了多少倍<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h4>
+<p>行列式只对 <strong>方阵</strong> 定义，即行数和列数相等的矩阵。对于二维矩阵 <span class="arithmatex">\(A= \begin{bmatrix} a&amp;b\\ c&amp;d \end{bmatrix}\)</span> 的行列式为：</p>
+<div class="arithmatex">\[
+\det(A)=ad-bc
+\]</div>
+<p><strong>行列式的绝对值表示面积缩放倍数；符号还反映空间方向是否被翻转</strong>。例如方阵 <span class="arithmatex">\(A_1\)</span> 的行列式：</p>
+<div class="arithmatex">\[
+A_1= \begin{bmatrix} 2&amp;0\\ 0&amp;3 \end{bmatrix}\;\;\Longrightarrow\;\;\det(A_1)=2\times3-0=6
+\]</div>
+<p>这个数字是什么意思？原本二维平面中的一个单位正方形，面积为 1。经过这个矩阵变换后，水平方向扩大两倍，垂直方向扩大三倍，面积变成了 <span class="arithmatex">\(2\times3=6\)</span>。再看方阵 <span class="arithmatex">\(A_2\)</span> 的行列式：</p>
+<div class="arithmatex">\[
+A_2= \begin{bmatrix} -1&amp;0\\ 0&amp;3 \end{bmatrix}\;\;\Longrightarrow\;\;\det(A_2)=(-1)\times3-0=-3
+\]</div>
+<p>行列式的绝对值为 3，代表变换后竖直方向放大 3 倍，水平方向镜像但长度不变，所以面积变成 <span class="arithmatex">\(1\times3=3\)</span>。但因为符号为负，空间方向被翻转了。</p>
+<p>如果行列式为零，说明平行四边形被压扁成线段或一个点，面积为零。例如方阵 <span class="arithmatex">\(A_3\)</span> 的行列式计算如下：</p>
+<div class="arithmatex">\[
+A_3= \begin{bmatrix} 1&amp;2\\ 2&amp;4 \end{bmatrix}\;\;\Longrightarrow\;\;\det(A_3)=1\times4-2\times2=0
+\]</div>
+<p>面积为 0，就说明被降维了，正方形退化成一条对角线段，这与前面计算的秩为 1 完全一致。</p>
+<p><img alt="image-20261120174024668" src="../assets/image-20261120174024668.png" /></p>
+<p>因此，对方阵 <span class="arithmatex">\(A\)</span>，行列式 <span class="arithmatex">\(\det(A)\)</span> 有以下特点：</p>
+<ul>
+<li><span class="arithmatex">\(\det(A)&gt;0\)</span>：可逆，变换保持朝向（手性不变，如旋转、拉伸、剪切）</li>
+<li><span class="arithmatex">\(\det(A)&lt;0\)</span>：可逆，变换发生翻转（手性颠倒，如镜像反射）</li>
+<li><span class="arithmatex">\(\det(A)=0\)</span>：不可逆，空间被降维，至少一个方向被压缩，信息丢失。</li>
+</ul>
+<h4 id="_31">逆矩阵：如何撤销一个线性变换？<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h4>
+<p>普通数字乘法，例如 <span class="arithmatex">\(2\times\frac12=1\)</span>，其中的 <span class="arithmatex">\(\frac12\)</span> 可以抵消乘以 <span class="arithmatex">\(2\)</span> 的作用。矩阵也有类似概念，例如：</p>
+<div class="arithmatex">\[
+\begin{array}{c}
+A= \begin{bmatrix} 2&amp;0\\ 0&amp;3 \end{bmatrix}\;\;\overset{\text{逆矩阵}}{\Longrightarrow}\;\;A^{-1}= \begin{bmatrix} \frac12&amp;0\\ 0&amp;\frac13 \end{bmatrix}
+\end{array}
+\]</div>
+<p>两边相乘都得到单位矩阵 <span class="arithmatex">\(I\)</span>：</p>
+<div class="arithmatex">\[
+A^{-1}A=\begin{bmatrix}\frac12&amp;0\\0&amp;\frac13\end{bmatrix}\begin{bmatrix}2&amp;0\\0&amp;3\end{bmatrix} =\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}=I
+\]</div>
+<p>这里的单位矩阵 <span class="arithmatex">\(I\)</span> 表示不改变任何向量，它的作用类似普通乘法中的 1：</p>
+<div class="arithmatex">\[
+I\mathbf x=\mathbf x
+\]</div>
+<p>因此，若 A 可逆，存在 <span class="arithmatex">\(A^{-1}\)</span>，公式如下：</p>
+<div class="arithmatex">\[
+A^{-1}A=AA^{-1}=I
+\]</div>
+<p>逆矩阵主要用来还原。例如原矩阵 <span class="arithmatex">\(A\)</span> 把水平方向扩大两倍、垂直方向扩大三倍；逆矩阵 <span class="arithmatex">\(A^{-1}\)</span> 则把水平方向缩小到原来的一半、垂直方向缩小到原来的三分之一。先执行 <span class="arithmatex">\(A\)</span>，再执行 <span class="arithmatex">\(A^{-1}\)</span>，就会回到原来的位置。</p>
+<p>如果矩阵把两个不同的输入映射成同一个输出，就无法通过输出唯一恢复输入，因为信息已经丢失。所以，<strong>只有行列式不为零的方阵才可逆</strong>。需要注意，矩阵不可逆不代表无法进行任何恢复或近似计算。在实际应用中，还可以使用伪逆等方法求解某些问题，但那不等于存在真正的逆矩阵。</p>
+<h3 id="_32">特征值与特征向量<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h3>
+<p>现在有矩阵 <span class="arithmatex">\(A= \begin{bmatrix} 3&amp;0\\ 0&amp;1 \end{bmatrix}\)</span>，这个矩阵把水平方向扩大三倍，垂直方向保持不变。向量 <span class="arithmatex">\(\mathbf v_1= \begin{bmatrix} 1\\ 0 \end{bmatrix}\)</span> 和 <span class="arithmatex">\(\mathbf v_2= \begin{bmatrix} 0\\ 1 \end{bmatrix}\)</span> 分别在矩阵的作用下：</p>
+<div class="arithmatex">\[
+A\mathbf v_1= \begin{bmatrix} 3\\ 0 \end{bmatrix} =3\mathbf v_1,\;\;A\mathbf v_2= \begin{bmatrix} 0\\ 1 \end{bmatrix} =1\mathbf v_2
+\]</div>
+<p>向量 <span class="arithmatex">\(\mathbf v_1\)</span> 长度扩大三倍，没有偏离原来的直线；向量 <span class="arithmatex">\(\mathbf v_2\)</span> 长度和方向都没有改变。这种特点可被描述，如果存在非零向量 <span class="arithmatex">\(\mathbf v\)</span> 和数 <span class="arithmatex">\(\lambda\)</span> 使：</p>
+<div class="arithmatex">\[
+A\mathbf v=\lambda\mathbf v
+\]</div>
+<p>其中，非零向量 <span class="arithmatex">\(\mathbf v\)</span> 为特征向量，数字 <span class="arithmatex">\(\lambda\)</span> 为特征值。公式的意思是：<strong>矩阵 A 作用后，<span class="arithmatex">\(\mathbf v\)</span> 的方向不变，只是放大、缩小，或在 <span class="arithmatex">\(\lambda&lt;0\)</span>​ 时反向</strong>。举几个不同特征值的例子：</p>
+<table>
+<thead>
+<tr>
+<th>特征值</th>
+<th>几何意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\lambda=3\)</span></td>
+<td>长度扩大 3 倍，方向不变</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lambda=0.5\)</span></td>
+<td>长度缩小到一半，方向不变</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lambda=1\)</span></td>
+<td>完全不变</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lambda=-2\)</span></td>
+<td>长度扩大 2 倍，方向反转</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lambda=0\)</span></td>
+<td>向量被压缩为零向量</td>
+</tr>
+</tbody>
+</table>
+<p>特征向量需要在矩阵变换后，仍然位于原来所在的直线上，特征值才能描述它沿该直线被缩放了多少倍。因此，<strong>特征向量可以看作一个线性变换中具有特殊性质的方向</strong>。</p>
+<p>对于一般向量，例如 <span class="arithmatex">\(\mathbf x= \begin{bmatrix} 1\\ 1 \end{bmatrix}\)</span> 经过矩阵 <span class="arithmatex">\(A= \begin{bmatrix} 3&amp;0\\ 0&amp;1 \end{bmatrix}\)</span>，得到 <span class="arithmatex">\(A\mathbf x= \begin{bmatrix} 3\\ 1 \end{bmatrix}\)</span>。原来的向量方向是 <span class="arithmatex">\((1,1)\)</span>，变换后方向是 <span class="arithmatex">\((3,1)\)</span>，发生了改变，就不是特征向量。</p>
+<h4 id="_33">特征值的计算<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h4>
+<p>从定义出发，把右边移到左边：</p>
+<div class="arithmatex">\[
+\begin{align*}
+A\mathbf v = \lambda\mathbf v \implies&amp; A\mathbf v - \lambda I\mathbf v = \mathbf 0 \\
+\implies&amp; (A-\lambda I)\mathbf v = \mathbf 0
+\end{align*}
+\]</div>
+<p>假设 <span class="arithmatex">\(A-\lambda I\)</span> 可逆，那么等式两边同时乘逆矩阵：</p>
+<div class="arithmatex">\[
+\begin{align*}
+(A-\lambda I)^{-1}(A-\lambda I)\mathbf v &amp;= (A-\lambda I)^{-1}\mathbf 0\\
+I\mathbf v &amp;=\mathbf 0
+\end{align*}
+\]</div>
+<p>最终得到  <span class="arithmatex">\(\mathbf v=0\)</span>，如果 <span class="arithmatex">\(\mathbf v=0\)</span>，那 <span class="arithmatex">\(A\)</span> 和 <span class="arithmatex">\(\lambda\)</span> 是任何数等式都成立了。因此，数学上规定 <strong>特征向量不能是零向量，矩阵 <span class="arithmatex">\(A-\lambda I\)</span> 必须不可逆</strong>。因此定义特征方程：</p>
+<div class="arithmatex">\[
+\det(A-\lambda I)=0
+\]</div>
+<p>对于前面的矩阵 <span class="arithmatex">\(A\)</span>，用特征方程计算为：</p>
+<div class="arithmatex">\[
+A= \begin{bmatrix} 3&amp;0\\ 0&amp;1 \end{bmatrix},\quad A-\lambda I= \begin{bmatrix} 3-\lambda&amp;0\\ 0&amp;1-\lambda \end{bmatrix}
+\]</div>
+<p>行列式：</p>
+<div class="arithmatex">\[
+(3-\lambda)(1-\lambda)=0
+\]</div>
+<p>因此：</p>
+<div class="arithmatex">\[
+\lambda_1=3,\qquad\lambda_2=1
+\]</div>
+<p>这与我们从几何上观察到的结果一致。</p>
+<h3 id="_34">对角化<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h3>
+<p>考虑一个一般矩阵，同时混合输入向量的两个分量：</p>
+<div class="arithmatex">\[
+A= \begin{bmatrix} 2&amp;1\\ 1&amp;2 \end{bmatrix},\quad A \begin{bmatrix} x\\ y \end{bmatrix} = \begin{bmatrix} 2x+y\\ x+2y \end{bmatrix}
+\]</div>
+<p>可以看到，输出的横坐标同时受到 <span class="arithmatex">\(x,y\)</span> 的影响，输出的纵坐标也同时受到 <span class="arithmatex">\(x,y\)</span> 的影响，两个方向上的分量发生了混合。如果是一个对角矩阵：</p>
+<div class="arithmatex">\[
+B= \begin{bmatrix} 3&amp;0\\ 0&amp;1 \end{bmatrix},\quad  B\begin{bmatrix} x\\ y \end{bmatrix}= \begin{bmatrix} 3x\\ y \end{bmatrix}
+\]</div>
+<p>这个变换就简单得多：横坐标扩大三倍，纵坐标保持不变，两个方向互不干扰。如果能给 <span class="arithmatex">\(A\)</span> 这样的矩阵变成 <span class="arithmatex">\(B\)</span> 这样计算，那该多好啊。</p>
+<p>对角化就是 <strong>以矩阵的特征向量为基底建立新坐标系，使得原线性变换在该基下仅表现为沿基方向的伸缩</strong>。这样，复杂的矩阵变换拆解得极其简单：只会拉伸或压缩，不会旋转。</p>
+<p><img alt="image-20251217125245436" src="../assets/image-20251217125245436.png" /></p>
+<h4 id="_35">对角化的公式<a class="headerlink" href="#_35" title="Permanent link">&para;</a></h4>
+<p>如果一个 <span class="arithmatex">\(n\times n\)</span> 矩阵有 <span class="arithmatex">\(n\)</span> 个线性无关的特征向量，就可以构造：</p>
+<div class="arithmatex">\[
+A=PDP^{-1}
+\]</div>
+<p>其中，矩阵 <span class="arithmatex">\(P\)</span> 的每一列都是一个特征向量：</p>
+<div class="arithmatex">\[
+P= \begin{bmatrix} |&amp;|&amp;&amp;|\\ \mathbf v_1&amp;\mathbf v_2&amp;\cdots&amp;\mathbf v_n\\ |&amp;|&amp;&amp;| \end{bmatrix}
+\]</div>
+<p>矩阵 <span class="arithmatex">\(D\)</span> 是一个对角矩阵，对角线上放的是对应的特征值：</p>
+<div class="arithmatex">\[
+D= \begin{bmatrix} \lambda_1&amp;0&amp;\cdots&amp;0\\ 0&amp;\lambda_2&amp;\cdots&amp;0\\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ 0&amp;0&amp;\cdots&amp;\lambda_n \end{bmatrix}
+\]</div>
+<p>这个对角化公式是通过 <span class="arithmatex">\(AP=PD\)</span>​ 得到的，因为 <span class="arithmatex">\(P\)</span> 的列向量是线性无关的，所以 <span class="arithmatex">\(P\)</span> 是满秩方阵，存在逆矩阵 <span class="arithmatex">\(P^{-1}\)</span>。在等式两边同时右乘 <span class="arithmatex">\(P^{-1}\)</span>：</p>
+<div class="arithmatex">\[
+AP=PD \;\Longrightarrow\; APP^{-1}=PDP^{-1}
+\]</div>
+<p>由于 <span class="arithmatex">\(PP^{-1}=I\)</span>，且 <span class="arithmatex">\(I\)</span> 为单位矩阵，所以得到最终公式：</p>
+<div class="arithmatex">\[
+AI=PDP^{-1} \;\Longrightarrow\; A=PDP^{-1}
+\]</div>
+<p>这个公式可以按运算顺序理解：</p>
+<div class="arithmatex">\[
+A\mathbf x=PD(P^{-1}\mathbf x)
+\]</div>
+<p>先执行 <span class="arithmatex">\(P^{-1}\)</span>，把向量转换到特征向量构成的新坐标系；再执行 <span class="arithmatex">\(D\)</span>，沿各个新坐标轴独立缩放；最后执行 <span class="arithmatex">\(P\)</span>，把结果转换回原来的坐标系。</p>
+<h4 id="appd">如何得到 <span class="arithmatex">\(AP=PD\)</span><a class="headerlink" href="#appd" title="Permanent link">&para;</a></h4>
+<p>假设矩阵 <span class="arithmatex">\(A\)</span> 有两个线性无关的特征向量 <span class="arithmatex">\(\mathbf v_1\)</span> 和 <span class="arithmatex">\(\mathbf v_2\)</span>，对应的特征值分别为 <span class="arithmatex">\(\lambda_1\)</span> 和 <span class="arithmatex">\(\lambda_2\)</span>。根据特征向量的定义：</p>
+<div class="arithmatex">\[
+A\mathbf v_1=\lambda_1\mathbf v_1\;,\quad A\mathbf v_2=\lambda_2\mathbf v_2
+\]</div>
+<p>这两个等式分别表示，矩阵 <span class="arithmatex">\(A\)</span> 作用在两个特征向量上时，按照对应的特征值进行缩放。现在，我们希望把这两个独立的等式合并成一个矩阵等式。将两个特征向量作为列向量，并排放在一起，构造矩阵 <span class="arithmatex">\(P\)</span>：</p>
+<div class="arithmatex">\[
+P= \begin{bmatrix} \vert&amp;\vert\\ \mathbf v_1&amp;\mathbf v_2\\ \vert&amp;\vert \end{bmatrix}
+\]</div>
+<p>现在计算 <span class="arithmatex">\(AP\)</span>。根据矩阵乘法的性质，矩阵 <span class="arithmatex">\(A\)</span> 乘以矩阵 <span class="arithmatex">\(P\)</span>，等价于矩阵 <span class="arithmatex">\(A\)</span> 分别乘以 <span class="arithmatex">\(P\)</span> 的每一个列向量：</p>
+<div class="arithmatex">\[
+AP = A\begin{bmatrix} \vert&amp;\vert\\ \mathbf v_1&amp;\mathbf v_2\\ \vert&amp;\vert \end{bmatrix} = \begin{bmatrix} \vert&amp;\vert\\ A\mathbf v_1&amp;A\mathbf v_2\\ \vert&amp;\vert \end{bmatrix}
+\]</div>
+<p>由于这两个列向量都是特征向量，因此可以直接代入特征向量的定义，得到：</p>
+<div class="arithmatex">\[
+AP= \begin{bmatrix} \vert&amp;\vert\\ \lambda_1\mathbf v_1&amp;\lambda_2\mathbf v_2\\ \vert&amp;\vert \end{bmatrix}
+\]</div>
+<p>也就是说，<span class="arithmatex">\(AP\)</span> 的结果就是将 <span class="arithmatex">\(P\)</span> 的第一列乘以 <span class="arithmatex">\(\lambda_1\)</span>，第二列乘以 <span class="arithmatex">\(\lambda_2\)</span>。</p>
+<p>现在构造一个对角矩阵，把两个特征值放在对角线上，即 <span class="arithmatex">\(D= \begin{bmatrix} \lambda_1&amp;0\\ 0&amp;\lambda_2 \end{bmatrix}\)</span>，计算 <span class="arithmatex">\(PD\)</span>：</p>
+<div class="arithmatex">\[
+PD= \begin{bmatrix} \vert&amp;\vert\\ \mathbf v_1&amp;\mathbf v_2\\ \vert&amp;\vert \end{bmatrix} \begin{bmatrix} \lambda_1&amp;0\\ 0&amp;\lambda_2 \end{bmatrix}= \begin{bmatrix} \vert&amp;\vert\\ \lambda_1\mathbf v_1+0\mathbf v_2&amp; 0\mathbf v_1+\lambda_2\mathbf v_2\\ \vert&amp;\vert \end{bmatrix}= \begin{bmatrix} \vert&amp;\vert\\ \lambda_1\mathbf v_1&amp;\lambda_2\mathbf v_2\\ \vert&amp;\vert \end{bmatrix}
+\]</div>
+<p>现在对比刚才计算的 <span class="arithmatex">\(AP\)</span> 和 <span class="arithmatex">\(PD\)</span> 的结果，发现：</p>
+<div class="arithmatex">\[
+AP=PD
+\]</div>
+<h4 id="_36">为什么对角化有用？<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h4>
+<p>假设需要计算 <span class="arithmatex">\(A^{10}\)</span>，如果直接计算，就需要进行多次矩阵乘法。但如果使用 <span class="arithmatex">\(A=PDP^{-1}\)</span>，那么：</p>
+<div class="arithmatex">\[
+\begin{aligned}A^2 &amp;= (PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1} = PDIDP^{-1} \\&amp;= PD^2P^{-1}\end{aligned}
+\]</div>
+<p>可以看到，<strong>对角化可以简化矩阵运算</strong>，继续推广：</p>
+<div class="arithmatex">\[
+A^k=PD^kP^{-1}
+\]</div>
+<p>乘幂变得非常简单，只需要把对角线上的元素分别乘幂即可：</p>
+<div class="arithmatex">\[
+D^k= \begin{bmatrix} \lambda_1^k&amp;0&amp;\cdots&amp;0\\ 0&amp;\lambda_2^k&amp;\cdots&amp;0\\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ 0&amp;0&amp;\cdots&amp;\lambda_n^k \end{bmatrix}
+\]</div>
+<p>需要注意，不是所有矩阵都能对角化。只有具有足够多线性无关特征向量的矩阵才能这样分解。实对称矩阵则一定能够在实数范围内进行正交对角化。</p>
+<h3 id="_37">外积与张量<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
+<h4 id="_38">外积：两个向量生成一个矩阵<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h4>
+<p>前面学习过点积 <span class="arithmatex">\(\mathbf u^\top\mathbf v\)</span>，结果是一个数字。而外积 <span class="arithmatex">\(\mathbf u\mathbf v^\top\)</span>​ 结果是一个矩阵。假设两个矩阵：</p>
+<div class="arithmatex">\[
+\mathbf u= \begin{bmatrix} 1\\ 2 \end{bmatrix}, \qquad \mathbf v= \begin{bmatrix} 3\\ 4\\ 5 \end{bmatrix}
+\]</div>
+<p>先把 <span class="arithmatex">\(\mathbf v\)</span> 转置，然后计算得到：</p>
+<div class="arithmatex">\[
+\mathbf u\mathbf v^\top = \begin{bmatrix} 1\\ 2 \end{bmatrix} \begin{bmatrix} 3&amp;4&amp;5 \end{bmatrix}= \begin{bmatrix} 3&amp;4&amp;5\\ 6&amp;8&amp;10 \end{bmatrix}
+\]</div>
+<p>外积的计算规则是：<strong>第 <span class="arithmatex">\(i\)</span> 行、第 <span class="arithmatex">\(j\)</span> 列的元素等于 <span class="arithmatex">\(u_i v_j\)</span></strong>。因此，一个长度为 <span class="arithmatex">\(m\)</span> 的列向量和一个长度为 <span class="arithmatex">\(n\)</span> 的列向量进行外积，会得到一个 <span class="arithmatex">\(m\times n\)</span> 矩阵：</p>
+<div class="arithmatex">\[
+\mathbf u\mathbf v^\top=\begin{bmatrix}u_1v_1&amp;\cdots&amp;u_1v_n\\\vdots&amp;\ddots&amp;\vdots\\u_mv_1&amp;\cdots&amp;u_mv_n\end{bmatrix}
+\]</div>
+<p><strong>外积得到的矩阵秩最多为 1</strong>，观察刚才 <span class="arithmatex">\(\mathbf u\mathbf v^\top\)</span> 的结果 ，第二行恰好是第一行的两倍。实际上，<strong>外积矩阵的每一列都是 <span class="arithmatex">\(\mathbf u\)</span> 的某个倍数</strong>：</p>
+<div class="arithmatex">\[
+\mathbf u\mathbf v^\top = \begin{bmatrix} v_1\mathbf u&amp;v_2\mathbf u&amp;\cdots&amp;v_n\mathbf u \end{bmatrix}
+\]</div>
+<p>因此，所有列都位于同一个方向上，秩最多为 1。如果两个向量都不是零向量，那么外积矩阵的秩恰好为 1。外积在机器学习中可以用于构造低秩矩阵，也会出现在某些梯度计算中。</p>
+<h4 id="_39">外积与叉积的区别<a class="headerlink" href="#_39" title="Permanent link">&para;</a></h4>
+<p>虽然中文名称容易混淆，但两者是不同的运算。</p>
+<table>
+<thead>
+<tr>
+<th>运算</th>
+<th>输入</th>
+<th>输出</th>
+<th>主要意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点积 <span class="arithmatex">\(\mathbf u^\top\mathbf v\)</span></td>
+<td>两个同维向量</td>
+<td>标量</td>
+<td>衡量方向关系、计算加权和</td>
+</tr>
+<tr>
+<td>外积 <span class="arithmatex">\(\mathbf u\mathbf v^\top\)</span></td>
+<td>两个向量</td>
+<td>矩阵</td>
+<td>由两个向量构造秩至多为 1 的矩阵</td>
+</tr>
+<tr>
+<td>三维叉积 <span class="arithmatex">\(\mathbf u\times\mathbf v\)</span></td>
+<td>两个三维向量</td>
+<td>三维向量</td>
+<td>得到垂直于两者的向量</td>
+</tr>
+</tbody>
+</table>
+<p>例如，三维叉积：</p>
+<div class="arithmatex">\[
+\begin{bmatrix} 1\\0\\0 \end{bmatrix} \times \begin{bmatrix} 0\\1\\0 \end{bmatrix} = \begin{bmatrix} 0\\0\\1 \end{bmatrix}
+\]</div>
+<p>结果是垂直于原来两个向量的第三个方向。而外积的结果是矩阵，不是垂直向量。</p>
+<h4 id="tensor">张量：深度学习中的 Tensor<a class="headerlink" href="#tensor" title="Permanent link">&para;</a></h4>
+<p>在 PyTorch 和 TensorFlow 中，Tensor 是最常见的数据类型。从编程和深度学习的角度，可以先把张量理解为<strong>具有多个维度的数字数组</strong>。</p>
+<p>假设有一张彩色图片，宽度为 224 像素，高度为 224 像素，包含 RGB 三个颜色通道。那么可以把它表示为：</p>
+<div class="arithmatex">\[
+X\in\mathbb R^{224\times224\times3}
+\]</div>
+<p>其中，第一个维度表示图像高度；第二个维度表示图像宽度；第三个维度表示颜色通道。。如果一次处理 32 张图片，那么再增加一个批次维度：</p>
+<div class="arithmatex">\[
+X\in\mathbb R^{32\times224\times224\times3}
+\]</div>
+<p>这就是一个四维张量。需要注意，不同深度学习框架和模型可能使用不同的维度顺序。例如，PyTorch 的图像数据常采用 <span class="arithmatex">\((N,C,H,W)\)</span> 的排列方式。</p>
+<p>假设一个语言模型一次处理 16 条文本，每条文本有 128 个 token，每个 token 的隐藏表示为 768 维。那么输入张量可以表示为：</p>
+<div class="arithmatex">\[
+X\in\mathbb R^{16\times128\times768}
+\]</div>
+<p>这三个维度分别代表 batch size、sequence length 和 hidden size。也就是：一次处理 16 条文本、每条文本包含 128 个 token、每个 token 使用 768 个数字表示。</p>
+<p>这就是深度学习中张量形状 shape 的基本含义。数学中严格定义的张量比多维数组更抽象，涉及多线性映射以及坐标变换规律。但在现阶段学习深度学习时，先把 Tensor 理解为多维数组是合适的。</p>
+<h4 id="_40">外积和张量的关系<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h4>
+<p>外积是 <strong>构造高阶张量</strong> 的一种基本运算。它能够将两个低阶张量组合成一个更高阶的张量。例如，两个向量：</p>
+<div class="arithmatex">\[
+\mathbf u= \begin{bmatrix}1\\2\end{bmatrix}, \qquad \mathbf v= \begin{bmatrix}3\\4\\5\end{bmatrix}
+\]</div>
+<p>它们都是一阶张量，进行外积得到一个二阶张量，也就是矩阵：</p>
+<div class="arithmatex">\[
+\mathbf u\otimes\mathbf v =\mathbf u\mathbf v^\top = \begin{bmatrix} 3&amp;4&amp;5\\ 6&amp;8&amp;10 \end{bmatrix}
+\]</div>
+<p>如果再引入一个向量 <span class="arithmatex">\(\mathbf w\)</span>，继续进行张量积：</p>
+<div class="arithmatex">\[
+\mathcal T=\mathbf u\otimes\mathbf v\otimes\mathbf w
+\]</div>
+<p>那么就会得到一个形状为 <span class="arithmatex">\(\operatorname{shape}(\mathcal T)=(2,3,2)\)</span> 的三阶张量，其中每个元素为：</p>
+<div class="arithmatex">\[
+\mathcal T_{ijk}=u_iv_jw_k
+\]</div>
+<p>因此，向量外积可以看作张量积的一种具体形式。对于多维数组形式的张量，进行不收缩任何轴的张量积时，输出的阶数等于输入阶数之和：</p>
+<table>
+<thead>
+<tr>
+<th>运算对象</th>
+<th>结果阶数</th>
+<th>结果形状</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标量 × 向量</td>
+<td>1 阶</td>
+<td><span class="arithmatex">\((m,)\)</span></td>
+</tr>
+<tr>
+<td>向量 ⊗ 向量</td>
+<td>2 阶</td>
+<td><span class="arithmatex">\((m,n)\)</span></td>
+</tr>
+<tr>
+<td>向量 ⊗ 矩阵</td>
+<td>3 阶</td>
+<td><span class="arithmatex">\((m,n,p)\)</span></td>
+</tr>
+<tr>
+<td>矩阵 ⊗ 矩阵</td>
+<td>4 阶</td>
+<td><span class="arithmatex">\((m,n,p,q)\)</span></td>
+</tr>
+<tr>
+<td>三阶张量 ⊗ 二阶张量</td>
+<td>5 阶</td>
+<td><span class="arithmatex">\((a,b,c,d,e)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>需要注意，这并不意味着所有张量都是由几个向量直接进行一次张量积得到的。单次外积产生的张量具有特殊的低秩结构，而一般张量可以通过多个这样的张量相加来构造。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

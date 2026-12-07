@@ -1,0 +1,1680 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A personal sanctuary of knowledge, discovery, and endless curiosity.">
+      
+      
+      
+      
+        <link rel="prev" href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/">
+      
+      
+        <link rel="next" href="../demo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>部署 - Zania's Athenaeum</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#markdown" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-header__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zania's Athenaeum
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              部署
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey"  aria-label="切换深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="grey"  aria-label="切换浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CNN%E4%B8%8E%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
+          
+  
+  
+  深度学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/%E5%BE%AE%E7%A7%AF%E5%88%86%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
+          
+  
+  
+  高等数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-tabs__link">
+          
+  
+  
+  图像处理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  学习资料
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-nav__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Zania's Athenaeum
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    深度学习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    深度学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CNN%E4%B8%8E%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN与训练基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高等数学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    高等数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/%E5%BE%AE%E7%A7%AF%E5%88%86%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图像处理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    图像处理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#typora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、先整理现有 Typora 笔记
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、先整理现有 Typora 笔记">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-typora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 检查 Typora 图片路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 检查笔记之间的链接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、创建知识库项目
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、创建知识库项目">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 步：安装软件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 步：创建项目
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、配置中文知识网站
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、配置中文知识网站">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-mkdocsyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 步：修改 mkdocs.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 步：设置首页
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 步：本地测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、上传 GitHub 并配置自动部署
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、上传 GitHub 并配置自动部署">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 步：创建 GitHub 仓库
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 步：创建 .gitignore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 步：创建自动部署工作流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 步：第一次上传
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-github-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10 步：开启 GitHub Pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typora_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、以后在 Typora 中如何更新知识库
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#typora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、先整理现有 Typora 笔记
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、先整理现有 Typora 笔记">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-typora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 检查 Typora 图片路径
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 检查笔记之间的链接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、创建知识库项目
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、创建知识库项目">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 1 步：安装软件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 步：创建项目
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、配置中文知识网站
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、配置中文知识网站">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-mkdocsyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 步：修改 mkdocs.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 步：设置首页
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 步：本地测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、上传 GitHub 并配置自动部署
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、上传 GitHub 并配置自动部署">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 6 步：创建 GitHub 仓库
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 7 步：创建 .gitignore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 步：创建自动部署工作流
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 步：第一次上传
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10-github-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10 步：开启 GitHub Pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typora_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、以后在 Typora 中如何更新知识库
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="markdown">Markdown 在线知识库搭建教程<a class="headerlink" href="#markdown" title="Permanent link">&para;</a></h1>
+<h2 id="typora">一、先整理现有 Typora 笔记<a class="headerlink" href="#typora" title="Permanent link">&para;</a></h2>
+<p>迁移前，建议完整复制一份原始笔记作为备份。不要直接在唯一的原始笔记目录中进行批量修改。</p>
+<h3 id="1-typora">1. 检查 Typora 图片路径<a class="headerlink" href="#1-typora" title="Permanent link">&para;</a></h3>
+<p>在 Typora 中打开 <code>文件 → 偏好设置 → 图像</code>（不同系统或版本的菜单名称略有区别），建议以后新增图片时选择复制到指定文件夹，并使用相对路径引用。</p>
+<p>例如，在 <code>Python/基础语法.md</code> 中：</p>
+<div class="highlight"><pre><span></span><code># Python 基础语法
+
+## 变量
+
+![变量示意图](images/变量.png)
+</code></pre></div>
+<p>这种路径可以直接用于 MkDocs。相反，如果使用 <code>C:\Users\...</code>、<code>file:///...</code> 等本地绝对路径，其他设备无法加载对应图片。</p>
+<p>如果你的笔记已经使用相对路径，并且图片就在对应的文件夹中，不要修改这些路径，也不要重新整理图片位置。</p>
+<h3 id="2">2. 检查笔记之间的链接<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>Typora 常用的标准 Markdown 链接可以保留，例如：</p>
+<div class="highlight"><pre><span></span><code>[查看函数笔记](函数.md)
+[查看机器学习](../人工智能/机器学习.md)
+</code></pre></div>
+<p>MkDocs 能够识别这种指向 Markdown 文件的相对链接，并在生成网站时转换成对应的网页链接。</p>
+<p>需要重点检查的是链接是否使用了本地磁盘绝对路径，以及是否存在指向项目外部文件的引用。</p>
+<h2 id="_1">二、创建知识库项目<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>以下以 Windows 为例，macOS 和 Linux 的目录结构、配置文件相同，只需使用对应终端执行命令。</p>
+<h3 id="1">第 1 步：安装软件<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>需要安装 Git、Python 和 VS Code。Typora 已经安装，无需重新安装。</p>
+<p>在 VS Code 中打开终端，确认 Python 和 Git 已安装：</p>
+<div class="highlight"><pre><span></span><code>python --version
+git --version
+</code></pre></div>
+<p>随后安装 MkDocs Material：</p>
+<div class="highlight"><pre><span></span><code>python -m pip install mkdocs-material
+</code></pre></div>
+<h3 id="2_1">第 2 步：创建项目<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<p>在电脑上新建 <code>knowledge</code> 文件夹，用 VS Code 打开该文件夹，在终端执行：</p>
+<div class="highlight"><pre><span></span><code>python -m mkdocs new .
+</code></pre></div>
+<p>命令执行完成后，会生成 <code>mkdocs.yml</code> 和 <code>docs/index.md</code>。</p>
+<p>把你备份的笔记文件夹完整复制到 <code>docs</code> 里面，最终形成：</p>
+<div class="highlight"><pre><span></span><code>knowledge/
+├── mkdocs.yml
+└── docs/
+    ├── index.md
+    ├── Python/
+    │   ├── 基础语法.md
+    │   ├── 函数.md
+    │   └── images/
+    │       ├── 变量.png
+    │       └── 函数示例.png
+    ├── 人工智能/
+    │   ├── 机器学习.md
+    │   └── images/
+    │       └── 神经网络.png
+    └── 阅读笔记/
+        └── 深度工作.md
+</code></pre></div>
+<p>以后你可以直接用 Typora 打开 <code>knowledge/docs</code> 目录编辑笔记，完全不需要改变原来的写作习惯。</p>
+<h2 id="_2">三、配置中文知识网站<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="3-mkdocsyml">第 3 步：修改 <code>mkdocs.yml</code><a class="headerlink" href="#3-mkdocsyml" title="Permanent link">&para;</a></h3>
+<p>将以下内容完整复制到 <code>mkdocs.yml</code>：</p>
+<div class="highlight"><pre><span></span><code># 个人知识库网站配置
+site_name: 我的知识库
+site_description: Typora Markdown 笔记在线知识库
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+plugins:
+  - search:
+      lang: zh
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+</code></pre></div>
+<p>这里配置了中文界面、全文搜索、深浅色主题、代码块、表格、任务清单以及数学公式支持。Typora 的标准 Markdown 内容可以直接迁移，但自定义 CSS、部分 HTML 样式以及 Typora 特有的排版效果不保证完全一致。</p>
+<p>不设置 <code>nav</code> 时，MkDocs 会自动发现 <code>docs</code> 下的 Markdown 文件并建立导航，适合你已经拥有大量笔记、又不想逐篇维护目录的情况。</p>
+<h3 id="4">第 4 步：设置首页<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>打开 <code>docs/index.md</code>，修改为：</p>
+<div class="highlight"><pre><span></span><code># 我的个人知识库
+
+欢迎访问我的个人知识库。
+
+这里整理了我的学习笔记、技术文档和阅读记录。
+
+## 知识分类
+
+- [Python](Python/基础语法.md)
+- [人工智能](人工智能/机器学习.md)
+- [阅读笔记](阅读笔记/深度工作.md)
+
+## 使用说明
+
+可以通过左侧导航浏览笔记，也可以使用搜索框查找知识。
+</code></pre></div>
+<p>首页中的文件名只是示例，应替换成你实际存在的 Markdown 文件名。</p>
+<h3 id="5">第 5 步：本地测试<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>在项目根目录执行：</p>
+<div class="highlight"><pre><span></span><code>python -m mkdocs serve
+</code></pre></div>
+<p>然后打开：</p>
+<p><a href="http://127.0.0.1:8000/?utm_source=chatgpt.com">http://127.0.0.1:8000/</a></p>
+<p>此时可以查看网页效果。重点检查中文标题、图片、代码块、数学公式以及笔记之间的跳转链接。MkDocs 官方支持相对 Markdown 链接和本地图片文件，构建时会处理文档链接并复制图片资源。</p>
+<h2 id="github">四、上传 GitHub 并配置自动部署<a class="headerlink" href="#github" title="Permanent link">&para;</a></h2>
+<h3 id="6-github">第 6 步：创建 GitHub 仓库<a class="headerlink" href="#6-github" title="Permanent link">&para;</a></h3>
+<p>进入 <a href="https://github.com/new?utm_source=chatgpt.com">GitHub 新建仓库</a>，设置仓库名称为 <code>knowledge</code>，可见性选择 <code>Public</code>，不要勾选自动创建 README，然后点击创建。</p>
+<p>假设你的 GitHub 用户名是 <code>zhangsan</code>，仓库地址就是：</p>
+<div class="highlight"><pre><span></span><code>https://github.com/zhangsan/knowledge.git
+</code></pre></div>
+<h3 id="7-gitignore">第 7 步：创建 <code>.gitignore</code><a class="headerlink" href="#7-gitignore" title="Permanent link">&para;</a></h3>
+<p>在 <code>knowledge</code> 根目录创建 <code>.gitignore</code> 文件，内容如下：</p>
+<div class="highlight"><pre><span></span><code># MkDocs 构建结果
+site/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本地虚拟环境
+.venv/
+
+# 编辑器临时文件
+.DS_Store
+Thumbs.db
+</code></pre></div>
+<p>不要忽略 <code>docs</code> 下的图片文件夹，否则网站上会缺少图片。</p>
+<h3 id="8">第 8 步：创建自动部署工作流<a class="headerlink" href="#8" title="Permanent link">&para;</a></h3>
+<p>在 <code>knowledge</code> 目录中创建 <code>.github/workflows/deploy.yml</code>，注意文件扩展名必须是 <code>.yml</code>。</p>
+<div class="highlight"><pre><span></span><code># 每次推送 main 分支后自动发布知识库
+name: Deploy Knowledge Base
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install MkDocs Material
+        run: python -m pip install mkdocs-material
+
+      - name: Build and deploy
+        run: python -m mkdocs gh-deploy --force
+</code></pre></div>
+<p>这份配置会在 <code>main</code> 分支更新后启动 GitHub Actions，自动安装 MkDocs、构建网站，并将结果推送到 <code>gh-pages</code> 分支。</p>
+<h3 id="9">第 9 步：第一次上传<a class="headerlink" href="#9" title="Permanent link">&para;</a></h3>
+<p>在 VS Code 终端按 <code>Ctrl+C</code> 停止本地预览，执行以下命令：</p>
+<div class="highlight"><pre><span></span><code>git init
+git branch -M main
+git add .
+git commit -m "Initial knowledge base"
+git remote add origin https://github.com/你的用户名/knowledge.git
+git push -u origin main
+</code></pre></div>
+<p>将 <code>你的用户名</code> 替换为实际 GitHub 用户名。</p>
+<p>如果 Git 提示尚未设置提交身份，可以先执行：</p>
+<div class="highlight"><pre><span></span><code>git config --global user.name "你的GitHub用户名"
+git config --global user.email "你的Git提交邮箱"
+</code></pre></div>
+<p>然后重新执行提交命令。</p>
+<h3 id="10-github-pages">第 10 步：开启 GitHub Pages<a class="headerlink" href="#10-github-pages" title="Permanent link">&para;</a></h3>
+<p>上传完成后，进入 GitHub 仓库的 <code>Actions</code> 页面，确认 <code>Deploy Knowledge Base</code> 工作流已经运行成功。如果仓库提示需要启用 Actions，请按页面提示启用。</p>
+<p>随后进入 <code>Settings → Pages</code>，设置：</p>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>Deploy from a branch</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>gh-pages</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>/ (root)</td>
+</tr>
+</tbody>
+</table>
+<p>点击 Save。如果 <code>gh-pages</code> 尚未出现，先等待首次 Actions 部署成功，再刷新页面。</p>
+<p>你的在线知识库地址：<code>https://你的用户名.github.io/knowledge/</code></p>
+<p>首次部署完成并生效后，即可通过电脑、手机和平板浏览器访问。</p>
+<h2 id="typora_1">五、以后在 Typora 中如何更新知识库<a class="headerlink" href="#typora_1" title="Permanent link">&para;</a></h2>
+<p>搭建完成后，你只需要继续用 Typora 编写 Markdown，不需要再次配置网站。</p>
+<p>每次编辑完毕，在 <code>knowledge</code> 根目录执行：</p>
+<div class="highlight"><pre><span></span><code>git add .
+git commit -m "Update knowledge notes"
+git push
+</code></pre></div>
+<p>GitHub Actions 就会自动重新构建并发布网站。</p>
+<p>如果你不想每次手动输入三条命令，还可以在 Windows 的 <code>knowledge</code> 根目录创建 <code>update.bat</code>，以后双击即可提交并触发自动部署。</p>
+<div class="highlight"><pre><span></span><code>@echo off
+REM 将 Typora 笔记提交到 GitHub 并触发自动部署
+cd /d "%~dp0"
+echo [1/3] 正在检查并添加修改...
+git add .
+git diff --cached --quiet
+if %errorlevel%==0 (
+    echo 没有需要提交的修改。
+    pause
+    exit /b 0
+)
+echo [2/3] 正在提交笔记...
+git commit -m "Update knowledge notes"
+if errorlevel 1 goto error
+echo [3/3] 正在上传到 GitHub...
+git push
+if errorlevel 1 goto error
+echo 上传完成，GitHub Actions 将自动发布网站。
+pause
+exit /b 0
+:error
+echo 操作失败，请检查上方错误信息。
+pause
+exit /b 1
+</code></pre></div>
+<p>这段脚本只负责提交和上传，不会修改 Markdown 内容或移动图片。如果你的笔记很多，首次上传需要更长时间，后续只会传输 Git 需要同步的变化。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

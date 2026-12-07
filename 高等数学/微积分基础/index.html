@@ -1,0 +1,3525 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A personal sanctuary of knowledge, discovery, and endless curiosity.">
+      
+      
+      
+      
+        <link rel="prev" href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/demo/">
+      
+      
+        <link rel="next" href="../%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>微积分基础 - Zania's Athenaeum</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-header__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zania's Athenaeum
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              微积分基础
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="grey"  aria-label="切换深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="grey"  aria-label="切换浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CNN%E4%B8%8E%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80/" class="md-tabs__link">
+          
+  
+  
+  深度学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  高等数学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-tabs__link">
+          
+  
+  
+  图像处理
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/%E9%83%A8%E7%BD%B2/" class="md-tabs__link">
+          
+  
+  
+  学习资料
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Zania&#39;s Athenaeum" class="md-nav__button md-logo" aria-label="Zania's Athenaeum" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Zania's Athenaeum
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    深度学习
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    深度学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/CNN%E4%B8%8E%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN与训练基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高等数学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    高等数学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分基础
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微积分基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        微积分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="微积分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        极限与连续
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="极限与连续">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        极限：无限接近某个值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        连续：函数有没有突然断开
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一阶导数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一阶导数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        导数的公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二阶导数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二阶导数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链式法则
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="链式法则">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链式法则的公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        微分与局部线性近似
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="微分与局部线性近似">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        局部线性近似
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        泰勒展开
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="泰勒展开">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偏导数与梯度
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="偏导数与梯度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偏导数的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度下降如何更新多个参数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hessian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hessian 矩阵
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hessian 矩阵">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hessian_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hessian 的正定、负定、不定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        积分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="积分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不定积分：寻找原函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定积分：计算具体的累积量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最优化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="最优化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度下降
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="梯度下降">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度下降公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习率太大会发散
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多元函数的梯度下降
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        凸函数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="凸函数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        凸函数的数学定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通过导数判断凸函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hessian_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多元凸函数与 Hessian 矩阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        凸函数与数学期望
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正则化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="正则化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        损失函数要加入惩罚
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 正则化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L1 正则化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l1-l2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        几何角度的 L1 与 L2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拉格朗日乘子
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="拉格朗日乘子">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        受约束的最优化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lambda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拉格朗日乘子 \(\lambda\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概率论基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性代数基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图像处理
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    图像处理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/%E9%83%A8%E7%BD%B2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99/demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概述
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        微积分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="微积分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        极限与连续
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="极限与连续">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        极限：无限接近某个值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        连续：函数有没有突然断开
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一阶导数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一阶导数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        导数的公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二阶导数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二阶导数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链式法则
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="链式法则">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链式法则的公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        微分与局部线性近似
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="微分与局部线性近似">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        局部线性近似
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        泰勒展开
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="泰勒展开">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与神经网络的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偏导数与梯度
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="偏导数与梯度">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偏导数的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度的计算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度下降如何更新多个参数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hessian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hessian 矩阵
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hessian 矩阵">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hessian_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hessian 的正定、负定、不定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        积分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="积分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不定积分：寻找原函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定积分：计算具体的累积量
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最优化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="最优化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度下降
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="梯度下降">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        梯度下降公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习率太大会发散
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多元函数的梯度下降
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        凸函数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="凸函数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        凸函数的数学定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通过导数判断凸函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hessian_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多元凸函数与 Hessian 矩阵
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        凸函数与数学期望
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        正则化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="正则化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        损失函数要加入惩罚
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 正则化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L1 正则化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#l1-l2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        几何角度的 L1 与 L2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拉格朗日乘子
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="拉格朗日乘子">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        受约束的最优化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lambda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拉格朗日乘子 \(\lambda\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        与深度学习的关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">微积分基础<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">微积分<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>微积分研究两件事：<strong>变化</strong> 和 <strong>累积</strong>，一个量如何变化，以及许多微小的量累积起来会得到什么。</p>
+<ul>
+<li>
+<p><strong>微分与导数：研究变化的快慢</strong></p>
+<p>假设你正在开车，10 秒钟行驶了 100 米，那么平均速度是 <span class="arithmatex">\(v=\frac{100}{10}=10\,\text{m/s}\)</span>。但这个结果只能告诉你平均速度，无法告诉你第 5 秒那一瞬间的速度。导数就是用来研究这种瞬时变化的数学工具。</p>
+<p>在深度学习中，我们同样关心变化。例如，模型有一个参数 <span class="arithmatex">\(w\)</span>，调整它会改变预测误差。我们希望知道：</p>
+<ul>
+<li>增大参数 <span class="arithmatex">\(w\)</span>，误差会增大还是减小？</li>
+<li><span class="arithmatex">\(w\)</span> 变化一点，误差会变化多少？</li>
+</ul>
+<p>这正是导数能够回答的问题。</p>
+</li>
+<li>
+<p><strong>积分：研究微小变化的累积</strong></p>
+<p>假设汽车的速度始终是 10 米/秒，那么 5 秒内行驶的距离就是 <span class="arithmatex">\(s=10\times5=50\,\text{m}\)</span>。如果汽车的速度不断变化，就不能简单地用一个固定速度乘以时间。</p>
+<p>积分的思想是把时间分成很多极小的片段，计算每个片段内行驶的距离，再把这些距离累加起来。在深度学习中，积分也有应用，例如连续概率分布、期望值以及部分生成模型。</p>
+</li>
+</ul>
+<h3 id="_3">极限与连续<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h4 id="_4">极限：无限接近某个值<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<p>极限用来描述 <strong>无限接近</strong> 时的趋势，记号：</p>
+<div class="arithmatex">\[
+\lim_{x \to a} f(x) = L
+\]</div>
+<p>这个公式的意思是：当 <span class="arithmatex">\(x\)</span> 越来越接近 <span class="arithmatex">\(a\)</span>（不要求 <span class="arithmatex">\(x=a\)</span>），<span class="arithmatex">\(f(x)\)</span> 越来越接近 <span class="arithmatex">\(L\)</span>。</p>
+<p>假设，有一个函数 <span class="arithmatex">\(f(x)=x^2+1\)</span>，当 x=2 时，计算 <span class="arithmatex">\(f(2)=2^2+1=5\)</span>。但现在不直接让 x=2，而是让它逐渐接近 2。那么就是：</p>
+<div class="arithmatex">\[
+\lim_{x \to 2}(x^2+1)=5
+\]</div>
+<p>因为 <span class="arithmatex">\(x\)</span> 接近 2 时，<span class="arithmatex">\(x^2+1\)</span> 必然接近 5。极限还有一个重要的特点是 <strong>关心接近某个位置时的趋势，而不是一定要到达那个位置</strong>。例如：</p>
+<div class="arithmatex">\[
+f(x)=\frac{x^2-1}{x-1},\quad x\ne1
+\]</div>
+<p>当 <span class="arithmatex">\(x=1\)</span> 时，分母等于 0，因此函数没有定义。但是分解分子在 <span class="arithmatex">\(x\ne1\)</span> 时，可以约去 <span class="arithmatex">\(x-1\)</span>，得到：</p>
+<div class="arithmatex">\[
+x^2-1=(x-1)(x+1) \Longrightarrow f(x)=x+1
+\]</div>
+<p>因此，即使函数在 <span class="arithmatex">\(x=1\)</span> 处没有值，我们依然知道，当 <span class="arithmatex">\(x\)</span> 无限接近 1 时，函数值无限接近 2，所以：</p>
+<div class="arithmatex">\[
+\lim_{x\to1}f(x)=\lim_{x\to1}(\frac{x^2-1}{x-1})=2
+\]</div>
+<p>极限最重要的作用是帮助我们理解导数。我们想知道参数 <span class="arithmatex">\(w\)</span> 变化时，误差如何变化，可以先计算一个很小范围内的平均变化率，然后让这个范围不断缩小，最终得到某个位置的瞬时变化率。</p>
+<h4 id="_5">连续：函数有没有突然断开<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<p>连续可以理解为：<strong>当输入发生很小的变化时，输出也只发生很小的变化，不会突然跳到另一个数值</strong>。例如连续函数 <span class="arithmatex">\(f(x)=x^2\)</span> 的图像：</p>
+<p><img alt="image-20261117140637031.png" src="../assets/image-20261117140637031.png" width="50%" /></p>
+<p>这条曲线是连续的。当 <span class="arithmatex">\(x\)</span> 从 1 变为 1.001 时，函数值也只发生很小的变化。数学上，函数在 <span class="arithmatex">\(x=a\)</span> 处连续，需要满足：
+$$
+\lim_{x\to a}f(x)=f(a)
+$$
+这个公式包含三个条件：函数在该点有值，极限存在，并且极限等于该点的函数值。</p>
+<p>不过，<strong>连续不代表可导</strong>。例如 <span class="arithmatex">\(f(x)=|x|\)</span> 的图像，绝对值函数在原点连续，但存在尖角：</p>
+<p><img alt="image-20261117140749044.png" src="../assets/image-20261117140749044.png" width="50%" /></p>
+<p>这条曲线没有断裂，但是在 <span class="arithmatex">\(x=0\)</span> 的位置出现了一个尖角。从左侧接近 0，斜率是 -1；从右侧接近 0，斜率是 1。由于两侧斜率不同，这个位置不存在导数。</p>
+<p>深度学习中有一个重要概念叫激活函数，其中最常见的函数之一是 ReLU：</p>
+<div class="arithmatex">\[
+\operatorname{ReLU}(x)=\max(0,x)
+\]</div>
+<p>它的含义非常简单：当 <span class="arithmatex">\(x&lt;0\)</span> 时，输出 0；当 <span class="arithmatex">\(x\geq0\)</span> 时，输出 x。ReLU 虽然在 <span class="arithmatex">\(x=0\)</span> 处连续，但是不可导，因为左右两侧的斜率不同。</p>
+<p>尽管如此，ReLU 仍然广泛应用于神经网络。实际训练时，深度学习框架会为这个特殊位置采用约定的梯度值，例如 PyTorch 在该点采用 0。因此，<strong>神经网络中的函数不一定处处可导，某些不可导点也可以通过约定的梯度处理</strong>。</p>
+<h3 id="_6">一阶导数<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>导数是函数在某一点的 <strong>瞬时变化率</strong>，它回答的问题是：输入变化一点点，输出会朝哪个方向变化，以及变化得有多快？一般将求导操作记作 <span class="arithmatex">\(\frac{d}{dx}\)</span>，意为对 x 求导；用 <span class="arithmatex">\(f'(x)\)</span> 表示求导后的结果，即 <span class="arithmatex">\(f(x)\)</span> 的导函数。</p>
+<p>假设 <span class="arithmatex">\(f(x)=x^2\)</span> 的导数是 <span class="arithmatex">\(f'(x)=2x\)</span>，首先区分两个概念：</p>
+<ul>
+<li><span class="arithmatex">\(f(x)\)</span> 表示函数在某个位置的数值。</li>
+<li><span class="arithmatex">\(f'(x)\)</span> 表示函数在某个位置的变化率，也就是切线斜率。</li>
+</ul>
+<p>在这种情况下，我们计算二者：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>函数值 <span class="arithmatex">\(f(x)\)</span></th>
+<th>导数 <span class="arithmatex">\(f'(x)\)</span></th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x=-1\)</span></td>
+<td><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(-2\)</span></td>
+<td>向右移动时函数下降</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x=0\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+<td>切线水平</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x=1\)</span></td>
+<td><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(2\)</span></td>
+<td>向右移动时函数上升</td>
+</tr>
+</tbody>
+</table>
+<p>从表格可以直观感受到一阶导数的含义：</p>
+<ul>
+<li><span class="arithmatex">\(f'(x)&gt;0\)</span>：函数在该点附近递增。</li>
+<li><span class="arithmatex">\(f'(x)&lt;0\)</span>：函数在该点附近递减。</li>
+<li><span class="arithmatex">\(f'(x)=0\)</span>：切线水平，是极值点或拐点的候选位置。</li>
+</ul>
+<h4 id="_7">导数的公式<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<p>导数的定义是：</p>
+<div class="arithmatex">\[
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+\]</div>
+<p>这个公式看起来复杂，但实际上只有三个步骤：</p>
+<ul>
+<li>
+<p>第一步，让输入从 <span class="arithmatex">\(x\)</span> 变为 <span class="arithmatex">\(x+h\)</span>，其中 <span class="arithmatex">\(h\)</span> 是一个很小的变化量。</p>
+</li>
+<li>
+<p>第二步，计算输出变化了多少：</p>
+<div class="arithmatex">\[
+f(x+h)-f(x)
+\]</div>
+</li>
+<li>
+<p>第三步，用输出变化量除以输入变化量：</p>
+<div class="arithmatex">\[
+\frac{f(x+h)-f(x)}{h}
+\]</div>
+</li>
+</ul>
+<p>得到平均变化率。最后让 <span class="arithmatex">\(h\)</span> 无限接近 0，就得到瞬时变化率。例如，对于 <span class="arithmatex">\(f(x)=x^2\)</span> 的导数是这样推导的：</p>
+<div class="arithmatex">\[
+\begin{aligned} f'(x)&amp;=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}\\ &amp;=\lim_{h\to0}\frac{2xh+h^2}{h}\\ &amp;=\lim_{h\to0}(2x+h)\\ &amp;=2x \end{aligned}
+\]</div>
+<p>正常计算导数，不需要进行这样的推导，只需要理解：导数不是凭空出现的，它是通过计算越来越小范围内的变化率得到的。下面是比较常见的导数：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+(c)'&amp;=0\\
+(x^n)'&amp;=nx^{n-1}\\
+(e^x)'&amp;=e^x\\
+(\ln x)'&amp;=\frac1x\\
+(\sin x)'&amp;=\cos x\\
+(\cos x)'&amp;=-\sin x
+\end{aligned}
+\]</div>
+<p>当函数由多个部分组成时，若 <span class="arithmatex">\(u,v\)</span> 都可导，<span class="arithmatex">\(a,b\)</span> 为常数，可以使用运算法则：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+(au+bv)'&amp;=au'+bv'\\
+(uv)'&amp;=u'v+uv'\\
+\left(\frac uv\right)'&amp;=\frac{u'v-uv'}{v^2}
+\end{aligned}
+\]</div>
+<h4 id="_8">与神经网络的关系<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p>假设神经网络只有一个参数 <span class="arithmatex">\(w\)</span>，其误差函数为：</p>
+<div class="arithmatex">\[
+L(w)=(w-3)^2
+\]</div>
+<p>这里 <span class="arithmatex">\(L\)</span> 表示损失 Loss，数值越小，代表模型在这个例子中的误差越小。我们的目标是找到一个合适的 <span class="arithmatex">\(w\)</span>，让 <span class="arithmatex">\(L(w)\)</span> 尽可能小。显而易见，当 <span class="arithmatex">\(L(3)=0\)</span> 时是最小的。但是神经网络不知道最优参数是什么，所以需要通过导数来寻找。</p>
+<p>对损失函数求导：</p>
+<div class="arithmatex">\[
+L'(w)=2(w-3)
+\]</div>
+<p>假设现在 <span class="arithmatex">\(w=5\)</span>，则：</p>
+<div class="arithmatex">\[
+L'(5)=2(5-3)=4
+\]</div>
+<p>导数是正数，说明此时增大 <span class="arithmatex">\(w\)</span> 会让损失增大，因此应该减小 <span class="arithmatex">\(w\)</span>。</p>
+<p>如果现在 <span class="arithmatex">\(w=1\)</span>，则：</p>
+<div class="arithmatex">\[
+L'(1)=2(1-3)=-4
+\]</div>
+<p>导数是负数，说明此时增大 <span class="arithmatex">\(w\)</span> 会让损失减小，因此应该增大 <span class="arithmatex">\(w\)</span>。</p>
+<p>这就引出了深度学习中最重要的优化方法之一：梯度下降。</p>
+<div class="arithmatex">\[
+w_{\text{new}} = w-\eta\frac{\partial L}{\partial w}
+\]</div>
+<p>其中，<span class="arithmatex">\(w\)</span> 为当前参数；<span class="arithmatex">\(w_{\text{new}}\)</span> 是更新后的参数；<span class="arithmatex">\(\frac{\partial L}{\partial w}\)</span> 是损失函数对参数的求导操作；<span class="arithmatex">\(\eta\)</span> 为学习率，控制每次更新的幅度。</p>
+<h3 id="_9">二阶导数<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>一阶导数描述函数变化的快慢，而二阶导数描述一阶导数的变化，即 <strong>研究变化率如何变化</strong>。二阶导数是一阶导数的导数：</p>
+<div class="arithmatex">\[
+f''(x)=\frac{d}{dx}f'(x)
+\]</div>
+<p>它描述斜率本身变化得多快，也反映曲线局部弯曲方向：</p>
+<ul>
+<li><span class="arithmatex">\(f''(x)&gt;0\)</span>：斜率不断增大，曲线向上弯。</li>
+<li><span class="arithmatex">\(f''(x)&lt;0\)</span>：斜率不断减小，曲线向下弯。</li>
+<li><span class="arithmatex">\(f''(x)=0\)</span>：不能直接判断曲线的弯曲方向，需要结合附近的情况分析。</li>
+</ul>
+<p>例如，<span class="arithmatex">\(f(x)=x^2\)</span> 的一阶导数为 <span class="arithmatex">\(f'(x)=2x\)</span>，二阶导数为 <span class="arithmatex">\(f''(x)=2\)</span>。这意味着，当 <span class="arithmatex">\(x\)</span> 增加 1 时，一阶导数会增加 2。也就是说，曲线的斜率在不断增大。</p>
+<p>从图像上看，二阶导数还可以帮助我们判断曲线向哪个方向弯曲：</p>
+<p><img alt="image-20261117145307515" src="../assets/image-20261117145307515.png" width="75%" /></p>
+<p>需要注意：<strong>一阶导数等于零，只代表切线水平，不一定代表函数达到最大值或最小值</strong>。</p>
+<p>例如 <span class="arithmatex">\(f(x)=x^3\)</span> 的一阶导数和二阶导数：</p>
+<div class="arithmatex">\[
+f'(x)=3x^2,\qquad f''(x)=6x
+\]</div>
+<p>在 <span class="arithmatex">\(x=0\)</span> 时，一阶导数和二阶导数都等于零，但函数仍然从左到右不断增大，并没有取得极大值或极小值。</p>
+<h4 id="_10">与神经网络的关系<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
+<p>一阶导数告诉我们参数应该向哪个方向移动，二阶导数则 <strong>提供损失函数局部弯曲程度的信息</strong>。</p>
+<p>例如，两个损失函数：</p>
+<div class="arithmatex">\[
+L_1(w)=w^2,\qquad L_2(w)=10w^2
+\]</div>
+<p>它们都在 <span class="arithmatex">\(w=0\)</span> 处取得最小值，但二阶导数不同：</p>
+<div class="arithmatex">\[
+L_1''(w)=2,\qquad L_2''(w)=20
+\]</div>
+<p>第二个函数在最低点附近更加陡峭，参数稍微偏离最优值，损失就会增长得更快。这与优化算法如何选择更新步长有关，更高级的优化方法还会利用二阶导数信息，不过基础的梯度下降主要使用一阶导数。</p>
+<h3 id="_11">链式法则<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>之前学习的导数主要针对简单函数，例如 <span class="arithmatex">\(y=x^2\)</span> 的导数是 <span class="arithmatex">\(\frac{dy}{dx}=2x\)</span>。但是，现实中的函数往往是多个函数组合而成的，例如 <span class="arithmatex">\(y=(3x+1)^2\)</span>，这个函数实际上包含两个计算步骤：</p>
+<div class="arithmatex">\[
+\text{先计算}\;u=3x+1\text{，再计算}\;y=u^2
+\]</div>
+<p>也就是说，<span class="arithmatex">\(x\)</span> 并不是直接影响 <span class="arithmatex">\(y\)</span>，而是先影响 <span class="arithmatex">\(u\)</span>，然后通过 <span class="arithmatex">\(u\)</span> 影响 <span class="arithmatex">\(y\)</span>​。如果我们想知道 <span class="arithmatex">\(x\)</span> 变化时 <span class="arithmatex">\(y\)</span> 会如何变化，就必须考虑这两层函数的影响，这就是链式法则要解决的问题。</p>
+<h4 id="_12">链式法则的公式<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<p>链式法则处理复合函数。若：</p>
+<div class="arithmatex">\[
+y=f(u),\quad u=g(x)
+\]</div>
+<p>则：</p>
+<div class="arithmatex">\[
+\frac{dy}{dx}=\frac{dy}{du}\cdot \frac{du}{dx}
+\]</div>
+<p>它的含义很直接：<span class="arithmatex">\(x\)</span> 的变化先影响 <span class="arithmatex">\(u\)</span>，再由 <span class="arithmatex">\(u\)</span> 影响 <span class="arithmatex">\(y\)</span>；总变化率等于每一段变化率相乘。可以这样理解：</p>
+<ul>
+<li><span class="arithmatex">\(\frac{du}{dx}\)</span>：<span class="arithmatex">\(x\)</span> 变化时，<span class="arithmatex">\(u\)</span> 变化得有多快。</li>
+<li><span class="arithmatex">\(\frac{dy}{du}\)</span>：<span class="arithmatex">\(u\)</span> 变化时，<span class="arithmatex">\(y\)</span> 变化得有多快。</li>
+<li><span class="arithmatex">\(\frac{dy}{dx}\)</span>：<span class="arithmatex">\(x\)</span> 变化时，<span class="arithmatex">\(y\)</span> 最终变化得有多快。</li>
+</ul>
+<p>继续使用上面例子 <span class="arithmatex">\(y=(3x+1)^2\)</span>，设 <span class="arithmatex">\(u=3x+1\)</span> 则 <span class="arithmatex">\(y=u^2\)</span>​。分别求导：</p>
+<div class="arithmatex">\[
+\frac{du}{dx}=3,\;\;\frac{dy}{du}=2u
+\]</div>
+<p>根据链式法则，再把 <span class="arithmatex">\(u=3x+1\)</span> 代回去：</p>
+<div class="arithmatex">\[
+\begin{aligned}\frac{dy}{dx}&amp;=2u\times3\\&amp;=6(3x+1)=18x+6\end{aligned}
+\]</div>
+<p>假设 <span class="arithmatex">\(x=1\)</span>，此时 <span class="arithmatex">\(u=4,y=16\)</span>，两段变化率分别是 <span class="arithmatex">\(\frac{du}{dx}=3,\frac{dy}{du}=8\)</span>，所以：</p>
+<div class="arithmatex">\[
+\frac{dy}{dx}=8\times3=24
+\]</div>
+<p>这意味着，当 <span class="arithmatex">\(x=1\)</span> 时，<span class="arithmatex">\(x\)</span> 每增加 1 个单位，<span class="arithmatex">\(y\)</span> 预计增加约 24 个单位。例如 0.001，<span class="arithmatex">\(y\)</span> 增加约 0.024。</p>
+<h4 id="_13">与神经网络的关系<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<p>假设一个非常简单的神经网络 <span class="arithmatex">\(z=wx,y=z^2\)</span>，其中 <span class="arithmatex">\(x\)</span> 是输入，<span class="arithmatex">\(w\)</span> 是模型参数，<span class="arithmatex">\(z\)</span> 是中间计算结果，<span class="arithmatex">\(y\)</span> 是输出。我们想知道 调整参数 <span class="arithmatex">\(w\)</span>，会对最终输出 <span class="arithmatex">\(y\)</span> 产生多大影响。</p>
+<p>由于 <span class="arithmatex">\(w\)</span> 先影响 <span class="arithmatex">\(z\)</span>，然后 <span class="arithmatex">\(z\)</span> 再影响 <span class="arithmatex">\(y\)</span>，因此：</p>
+<div class="arithmatex">\[
+\frac{dy}{dw}=\frac{dy}{dz}\cdot\frac{dz}{dw}
+\]</div>
+<p>分别求导得 <span class="arithmatex">\(\frac{dy}{dz}=2z\)</span>，<span class="arithmatex">\(\frac{dz}{dw}=x\)</span>，所以：</p>
+<div class="arithmatex">\[
+\frac{dy}{dw}=2zx=2wx^2
+\]</div>
+<p>这就是反向传播的基本思想：<strong>沿着计算过程的反方向，利用链式法则，把最终输出的梯度逐层传递回去。</strong>实际神经网络会有许多层，每层都有不同的参数，但是核心原理没有改变。例如：</p>
+<div class="arithmatex">\[
+x\rightarrow z_1\rightarrow z_2\rightarrow L
+\]</div>
+<p>其中 <span class="arithmatex">\(L\)</span> 表示最终损失。计算损失对输入的导数：</p>
+<div class="arithmatex">\[
+\frac{dL}{dx}= \frac{dL}{dz_2}\cdot \frac{dz_2}{dz_1}\cdot \frac{dz_1}{dx}
+\]</div>
+<p>反向传播就是利用这种方式计算梯度。对于存在分支的计算图，还需要把不同路径传来的梯度相加。</p>
+<h3 id="_14">微分与局部线性近似<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>之前已经知道，导数表示变化率，而微分可以理解为 <strong>利用当前的变化率，估计输入发生微小变化时，输出会改变多少</strong>。微分的一般公式是：</p>
+<div class="arithmatex">\[
+dy=f'(x)\,dx
+\]</div>
+<p>其中 <span class="arithmatex">\(dx\)</span> 是输入的微小变化，<span class="arithmatex">\(dy\)</span> 是输出变化的线性近似。这个公式表示：<strong>输出变化量的近似值 = 变化率 × 输入变化量</strong>。这就是一阶泰勒近似。</p>
+<p>例如 <span class="arithmatex">\(y=x^2\)</span> 的导数为 <span class="arithmatex">\(y'=2x\)</span>，当 <span class="arithmatex">\(x=3\)</span> 时计算得到 <span class="arithmatex">\(y'=6\)</span>。这意味着，在 <span class="arithmatex">\(x=3\)</span> 附近，输入每增加 1 个单位，输出的局部线性估计会增加 6 个单位。如果输入只增加 0.01，那么输出的变化就可以估计为 <span class="arithmatex">\(dy=6\times0.01=0.06\)</span>。</p>
+<p>对于 <span class="arithmatex">\(y=x^2\)</span>，当 <span class="arithmatex">\(x\)</span> 从 3 变为 3.01 时，原来的输出是 <span class="arithmatex">\(f(3)=9\)</span>，新的输出是 <span class="arithmatex">\(f(3.01)=9.0601\)</span>，真实变化量为 ：</p>
+<div class="arithmatex">\[
+\Delta y=9.0601-9=0.0601
+\]</div>
+<p>而通过微分估计只会得到 <span class="arithmatex">\(dy=0.06\)</span>，二者非常接近，但并不完全相同。这是因为曲线是弯曲的，而导数描述的是某一点切线的斜率，<strong>微分实际上是在用一条直线近似一小段曲线</strong>。</p>
+<h4 id="_15">局部线性近似<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<p>假设我们知道函数在 <span class="arithmatex">\(x_0\)</span>​ 处的值和导数，就可以估计附近的函数值。因为切线方程为：</p>
+<div class="arithmatex">\[
+y-f(x_0)=f'(x_0)(x-x_0)
+\]</div>
+<p>所以在 <span class="arithmatex">\(x_0\)</span> 附近：</p>
+<div class="arithmatex">\[
+f(x)\approx f(x_0)+f'(x_0)\cdot(x-x_0)
+\]</div>
+<p>这个公式的意思是：<strong>新的函数值 ≈ 原来的函数值 + 变化率 × 输入变化量</strong>。</p>
+<p>可以将局部线性近似公式与微分公式对应起来：</p>
+<table>
+<thead>
+<tr>
+<th>微分公式</th>
+<th>局部线性近似公式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(dx\)</span></td>
+<td><span class="arithmatex">\(x-x_0\)</span></td>
+<td>输入变化量</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(f'(x)\)</span></td>
+<td><span class="arithmatex">\(f'(x_0)\)</span></td>
+<td>起始位置的导数</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(dy\)</span></td>
+<td><span class="arithmatex">\(f'(x_0)\cdot(x-x_0)\)</span></td>
+<td>输出变化量的近似值</td>
+</tr>
+</tbody>
+</table>
+<p>因此，微分公式求输出变化量的近似值，可以表示为：</p>
+<div class="arithmatex">\[
+dy=f'(x)\,dx=f'(x_0)\cdot(x-x_0)
+\]</div>
+<p>而新函数值就是原函数值加上近似变化量，将 <span class="arithmatex">\(dy\)</span> 代入就得：</p>
+<div class="arithmatex">\[
+\begin{aligned}f(x)Z&amp;\approx f(x_0)+dy\\&amp;\approx f(x_0)+f'(x_0)\cdot(x-x_0)\end{aligned}
+\]</div>
+<p>所以，局部线性近似公式就是在微分公式的基础上，加上原来的函数值。</p>
+<p>例如，对于 <span class="arithmatex">\(f(x)=x^2\)</span>，我们已知<span class="arithmatex">\(f'(x)=2x\)</span>， 在 <span class="arithmatex">\(x_0=3\)</span> 处：</p>
+<div class="arithmatex">\[
+f(3)=9,\;\; f'(3)=6
+\]</div>
+<p>如果想估计 <span class="arithmatex">\(f(3.1)\)</span>，可以直接计算：</p>
+<div class="arithmatex">\[
+f(3.1)\approx9+6\cdot(3.1-3)=9.6
+\]</div>
+<p>其真实结果为 <span class="arithmatex">\(f(3.1)=9.61\)</span>，这样估算的误差只有 0.01。</p>
+<h4 id="_16">与神经网络的关系<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h4>
+<p>神经网络训练时，我们并不知道调整参数之后损失会精确变成多少。但是可以利用导数进行局部预测：</p>
+<div class="arithmatex">\[
+L(w+\Delta w)\approx L(w)+L'(w)\cdot\Delta w
+\]</div>
+<p>假设 <span class="arithmatex">\(L'(w)=5\)</span>，如果让参数减小 0.01，则设 <span class="arithmatex">\(\Delta w=-0.01\)</span>，估算这个函数值：</p>
+<div class="arithmatex">\[
+\Delta L\approx5\times(-0.01)=-0.05
+\]</div>
+<p>这意味着损失预计降低约 0.05。这正是梯度下降能够工作的基础：<strong>在参数变化足够小时，利用梯度判断如何降低损失</strong>。需要注意，这种预测是局部近似。如果参数调整过大，曲线的弯曲就会使估计不准确。这也解释了为什么学习率不能随意设置得很大。</p>
+<h3 id="_17">泰勒展开<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p>假设有一个非常复杂的函数，我们想知道它在某个位置附近的变化情况，直接计算这个函数可能很困难。泰勒展开提供了一种方法：利用函数在某一点的值、一阶导数、二阶导数等信息，<strong>构造一个简单的多项式来近似原函数</strong>。公式为：</p>
+<p>如果函数足够光滑，在 <span class="arithmatex">\(x\)</span> 附近可写成：</p>
+<div class="arithmatex">\[
+f(x+h)=f(x)+f'(x)h+\frac{f''(x)}{2}h^2+\cdots
+\]</div>
+<p>这个公式可以拆成三个部分：</p>
+<ul>
+<li>常数项：<span class="arithmatex">\(f(x)\)</span>，当前函数值</li>
+<li>一阶项：<span class="arithmatex">\(f'(x)h\)</span>，根据斜率预测变化</li>
+<li>二阶项：<span class="arithmatex">\(\frac{f''(x)}{2}h^2\)</span>，根据曲线弯曲程度修正预测</li>
+</ul>
+<p><strong>一阶泰勒近似使用切线，二阶泰勒近似进一步考虑曲线的弯曲</strong>。如果只保留前两项，就是前面学习的局部线性近似：</p>
+<div class="arithmatex">\[
+f(x+h)\approx f(x)+f'(x)h
+\]</div>
+<p>例如 <span class="arithmatex">\(f(x)=x^2\)</span>，可得 <span class="arithmatex">\(f'(x)=2x\)</span>，在 <span class="arithmatex">\(x=3\)</span> 附近：</p>
+<div class="arithmatex">\[
+f(3+h)\approx9+6h
+\]</div>
+<p>如果 <span class="arithmatex">\(h=0.1\)</span>，则 <span class="arithmatex">\(f(3.1)\approx9.6\)</span>。如果再加入二阶项：</p>
+<div class="arithmatex">\[
+f(x+h)\approx f(x)+f'(x)h+\frac{f''(x)}2h^2
+\]</div>
+<p>还是 <span class="arithmatex">\(f(x)=x^2\)</span>，可得 <span class="arithmatex">\(f''(x)=2\)</span>，在 <span class="arithmatex">\(x=3\)</span> 附近：</p>
+<div class="arithmatex">\[
+f(3+h)\approx9+6h+h^2
+\]</div>
+<p>如果 <span class="arithmatex">\(h=0.1\)</span>，则 <span class="arithmatex">\(f(3.1)\approx9+0.6+0.01=9.61\)</span>。这次得到了精确结果，因为 <span class="arithmatex">\(x^2\)</span> 本身就是二次多项式，二阶展开已经包含了它的全部信息。</p>
+<h4 id="_18">与神经网络的关系<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h4>
+<p>泰勒展开能够 <strong>解释为什么梯度下降要控制学习率</strong>，以及 <strong>为什么损失函数的弯曲程度会影响优化效果</strong>。利用泰勒展开，对损失函数的近似计算公式：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+L(w+\Delta w) &amp;\approx L(w)+L'(w)\Delta w+\frac{L''(w)}{2}\Delta w^2 \\
+\Delta L &amp;\approx \underbrace{L'(w)\Delta w}_{\text{一阶项}}+\underbrace{\frac{L''(w)}{2}\Delta w^2}_{\text{二阶项}}
+\end{aligned}
+\]</div>
+<p>假设一阶项预测损失稳定减少 <span class="arithmatex">\(L'(w)\Delta w=-10\)</span>​，对于不同的曲线弯曲程度，也会产生不同的二阶修正。下面例举不同的二阶项结果：</p>
+<table>
+<thead>
+<tr>
+<th>曲线情况</th>
+<th>一阶项</th>
+<th>二阶项</th>
+<th>预计损失变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弯曲较缓</td>
+<td>-10</td>
+<td>+2</td>
+<td>-8，损失降低</td>
+</tr>
+<tr>
+<td>弯曲较明显</td>
+<td>-10</td>
+<td>+8</td>
+<td>-2，损失降低较少</td>
+</tr>
+<tr>
+<td>弯曲非常明显</td>
+<td>-10</td>
+<td>+15</td>
+<td>+5，损失反而增大</td>
+</tr>
+</tbody>
+</table>
+<p>可以发现，虽然一阶项始终不变，但由于二阶项不同，最终的优化结果完全不同。这就说明，<strong>即使当前的下降方向是正确的，曲线的弯曲程度也会影响走完这一步后，损失究竟降低多少，甚至决定损失是否反而增加</strong>。</p>
+<p>通过一个更直观的例子感受，假设你站在一条下坡路上，想走到山谷的最低点。现在有两条路，它们在你脚下都是一样陡的下坡，但前面的形状不同。</p>
+<p><img alt="image-20261117163124387" src="../assets/image-20261117163124387.png" width="75%" /></p>
+<p>同样的起点坡度、同样的前进距离，在两条弯曲程度不同的路上，最后到达的高度会不同：</p>
+<ul>
+<li>
+<p><strong>一阶导数反映当前的坡度</strong>：它告诉你现在脚下的路有多陡，两条路在起点的坡度一样，如果只看一阶导数，会认为两条路的情况相同。</p>
+</li>
+<li>
+<p><strong>二阶导数反映坡度变化速度</strong>：它告诉你继续往前走，坡度改变得有多快。在道路 A 上，下坡会慢慢变平。在道路 B 上，下坡很快变平，然后变成上坡。你如果还按照原来的步长往前走，就会越过最低点，走到对面的山坡上。</p>
+</li>
+</ul>
+<p>这就是曲线弯曲程度影响优化效果的原因，对应到神经网络训练：</p>
+<ul>
+<li><strong>一阶导数</strong>：告诉你参数应该往哪个方向调整，才能在当前位置附近降低损失。</li>
+<li><strong>二阶导数</strong>：反映这个下降趋势随着参数移动会改变得多快。</li>
+</ul>
+<p>这也解释了为什么要控制学习率？学习率代表每次往前走多远，<strong>弯曲越急的谷底，越需要小心控制步长，否则容易一步跨过最低点</strong>。</p>
+<h3 id="_19">偏导数与梯度<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>之前学习的函数只有一个输入，但是神经网络通常包含大量参数。假设损失函数由两个参数决定：</p>
+<div class="arithmatex">\[
+L(w_1,w_2)=w_1^2+w_2^2
+\]</div>
+<p>此时，损失不再只取决于一个变量，而是同时取决于 <span class="arithmatex">\(w_1\)</span> 和 <span class="arithmatex">\(w_2\)</span>。我们需要分别回答：</p>
+<ul>
+<li>如果只改变 <span class="arithmatex">\(w_1\)</span>，损失如何变化？</li>
+<li>如果只改变 <span class="arithmatex">\(w_2\)</span>，损失如何变化？</li>
+</ul>
+<p>这就是偏导数的作用，<strong>偏导数就是固定其他变量，只研究其中一个变量对函数的影响。</strong></p>
+<h4 id="_20">偏导数的计算<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h4>
+<p>可以把偏导数理解为普通导数在多变量函数中的扩展，考虑：</p>
+<div class="arithmatex">\[
+f(x,y)=x^2+3xy+y^2
+\]</div>
+<p>先对 <span class="arithmatex">\(x\)</span> 求偏导，此时把 <span class="arithmatex">\(y\)</span> 当作常数：</p>
+<div class="arithmatex">\[
+\frac{\partial f}{\partial x}=2x+3y
+\]</div>
+<p>为什么给 y 当作常数呢？因为：</p>
+<ul>
+<li><span class="arithmatex">\(x^2\)</span> 对 <span class="arithmatex">\(x\)</span> 求导得到 <span class="arithmatex">\(2x\)</span>。</li>
+<li><span class="arithmatex">\(3xy\)</span> 对 <span class="arithmatex">\(x\)</span> 求导得到 <span class="arithmatex">\(3y\)</span>。</li>
+<li><span class="arithmatex">\(y^2\)</span> 不包含 <span class="arithmatex">\(x\)</span>，所以导数为 0。</li>
+</ul>
+<p>同样，对 <span class="arithmatex">\(y\)</span> 求偏导时，也会把 <span class="arithmatex">\(x\)</span> 当作常数：</p>
+<div class="arithmatex">\[
+\frac{\partial f}{\partial y}=3x+2y
+\]</div>
+<h4 id="_21">梯度的计算<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h4>
+<p>如果一个函数有多个参数，我们可以分别计算每个参数的偏导数，然后把所有偏导数放在一起。<strong>梯度就是把函数对每个变量的偏导数放在一起，组成一个向量</strong>。</p>
+<p>仍然是上面的例子 <span class="arithmatex">\(f(x,y)=x^2+3xy+y^2\)</span>​，我们已经分别计算：</p>
+<ul>
+<li>对 <span class="arithmatex">\(x\)</span> 的偏导数：<span class="arithmatex">\(\frac{\partial f}{\partial x}=2x+3y\)</span></li>
+<li>对 <span class="arithmatex">\(y\)</span> 的偏导数：<span class="arithmatex">\(\frac{\partial f}{\partial y}=3x+2y\)</span></li>
+</ul>
+<p>把两个偏导数组合起来，就得到了它的梯度：</p>
+<div class="arithmatex">\[
+\nabla f(x,y)=\begin{bmatrix}\frac{\partial f}{\partial x}\\\frac{\partial f}{\partial y}\end{bmatrix}=\begin{bmatrix} 2x+3y\\ 3x+2y \end{bmatrix}
+\]</div>
+<p>梯度是一个向量，它包含两个信息：<strong>每个变量的变化率，以及函数在输入空间中局部增长最快的方向</strong>。例如，在 <span class="arithmatex">\(x=1,y=2\)</span> 时，计算梯度为：</p>
+<div class="arithmatex">\[
+\nabla f(1,2)= \begin{bmatrix} 2(1)+3(2)\\ 3(1)+2(2) \end{bmatrix} = \begin{bmatrix} 8\\ 7 \end{bmatrix}
+\]</div>
+<p>这个结果表示：在 <span class="arithmatex">\((1,2)\)</span> 这个位置，如果只让 <span class="arithmatex">\(x\)</span> 增加一点，函数值的变化率是 8；如果只让 <span class="arithmatex">\(y\)</span> 增加一点，函数值的变化率是 7。</p>
+<p>如果将二元函数 <span class="arithmatex">\(f(x,y)\)</span> 想象成一座山的地形，其中 <span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(y\)</span> 表示水平位置，<span class="arithmatex">\(f(x,y)\)</span> 表示该位置的高度。当我们站在山上的某个位置时，可以朝不同方向移动，而不同方向的坡度也不同，这时：</p>
+<ul>
+<li>梯度指向当前位置高度增加最快的方向，也就是最陡的上坡方向；</li>
+<li>负梯度则指向高度降低最快的方向，也就是最陡的下坡方向。</li>
+</ul>
+<p>因此，<strong>如果希望让函数值减小，就可以沿负梯度方向移动</strong>。这也是深度学习中梯度下降算法的基本原理：通过计算损失函数的梯度，确定参数的局部最陡下降方向，再逐步调整参数，使损失尽可能减小。</p>
+<h4 id="_22">梯度下降如何更新多个参数？<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h4>
+<p>假设损失函数是 <span class="arithmatex">\(L(w_1,w_2)=w_1^2+w_2^2\)</span>，它的梯度为：</p>
+<div class="arithmatex">\[
+\nabla L= \begin{bmatrix} 2w_1\\ 2w_2 \end{bmatrix}
+\]</div>
+<p>梯度下降的更新公式是：</p>
+<div class="arithmatex">\[
+\mathbf w_{\text{new}}=\mathbf w_{\text{old}}-\eta\nabla L
+\]</div>
+<p>假设初始参数 <span class="arithmatex">\(w_1=3,w_2=4\)</span>，学习率为 <span class="arithmatex">\(\eta=0.1\)</span>，此时梯度：</p>
+<div class="arithmatex">\[
+\nabla L= \begin{bmatrix} 6\\ 8 \end{bmatrix}
+\]</div>
+<p>更新参数：</p>
+<div class="arithmatex">\[
+w_1=3-0.1\times6=2.4,\;\;w_2=4-0.1\times8=3.2
+\]</div>
+<p>更新前的损失：</p>
+<div class="arithmatex">\[
+L(3,4)=3^2+4^2=25
+\]</div>
+<p>更新后的损失：</p>
+<div class="arithmatex">\[
+L(2.4,3.2)=2.4^2+3.2^2=16
+\]</div>
+<p>损失从 25 降低到了 16。这就是深度学习中梯度下降的基本形式，真实神经网络虽然可能包含数百万甚至数十亿个参数，但优化器仍然需要利用这些参数对应的梯度来决定更新方向和幅度。</p>
+<h3 id="hessian">Hessian 矩阵<a class="headerlink" href="#hessian" title="Permanent link">&para;</a></h3>
+<p>前面学习过，一元函数的二阶导数可以描述曲线的弯曲情况。但是，当函数有多个变量时，就需要考虑多个方向上的弯曲。例如：</p>
+<div class="arithmatex">\[
+f(x,y)=x^2+y^2
+\]</div>
+<p>对于这个例子，我们可以连续两次对同一个变量求偏导，例如两次都对 <span class="arithmatex">\(x\)</span> 求导，或者两次都对 <span class="arithmatex">\(y\)</span> 求导；也可以分别对两个不同变量求偏导，例如先对 <span class="arithmatex">\(x\)</span> 求导，再对 <span class="arithmatex">\(y\)</span> 求导：</p>
+<table>
+<thead>
+<tr>
+<th>求导方式</th>
+<th>第一次求导</th>
+<th>第二次求导</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续两次对 <span class="arithmatex">\(x\)</span> 求导</td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial f}{\partial x}=2x\)</span></td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial^2 f}{\partial x^2}=2\)</span></td>
+</tr>
+<tr>
+<td>连续两次对 <span class="arithmatex">\(y\)</span> 求导</td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial f}{\partial y}=2y\)</span></td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial^2 f}{\partial y^2}=2\)</span></td>
+</tr>
+<tr>
+<td>先对 <span class="arithmatex">\(x\)</span>，再对 <span class="arithmatex">\(y\)</span></td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial f}{\partial x}=2x\)</span></td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial^2 f}{\partial y\partial x}=0\)</span></td>
+</tr>
+<tr>
+<td>先对 <span class="arithmatex">\(y\)</span>，再对 <span class="arithmatex">\(x\)</span></td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial f}{\partial y}=2y\)</span></td>
+<td><span class="arithmatex">\(\displaystyle \frac{\partial^2 f}{\partial x\partial y}=0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>以上结果都属于二阶偏导数，其中后者称为混合偏导数。把这些二阶偏导数放在一个矩阵里，就得到 Hessian 矩阵，可以理解为 <strong>Hessian 是多变量函数的二阶导数信息集合</strong>：</p>
+<div class="arithmatex">\[
+H_f= \begin{bmatrix} \frac{\partial^2 f}{\partial x^2}&amp; \frac{\partial^2 f}{\partial x\partial y}\\ \frac{\partial^2 f}{\partial y\partial x}&amp; \frac{\partial^2 f}{\partial y^2} \end{bmatrix}
+\]</div>
+<p>多元函数的 Hessian 矩阵由二阶偏导组成：</p>
+<div class="arithmatex">\[
+H_f(\mathbf x)=
+\begin{bmatrix}
+\frac{\partial^2 f}{\partial x_1^2} &amp; \cdots &amp; \frac{\partial^2 f}{\partial x_1\partial x_n}\\
+\vdots &amp; \ddots &amp; \vdots\\
+\frac{\partial^2 f}{\partial x_n\partial x_1} &amp; \cdots &amp; \frac{\partial^2 f}{\partial x_n^2}
+\end{bmatrix}
+\]</div>
+<p>它描述函数在各个方向上的局部弯曲。若函数 <span class="arithmatex">\(f\)</span> 的梯度 <span class="arithmatex">\(\nabla f=0\)</span>，函数的一阶变化消失，此时需要利用 Hessian 判断这个位置是最低点、最高点，还是鞍点：</p>
+<table>
+<thead>
+<tr>
+<th>Hessian 性质</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正定</td>
+<td>严格局部极小值</td>
+</tr>
+<tr>
+<td>负定</td>
+<td>严格局部极大值</td>
+</tr>
+<tr>
+<td>不定</td>
+<td>鞍点（函数曲面形似马鞍）</td>
+</tr>
+<tr>
+<td>半正定或半负定</td>
+<td>不能仅凭二阶信息判断</td>
+</tr>
+</tbody>
+</table>
+<p><strong>梯度描述一阶变化，Hessian 描述多变量函数的二阶变化</strong>。也就是说，梯度判断函数在某一点是否具有一阶变化趋势，Hessian 判断函数在该点附近沿不同方向如何弯曲。</p>
+<p>在神经网络训练中，损失函数通常是高维函数，Hessian 可以描述不同参数方向上的局部弯曲情况。它有助于理解优化过程中为什么某些方向容易下降，而某些方向变化非常敏感。不过，计算和存储大型神经网络的完整 Hessian 成本很高，因此常见的 SGD、Adam 等优化器并不需要显式计算完整 Hessian。</p>
+<h4 id="hessian_1">Hessian 的正定、负定、不定<a class="headerlink" href="#hessian_1" title="Permanent link">&para;</a></h4>
+<p>可以把它们理解为三种不同的弯曲方式，用三个简单函数举例：</p>
+<p><img alt="image-20261117171427055" src="../assets/image-20261117171427055.png" /></p>
+<ul>
+<li>
+<p><strong>正定：所有方向都向上弯曲</strong></p>
+<p>第一种函数 <span class="arithmatex">\(f(x,y)=x^2+y^2\)</span>​，它的 Hessian 是：</p>
+<div class="arithmatex">\[
+H= \begin{bmatrix} 2&amp;0\\ 0&amp;2 \end{bmatrix}
+\]</div>
+<p>这个函数在原点附近像一个碗。在原点附近，沿任何方向移动，函数值都会增大，因此原点是极小值点。数学上，Hessian 正定的意思是，对于任何非零方向向量 <span class="arithmatex">\(\mathbf v\)</span>，都有：</p>
+<div class="arithmatex">\[
+\mathbf v^TH\mathbf v&gt;0
+\]</div>
+<p>这个表达式可以暂时理解为：沿任意非零方向，函数的二阶弯曲程度都是正的。对于这个例子，令方向向量为 <span class="arithmatex">\(\mathbf v= \begin{bmatrix}a\\b\end{bmatrix}\)</span>，那么：</p>
+<div class="arithmatex">\[
+\mathbf v^TH\mathbf v=2a^2+2b^2
+\]</div>
+<p>只要 <span class="arithmatex">\(a,b\)</span> 不同时为零，结果就大于零。因此 Hessian 正定。</p>
+</li>
+<li>
+<p><strong>负定：所有方向都向下弯曲</strong></p>
+<p>第二种函数 <span class="arithmatex">\(f(x,y)=-x^2-y^2\)</span>​，它的 Hessian 是：</p>
+<div class="arithmatex">\[
+H= \begin{bmatrix} -2&amp;0\\ 0&amp;-2 \end{bmatrix}
+\]</div>
+<p>这个函数在原点附近像一个倒扣的碗。在原点附近，沿任何方向移动，函数值都会减小，因此原点是极大值点。计算：</p>
+<div class="arithmatex">\[
+\mathbf v^TH\mathbf v=-2a^2-2b^2&lt;0
+\]</div>
+<p>只要方向向量非零，结果就小于零。</p>
+</li>
+<li>
+<p><strong>不定：有些方向向上，有些方向向下</strong></p>
+<p>第三种函数 <span class="arithmatex">\(f(x,y)=x^2-y^2\)</span>，它的 Hessian 是：</p>
+<div class="arithmatex">\[
+H= \begin{bmatrix} 2&amp;0\\ 0&amp;-2 \end{bmatrix}
+\]</div>
+<p>沿 <span class="arithmatex">\(x\)</span> 方向移动，函数值增大；沿 <span class="arithmatex">\(y\)</span> 方向移动，函数值减小。计算：</p>
+<div class="arithmatex">\[
+\mathbf v^TH\mathbf v=2a^2-2b^2
+\]</div>
+<ul>
+<li>如果沿 <span class="arithmatex">\(x\)</span> 方向移动，取 <span class="arithmatex">\(\mathbf v=(1,0)\)</span>，则 <span class="arithmatex">\(\mathbf v^TH\mathbf v=2&gt;0\)</span></li>
+<li>如果沿 <span class="arithmatex">\(y\)</span> 方向移动，取 <span class="arithmatex">\(\mathbf v=(0,1)\)</span>，则 <span class="arithmatex">\(\mathbf v^TH\mathbf v=-2&lt;0\)</span></li>
+</ul>
+<p>也就是说，同一个位置，沿 <span class="arithmatex">\(x\)</span> 方向看像一个碗，沿 <span class="arithmatex">\(y\)</span> 方向看却像一个倒扣的碗。所以原点既不是极大值点，也不是极小值点，而是鞍点。这种 Hessian 就叫作<strong>不定矩阵</strong>。</p>
+</li>
+</ul>
+<h3 id="_23">积分<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<p>如果说微分是研究瞬时变化率，那么积分研究的是 <strong>把无数个小量加起来</strong>，核心思想就是将整体划分成许多极小部分，再把它们累加起来。想象你要计算某条曲线下方的面积，比如 <span class="arithmatex">\(y=f(x)\)</span> 在区间 <span class="arithmatex">\([a,b]\)</span> 下面的面积：</p>
+<ul>
+<li>把区间切成很多很小的段，每段长度是 <span class="arithmatex">\(\Delta x\)</span></li>
+<li>每段构成一个矩形，高度约为 <span class="arithmatex">\(f(x)\)</span>，面积约为 <span class="arithmatex">\(\Delta x\,f(x)\)</span></li>
+<li>把所有小矩形面积加起来 → 就得到总面积</li>
+</ul>
+<p>当切得无限细时，这种极限累加就是定积分，公式为：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx
+\]</div>
+<h4 id="_24">不定积分：寻找原函数<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h4>
+<p>不定积分就是在 <strong>找原函数</strong>，没有明确的上下限。给定一个函数 <span class="arithmatex">\(f(x)\)</span>，不定积分就是找出所有满足 <span class="arithmatex">\(F'(x)=f(x)\)</span> 的函数 <span class="arithmatex">\(F(x)\)</span>，也就是 <strong>反微分</strong>，公式为：</p>
+<div class="arithmatex">\[
+\int f(x)\,dx = F(x) + C
+\]</div>
+<p>例如 <span class="arithmatex">\(\int 2x \, dx = x^2 + C\)</span>，因为对 <span class="arithmatex">\(x^2\)</span> 求导得到 <span class="arithmatex">\(2x\)</span>。结果是一个函数族，即 <span class="arithmatex">\(x^2 + C\)</span> 的整个集合。这里的 <span class="arithmatex">\(C\)</span> 是任意常数。为什么需要加上常数？因为任意常数求导为 0，所以积分时需要用 <span class="arithmatex">\(C\)</span> 表示可能出现的常数。</p>
+<h4 id="_25">定积分：计算具体的累积量<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h4>
+<p>定积分就是在 <strong>计算量的累积</strong>，定积分有明确的上下限，是将连续的微小量累加得到的一个数。公式为：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\, dx
+\]</div>
+<p>这个符号表示对区间 <span class="arithmatex">\([a,b]\)</span>​ 的累计求和。在几何中，如果 <span class="arithmatex">\(f(x) \ge 0\)</span>，那么定积分代表曲线 <span class="arithmatex">\(y=f(x)\)</span> 与 <span class="arithmatex">\(x\)</span> 轴之间，从 <span class="arithmatex">\(x=a\)</span> 到 <span class="arithmatex">\(x=b\)</span> 的面积。</p>
+<p>例如 <span class="arithmatex">\(\int_0^1x^2\,dx\)</span>，首先找到 <span class="arithmatex">\(x^2\)</span> 的一个原函数 <span class="arithmatex">\(F(x)=\frac{x^3}{3}\)</span>，然后使用微积分基本定理：</p>
+<div class="arithmatex">\[
+\int_a^b f(x)\,dx=F(b)-F(a)
+\]</div>
+<p>因此：</p>
+<div class="arithmatex">\[
+\int_0^1x^2\,dx =\frac{1^3}{3}-\frac{0^3}{3} =\frac13
+\]</div>
+<hr />
+<h2 id="_26">最优化<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h2>
+<p>最优化（Optimization）是研究 <strong>在约束或无约束条件下，如何找到使目标函数最小或最大的变量</strong>。微积分、梯度、Hessian 矩阵和线性代数，都是解决最优化问题的数学工具。</p>
+<p>一个完整的最优化问题通常包含三个组成部分：</p>
+<table>
+<thead>
+<tr>
+<th>组成部分</th>
+<th>数学表示</th>
+<th>深度学习中的对应概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策变量</td>
+<td><span class="arithmatex">\(\mathbf x\)</span></td>
+<td>权重、偏置等模型参数</td>
+</tr>
+<tr>
+<td>目标函数</td>
+<td><span class="arithmatex">\(f(\mathbf x)\)</span></td>
+<td>损失函数</td>
+</tr>
+<tr>
+<td>约束条件</td>
+<td><span class="arithmatex">\(g(\mathbf x)=0\)</span> 等</td>
+<td>参数范围、范数限制等</td>
+</tr>
+</tbody>
+</table>
+<p>例如，想找到一个 <span class="arithmatex">\(x\)</span> 使函数 <span class="arithmatex">\(f(x)=x^2-6x+10\)</span> 尽可能小。通过配方，可以得到：</p>
+<div class="arithmatex">\[
+f(x)=(x-3)^2+1
+\]</div>
+<p>由于平方项始终非负，因此当 <span class="arithmatex">\(x=3\)</span> 时，函数取得最小值 1。</p>
+<p>这里需要区分最优解与最优值，最优解是使目标函数达到最优状态的变量取值，最优值则是该变量对应的目标函数值：</p>
+<div class="arithmatex">\[
+\underbrace{x^*=3}_{\text{最优解}}\qquad \underbrace{f(x^*)=1}_{\text{最优值}}
+\]</div>
+<p>在深度学习中，假设神经网络的全部参数组成一个向量 <span class="arithmatex">\(\theta=\begin{bmatrix}\theta_1\\\vdots\\\theta_n\end{bmatrix}\)</span>，损失函数为 <span class="arithmatex">\(L(\theta)\)</span>，那么神经网络的训练过程就可以表示为：</p>
+<div class="arithmatex">\[
+\boldsymbol\theta^*=\arg\min_{\boldsymbol\theta}L(\boldsymbol\theta)
+\]</div>
+<p>其中，<span class="arithmatex">\(\arg\min\)</span> 返回的是使函数取得最小值的参数，而 <span class="arithmatex">\(\min\)</span> 返回的是函数的最小值。</p>
+<p>实际神经网络包含大量参数和复杂的非线性运算，无法像一元二次函数一样直接通过配方求解，因此需要使用迭代优化算法，其中最基础的就是梯度下降。</p>
+<h3 id="_27">梯度下降<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
+<p>前面学习微积分时，已经知道可以通过令一阶导数等于零来寻找函数的驻点。例如函数  <span class="arithmatex">\(f(x)=x^2\)</span> 求导得 <span class="arithmatex">\(f'(x)=2x\)</span>。那么令导数等于零，即可算出 <span class="arithmatex">\(x^*=0\)</span>。</p>
+<p>但是，如果目标函数包含数百万甚至数十亿个变量，并且这些变量之间存在复杂的非线性关系，那么求解：</p>
+<div class="arithmatex">\[
+\nabla f(\mathbf x)=\mathbf 0
+\]</div>
+<p>就意味着需要求解一个庞大的非线性方程组，通常无法直接得到解析解。</p>
+<p>梯度下降采用的是另一种思想：不直接求出最优解，而是先选择一个初始位置，然后根据当前位置的梯度不断调整变量，使目标函数逐渐减小。</p>
+<h4 id="_28">梯度下降公式<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h4>
+<p>假设目标函数为 <span class="arithmatex">\(f(\mathbf x)\)</span>，当前位置为 <span class="arithmatex">\(\mathbf x\)</span>，现在希望将变量移动一小段距离：</p>
+<div class="arithmatex">\[
+\mathbf x_{\text{new}}=\mathbf x+\Delta\mathbf x
+\]</div>
+<p>根据多元函数的一阶泰勒展开公式：</p>
+<div class="arithmatex">\[
+f(\mathbf x+\Delta\mathbf x)\approx
+f(\mathbf x)+\nabla f(\mathbf x)^\top\Delta\mathbf x
+\]</div>
+<p>因此，目标函数的变化量近似为：</p>
+<div class="arithmatex">\[
+\Delta f\approx
+\nabla f(\mathbf x)^\top\Delta\mathbf x
+\]</div>
+<p>根据之前学习的向量内积公式 <span class="arithmatex">\(\mathbf u^\top\mathbf v=\|\mathbf u\|_2\|\mathbf v\|_2\cos\theta\)</span>，可进一步写成：</p>
+<div class="arithmatex">\[
+\Delta f\approx
+\|\nabla f(\mathbf x)\|_2
+\|\Delta\mathbf x\|_2
+\cos\theta
+\]</div>
+<p>其中，<span class="arithmatex">\(\theta\)</span> 是梯度方向与移动方向之间的夹角。当移动距离固定且梯度非零时，不同移动方向会产生不同的函数变化：</p>
+<table>
+<thead>
+<tr>
+<th>移动方向</th>
+<th>夹角</th>
+<th><span class="arithmatex">\(\cos\theta\)</span></th>
+<th>函数变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>与梯度同向</td>
+<td><span class="arithmatex">\(0^\circ\)</span></td>
+<td>1</td>
+<td>一阶近似下上升最快</td>
+</tr>
+<tr>
+<td>与梯度垂直</td>
+<td><span class="arithmatex">\(90^\circ\)</span></td>
+<td>0</td>
+<td>一阶变化为零</td>
+</tr>
+<tr>
+<td>与梯度反向</td>
+<td><span class="arithmatex">\(180^\circ\)</span></td>
+<td>-1</td>
+<td>一阶近似下降最快</td>
+</tr>
+</tbody>
+</table>
+<p>因此，如果希望目标函数下降，就应该沿负梯度方向移动。令移动量为：
+[
+\Delta\mathbf x=-\eta\nabla f(\mathbf x)
+]</p>
+<p>其中，<span class="arithmatex">\(\eta&gt;0\)</span> 是控制移动幅度的常数，称为学习率（Learning Rate）。代入变量更新公式 <span class="arithmatex">\(\mathbf x_{\text{new}}=\mathbf x+\Delta\mathbf x\)</span>，就得到 <strong>梯度下降公式</strong>：</p>
+<div class="arithmatex">\[
+\mathbf x_{t+1}
+=\mathbf x_t-\eta\nabla f(\mathbf x_t)
+\]</div>
+<p>进一步将移动量代入泰勒展开：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\Delta f
+&amp;\approx\nabla f(\mathbf x)^\top
+[-\eta\nabla f(\mathbf x)]\\
+&amp;=-\eta\nabla f(\mathbf x)^\top
+\nabla f(\mathbf x)\\
+&amp;=-\eta\|\nabla f(\mathbf x)\|_2^2
+\end{aligned}
+\]</div>
+<p>由于向量长度的平方始终非负，因此：</p>
+<p>$$
+-\eta|\nabla f(\mathbf x)|_2^2\leq0
+$$
+这就从数学上解释了为什么沿负梯度方向移动能够使函数下降。不过，这是基于一阶泰勒近似得到的结论，因此实际移动幅度必须足够小，才能保证高阶项不会破坏下降效果。</p>
+<p>使用最简单的目标函数 <span class="arithmatex">\(f(x)=x^2\)</span> 为例，其导数为 <span class="arithmatex">\(f'(x)=2x\)</span>。将其代入梯度下降公式：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+x_{t+1}
+&amp;=x_t-\eta f'(x_t)\\
+&amp;=x_t-2\eta x_t\\
+&amp;=(1-2\eta)x_t
+\end{aligned}
+\]</div>
+<p>假设初始位置为 <span class="arithmatex">\(x_0=5\)</span>，学习率为 <span class="arithmatex">\(\eta=0.2\)</span>。开始迭代：</p>
+<ul>
+<li>第一次迭代：<span class="arithmatex">\(x_1=5-0.2\times10=3\)</span></li>
+<li>第二次迭代：<span class="arithmatex">\(x_2=3-0.2\times6=1.8\)</span></li>
+<li>第三次迭代：<span class="arithmatex">\(x_3=1.8-0.2\times3.6=1.08\)</span></li>
+<li>第四次迭代：<span class="arithmatex">\(x_4=1.08-0.2\times2.16=0.648\)</span></li>
+<li>第五次迭代：<span class="arithmatex">\(x_5=0.648-0.2\times1.296=0.3888\)</span></li>
+</ul>
+<p>可以发现，随着迭代次数增加，变量不断接近最优解 <span class="arithmatex">\(x^*=0\)</span>，目标函数值也不断减小。</p>
+<h4 id="_29">学习率太大会发散<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h4>
+<p>根据前面推导出的递推公式 <span class="arithmatex">\(x_{t+1}=(1-2\eta)x_t\)</span> 为例，将其不断展开：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+x_1&amp;=(1-2\eta)x_0\\
+x_2&amp;=(1-2\eta)x_1=(1-2\eta)^2x_0\\
+&amp; \dots \dots \\
+x_t&amp;=(1-2\eta)^tx_0
+\end{aligned}
+\]</div>
+<p>现在的问题变成了：在什么条件下，随着 <span class="arithmatex">\(t\)</span> 不断增大，<span class="arithmatex">\(x_t\)</span> 会趋近于零？从公式上看，收敛与否的核心取决于底数 <span class="arithmatex">\((1-2\eta)\)</span>，而这个底数直接由学习率 <span class="arithmatex">\(\eta\)</span> 控制。</p>
+<p>根据指数运算的性质，只有当底数的绝对值小于 1 时，其不断乘方的结果才会趋近于零。因此要求：</p>
+<div class="arithmatex">\[
+|1-2\eta|&lt;1 \quad\Longrightarrow\quad 0&lt;\eta&lt;1
+\]</div>
+<p>这就是函数 <span class="arithmatex">\(f(x)=x^2\)</span> 能收敛到最优解的条件，在这个例子中：</p>
+<ul>
+<li>当 <span class="arithmatex">\(0&lt;\eta&lt;1\)</span>：迭代序列不断靠近最小值点，算法收敛；</li>
+<li>当 <span class="arithmatex">\(\eta\ge1\)</span>：不再满足收敛条件，参数会震荡甚至越来越大、发生发散，无法找到最优值。</li>
+</ul>
+<p>如果将目标函数改成 <span class="arithmatex">\(f(x)=100x^2\)</span>，梯度下降公式变成 <span class="arithmatex">\(x_{t+1}=(1-200\eta)x_t\)</span>，则要求：</p>
+<div class="arithmatex">\[
+|1-200\eta|&lt;1 \quad\Longrightarrow\quad 0&lt;\eta&lt;0.01
+\]</div>
+<p>这说明 <strong>函数的曲率越大，梯度下降能够稳定使用的学习率往往越小</strong>。这也是 Hessian 矩阵和二阶导数对于优化算法具有重要意义的原因。</p>
+<h4 id="_30">多元函数的梯度下降<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h4>
+<p>神经网络包含大量参数，因此实际使用的是多元函数的梯度下降。假设一个多元目标函数，分别计算偏导数：</p>
+<div class="arithmatex">\[
+\frac{\partial f}{\partial x}=2x\;,\quad
+\frac{\partial f}{\partial y}=4y
+\]</div>
+<p>组成梯度向量：</p>
+<div class="arithmatex">\[
+\nabla f(x,y)=\begin{bmatrix}2x\\4y\end{bmatrix}
+\]</div>
+<p>梯度下降公式为：</p>
+<div class="arithmatex">\[
+\begin{bmatrix}x_{t+1}\\y_{t+1}\end{bmatrix}
+=\begin{bmatrix}x_t\\y_t\end{bmatrix}
+-\eta\begin{bmatrix}2x_t\\4y_t\end{bmatrix}
+\quad\Longrightarrow\quad
+\begin{cases}
+x_{t+1}=x_t-2\eta x_t\\
+y_{t+1}=y_t-4\eta y_t
+\end{cases}
+\]</div>
+<p>假设初始位置为 <span class="arithmatex">\((4,3)\)</span>，学习率为 0.2，那么第一次迭代为：</p>
+<div class="arithmatex">\[
+\begin{cases}
+x_1=4-0.2\times8=2.4\\
+y_1=3-0.2\times12=0.6
+\end{cases}
+\]</div>
+<p>在深度学习中，参数虽然从两个增加到数十亿个，但基本数学结构没有改变。每个参数都有对应的偏导数，所有偏导数组成梯度向量，优化器根据梯度调整所有参数。</p>
+<h3 id="_31">凸函数<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
+<p>梯度下降虽然能够沿着局部下降方向移动，但它并不能保证一定找到整个函数的最低点。原因在于，复杂的目标函数中存在局部最小值、全局最小值、鞍点和平坦区域。</p>
+<p><img alt="0-pasted-image.bmp" src="../assets/0-pasted-image-7.bmp" /></p>
+<p>凸函数的重要性在于，它具有非常良好的优化性质：只要找到了局部最小值，就找到了全局最小值。因此，判断目标函数是否为凸函数，可以帮助我们分析优化算法能否获得全局最优解。</p>
+<h4 id="_32">凸函数的数学定义<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h4>
+<p>假设函数图像上有两个点 <span class="arithmatex">\(A=(x,f(x))\)</span> 和  <span class="arithmatex">\(B=(y,f(y))\)</span>，现在希望用数学公式表示连接这两个点的线段。根据之前学习的向量线性组合，可以使用：</p>
+<div class="arithmatex">\[
+\alpha A+(1-\alpha)B\;,\quad \alpha\in[0,1]
+\]</div>
+<p>当 <span class="arithmatex">\(\alpha=1\)</span> 时，得到点 <span class="arithmatex">\(A\)</span>；当 <span class="arithmatex">\(\alpha=0\)</span> 时，得到点 <span class="arithmatex">\(B\)</span>；当 <span class="arithmatex">\(\alpha=0.5\)</span> 时，得到线段的中点。将两个点的坐标代入：</p>
+<div class="arithmatex">\[
+\alpha\begin{bmatrix}x\\f(x)\end{bmatrix}+
+(1-\alpha)\begin{bmatrix}y\\f(y)\end{bmatrix}
+\]</div>
+<p>得到线段上任意一点的坐标：</p>
+<div class="arithmatex">\[
+\begin{bmatrix}
+\alpha x+(1-\alpha)y\\
+\alpha f(x)+(1-\alpha)f(y)
+\end{bmatrix}
+\]</div>
+<p>因此，线段上该位置纵坐标的 <span class="arithmatex">\(y\)</span> 值为：</p>
+<div class="arithmatex">\[
+\alpha f(x)+(1-\alpha)f(y)
+\]</div>
+<p>凸函数曲线中，同样位置纵坐标的 <span class="arithmatex">\(y\)</span> 值为：</p>
+<div class="arithmatex">\[
+f(\alpha x+(1-\alpha)y)
+\]</div>
+<p>在同一个位置上，凸函数曲线的 <span class="arithmatex">\(y\)</span> 值，不会超过两点连线这条直线的 <span class="arithmatex">\(y\)</span> 值。那么：</p>
+<div class="arithmatex">\[
+f(\alpha x+(1-\alpha)y)
+\leq
+\alpha f(x)+(1-\alpha)f(y)
+\]</div>
+<p>这就是凸函数的形式化定义，前提是函数的定义域为凸集。</p>
+<h4 id="_33">通过导数判断凸函数<a class="headerlink" href="#_33" title="Permanent link">&para;</a></h4>
+<p>一阶导数描述函数的斜率，二阶导数描述斜率的变化速度。对于一元二阶可导函数，如果在整个定义区间内满足：</p>
+<div class="arithmatex">\[
+f''(x)\geq0
+\]</div>
+<p>那么该函数就是凸函数。原因在于，当二阶导数非负时，一阶导数单调不减，意味着函数斜率从左向右不断增大，形成向上弯曲或局部平直的结构。例如：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>一阶导数</th>
+<th>二阶导数</th>
+<th>凸性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x^2\)</span></td>
+<td><span class="arithmatex">\(2x\)</span></td>
+<td><span class="arithmatex">\(2\)</span></td>
+<td>严格凸</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e^x\)</span></td>
+<td><span class="arithmatex">\(e^x\)</span></td>
+<td><span class="arithmatex">\(e^x\)</span></td>
+<td>严格凸</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(2x+1\)</span></td>
+<td><span class="arithmatex">\(2\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+<td>凸且凹</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(-x^2\)</span></td>
+<td><span class="arithmatex">\(-2x\)</span></td>
+<td><span class="arithmatex">\(-2\)</span></td>
+<td>严格凹</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x^3\)</span></td>
+<td><span class="arithmatex">\(3x^2\)</span></td>
+<td><span class="arithmatex">\(6x\)</span></td>
+<td>在整个实数域上非凸</td>
+</tr>
+</tbody>
+</table>
+<p>这里的关键是，判断凸性需要检查整个定义域，而不是只检查某一个点的二阶导数。</p>
+<h4 id="hessian_2">多元凸函数与 Hessian 矩阵<a class="headerlink" href="#hessian_2" title="Permanent link">&para;</a></h4>
+<p>对于多元函数，二阶导数不再是一个数值，而是由所有二阶偏导数组成的 Hessian 矩阵：</p>
+<div class="arithmatex">\[
+H(\mathbf x)=
+\begin{bmatrix}
+\frac{\partial^2 f}{\partial x_1^2}
+&amp;\cdots&amp;
+\frac{\partial^2 f}{\partial x_1\partial x_n}\\
+\vdots&amp;\ddots&amp;\vdots\\
+\frac{\partial^2 f}{\partial x_n\partial x_1}
+&amp;\cdots&amp;
+\frac{\partial^2 f}{\partial x_n^2}
+\end{bmatrix}
+\]</div>
+<p>对于定义在开凸集上的二阶连续可导函数，如果 Hessian 矩阵在整个定义域内都是半正定的，那么该函数就是凸函数：</p>
+<div class="arithmatex">\[
+H(\mathbf x)\succeq0
+\quad\Longrightarrow\quad
+f(\mathbf x)\text{ 是凸函数}
+\]</div>
+<p>Hessian 半正定意味着对于任意方向向量 <span class="arithmatex">\(\mathbf v\)</span>，都有：</p>
+<div class="arithmatex">\[
+\mathbf v^\top H(\mathbf x)\mathbf v\geq0
+\]</div>
+<p>其中，<span class="arithmatex">\(\mathbf v^\top H(\mathbf x)\mathbf v\)</span> 描述函数沿方向 <span class="arithmatex">\(\mathbf v\)</span> 的二阶变化。因此，Hessian 半正定意味着函数沿任何方向的曲率都不会为负。</p>
+<p>例如 <span class="arithmatex">\(f(x,y)=x^2+2y^2\)</span>，其梯度为 <span class="arithmatex">\(\nabla f=\begin{bmatrix}2x\\4y\end{bmatrix}\)</span>，二阶偏导数为 <span class="arithmatex">\(H=\begin{bmatrix}2&amp;0\\0&amp;4\end{bmatrix}\)</span>，计算出特征值为 <span class="arithmatex">\(\lambda_1=2\)</span> 和 <span class="arithmatex">\(\lambda_2=4\)</span>。两个特征值都大于零，因此 Hessian 在整个定义域内正定，目标函数为严格凸函数。</p>
+<h4 id="_34">凸函数与数学期望<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h4>
+<p>将凸函数联系到随机变量函数的期望，可以推导出 <strong>Jensen 不等式</strong>。凸函数的定义为：</p>
+<div class="arithmatex">\[
+f(\alpha x+(1-\alpha)y)\leq
+\alpha f(x)+(1-\alpha)f(y)
+\]</div>
+<p>由于 <span class="arithmatex">\(\alpha\)</span> 和 <span class="arithmatex">\(1-\alpha\)</span> 都是非负数，而且两者之和为 1，因此完全可以将它们理解为两个随机结果的概率。假设随机变量 <span class="arithmatex">\(X\)</span> 具有两个取值：</p>
+<div class="arithmatex">\[
+P(X=x)=\alpha\;,\quad P(X=y)=1-\alpha
+\]</div>
+<p>那么：</p>
+<div class="arithmatex">\[
+E[X]=\alpha x+(1-\alpha)y
+\]</div>
+<p>而函数变换后的期望为：</p>
+<div class="arithmatex">\[
+E[f(X)]=\alpha f(x)+(1-\alpha)f(y)
+\]</div>
+<p>代入凸函数定义，就得到 Jensen 不等式：</p>
+<div class="arithmatex">\[
+f(E[X])\leq E[f(X)]
+\]</div>
+<p>这个结论可以推广到一般的概率分布，前提是函数为凸函数且相关期望存在。</p>
+<p>例如，一个凸函数 <span class="arithmatex">\(f(X)=X^2\)</span>，代入到 Jensen 不等式中，可以计算出：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+(E[X])^2&amp;\leq E[X^2]\\
+12.25&amp;\leq15.1667
+\end{aligned}
+\]</div>
+<p>这不仅解释了为什么先平方再计算期望与先计算期望再平方不同，还解释了为什么前者一定不小于后者。</p>
+<h4 id="_35">与深度学习的关系<a class="headerlink" href="#_35" title="Permanent link">&para;</a></h4>
+<p>普通线性回归的均方误差目标函数对于模型参数是凸函数。例如：</p>
+<div class="arithmatex">\[
+\hat y=wx+b
+\]</div>
+<p>其损失函数为：</p>
+<div class="arithmatex">\[
+L(w,b)=\frac1N\sum_{i=1}^{N}(wx_i+b-y_i)^2
+\]</div>
+<p>由于模型参数 <span class="arithmatex">\(w,b\)</span> 在线性预测公式中以仿射形式出现，再经过平方和求和，因此整个损失函数对于 <span class="arithmatex">\(w,b\)</span> 是凸的。</p>
+<p>但是，多层神经网络通常具有如下结构：</p>
+<div class="arithmatex">\[
+f_\theta(\mathbf x)=W_3\sigma(W_2\sigma(W_1 x+b_1)+b_2)+b_3
+\]</div>
+<p>多个权重矩阵和非线性激活函数相互嵌套，使得损失函数对于全部模型参数通常不再是凸函数。</p>
+<p>因此，现代深度学习的优化过程通常没有找到全局最优解的理论保证。SGD、Adam、AdamW 等优化算法的实际目标，是在复杂的非凸损失空间中找到具有较低损失和良好泛化能力的参数解。</p>
+<h3 id="_36">正则化<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
+<h4 id="_37">损失函数要加入惩罚<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h4>
+<p>前面学习数学期望时，已经知道神经网络的理想目标是最小化总体期望风险：</p>
+<div class="arithmatex">\[
+R(\mathbf w)=E_{(X,Y)}[\ell(f_{\mathbf w}(X),Y)]
+\]</div>
+<p>由于真实数据分布未知，实际训练使用有限样本计算经验风险：</p>
+<div class="arithmatex">\[
+\hat R(\mathbf w)=\frac1N\sum_{i=1}^{N}\ell(f_{\mathbf w}(x_i),y_i)
+\]</div>
+<p>但是，如果模型仅仅追求训练集损失最小，就容易学习训练数据中的随机噪声，而不是具有普遍性的规律。这种现象称为过拟合（Overfitting），即模型可以将训练数据拟合得非常精确，但不一定能够准确预测未见过的数据。</p>
+<p>正则化（Regularization）的思想是 <strong>在要求模型拟合训练数据的同时，增加一个额外的优化目标，用于限制模型参数或其他形式的模型复杂度</strong>。</p>
+<p>因此，将原始优化目标修改为：</p>
+<div class="arithmatex">\[
+\min_{\mathbf w}f(\mathbf w)\quad\Longrightarrow\quad\min_{\mathbf w}
+\left[f(\mathbf w)+\lambda R(\mathbf w)\right]
+\]</div>
+<p>其中：
+- <span class="arithmatex">\(f(\mathbf w)\)</span>：原始目标函数，衡量模型对训练数据的拟合误差。
+- <span class="arithmatex">\(R(\mathbf w)\)</span>：正则化函数，衡量需要限制的参数特征。
+- <span class="arithmatex">\(\lambda\geq0\)</span>：正则化系数，控制惩罚强度。</p>
+<p>这里的 <span class="arithmatex">\(R\)</span> 是正则化函数，与前面表示总体风险的 <span class="arithmatex">\(R\)</span> 只是符号相同，含义由具体公式决定。</p>
+<h4 id="l2">L2 正则化<a class="headerlink" href="#l2" title="Permanent link">&para;</a></h4>
+<p>L2 正则化使用参数向量的 L2 范数平方作为惩罚项。根据向量范数演化而来：</p>
+<div class="arithmatex">\[
+\|\mathbf w\|_2=\sqrt{\sum_{i=1}^{n}w_i^2}\quad\Longrightarrow\quad R(\mathbf w)=\|\mathbf w\|_2^2=\sum_{i=1}^{n}w_i^2
+\]</div>
+<p>加入 L2 正则化后的目标函数为：</p>
+<div class="arithmatex">\[
+L(\mathbf w)=f(\mathbf w)+\lambda\sum_{i=1}^{n}w_i^2
+\]</div>
+<p>为什么要使用平方？因为平方会使较大的参数产生更大的惩罚，而且该惩罚函数处处可导，便于使用梯度下降进行优化。例如：</p>
+<table>
+<thead>
+<tr>
+<th>参数绝对值</th>
+<th>0.5</th>
+<th>1</th>
+<th>2</th>
+<th>5</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L2 平方惩罚</td>
+<td>0.25</td>
+<td>1</td>
+<td>4</td>
+<td>25</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>参数从 1 增加到 10，绝对值扩大了 10 倍，但平方惩罚扩大了 100 倍。因此，<strong>L2 正则化会对绝对值较大的参数施加更强的收缩作用</strong>。</p>
+<p>为了单独观察正则化的作用，假设一个简单的函数 <span class="arithmatex">\(f(w)=(w-5)^2\)</span>，原始损失希望参数 <span class="arithmatex">\(w\)</span> 尽可能接近 5。不加入正则化时：</p>
+<div class="arithmatex">\[
+f'(w)=2(w-5)=0\quad\Longrightarrow\quad w^*=5
+\]</div>
+<p>现在加入 L2 正则化：</p>
+<div class="arithmatex">\[
+L(w)=(w-5)^2+\lambda w^2
+\]</div>
+<p>第一项希望 <span class="arithmatex">\(w\)</span> 接近 5，第二项希望 <span class="arithmatex">\(w\)</span> 接近 0。因此，优化过程需要在两个目标之间寻找平衡。对新的目标函数求导：</p>
+<div class="arithmatex">\[
+L'(w)=2(w-5)+2\lambda w=0\quad\Longrightarrow\quad w^*=\frac5{1+\lambda}
+\]</div>
+<p>不同的正则化系数对应不同的最优解：</p>
+<table>
+<thead>
+<tr>
+<th>正则化系数 <span class="arithmatex">\(\lambda\)</span></th>
+<th>0</th>
+<th>0.1</th>
+<th>0.5</th>
+<th>1</th>
+<th>4</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最优参数 <span class="arithmatex">\(w^*\)</span></td>
+<td>5</td>
+<td>4.5455</td>
+<td>3.3333</td>
+<td>2.5</td>
+<td>1</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table>
+<p>随着正则化系数增大，总目标函数的最小值点不断向零移动。可以发现，L2 正则化并不是在训练完成后强行修改参数，而是 <strong>通过改变目标函数，直接改变优化问题本身的最优解</strong>。</p>
+<p>再假设一个多元目标函数 <span class="arithmatex">\(f(\mathbf w)\)</span>，给它加入 L2 正则化后：</p>
+<div class="arithmatex">\[
+L(\mathbf w)=f(\mathbf w)+\lambda\|\mathbf w\|_2^2
+\]</div>
+<p>对参数向量求梯度：</p>
+<div class="arithmatex">\[
+\nabla L(\mathbf w)=\nabla f(\mathbf w)+2\lambda\mathbf w
+\]</div>
+<p>代入梯度下降公式：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\mathbf w_{t+1}&amp;=\mathbf w_t - \eta \nabla L\\
+&amp;=\mathbf w_t-\eta[\nabla f(\mathbf w_t)+2\lambda\mathbf w_t]\\
+&amp;=(1-2\eta\lambda)\mathbf w_t-\eta\nabla f(\mathbf w_t)
+\end{aligned}
+\]</div>
+<p>可以发现，参数更新过程由两个部分组成：</p>
+<ul>
+<li><span class="arithmatex">\(-\eta\nabla f(\mathbf w_t)\)</span>：原始梯度更新，沿着原始损失下降的方向走，用来拟合数据</li>
+<li><span class="arithmatex">\((1-2\eta\lambda)\mathbf w_t\)</span>：对当前权重乘以一个衰减系数</li>
+</ul>
+<p>一部分是根据原始损失函数的梯度调整参数，另一部分是将原有参数乘以一个衰减系数。继续观察，当 <span class="arithmatex">\(0&lt;2\eta\lambda&lt;1\)</span> 时，可以得出：</p>
+<div class="arithmatex">\[
+0&lt;1-2\eta\lambda&lt;1
+\]</div>
+<p>这相当于每次迭代，先把上一轮权重乘上一个小数，<strong>每一步都把权重向零收缩</strong>，抑制权重变得太大，降低模型过拟合。个 “乘系数收缩权重” 的效果，就是大家常说的<strong>权重衰减</strong>（weight decay）。</p>
+<h4 id="l1">L1 正则化<a class="headerlink" href="#l1" title="Permanent link">&para;</a></h4>
+<p>L1 正则化使用参数向量的 L1 范数作为惩罚项：</p>
+<div class="arithmatex">\[
+R(\mathbf w)=\|\mathbf w\|_1=\sum_{i=1}^{n}|w_i|
+\]</div>
+<p>加入 L1 正则化后的目标函数为：</p>
+<div class="arithmatex">\[
+L(\mathbf w)=f(\mathbf w)+\lambda\sum_{i=1}^{n}|w_i|
+\]</div>
+<p>L1 与 L2 最大的区别，不只是一个使用绝对值，另一个使用平方，而是它们在零点附近具有不同的数学性质：</p>
+<ul>
+<li>L2 惩罚函数 <span class="arithmatex">\(R(w)=w^2\)</span>，其导数为 <span class="arithmatex">\(R'(w)=2w\)</span>，参数越接近零，惩罚函数的梯度就越接近零</li>
+<li>L1 惩罚函数 <span class="arithmatex">\(R(w)=|w|\)</span>，其导数为 <span class="arithmatex">\(R'(w)=\begin{cases}1,&amp;w&gt;0\\-1,&amp;w&lt;0\end{cases}\)</span>，在 <span class="arithmatex">\(w=0\)</span> 处，普通导数不存在，因为左导数为 -1，右导数为 1</li>
+</ul>
+<p>L1 惩罚函数的导数可以使用次梯度（Subgradient）描述：</p>
+<div class="arithmatex">\[
+\partial |w|=\begin{cases}
+\{1\}, &amp; w&gt;0 \\
+\{-1,1\}, &amp; w=0 \\
+\{-1\}, &amp; w&lt;0
+\end{cases}
+\]</div>
+<p>这意味着，<strong>只要参数还没有到达零点，L1 惩罚对参数施加的梯度大小就是固定的，不会随着参数变小而逐渐消失</strong>。这种零点处的特殊结构，使 L1 正则化的最优解更容易出现精确的零值。</p>
+<p>L1 正则化还能够产生 <strong>稀疏解</strong>，例如一个简单目标函数 <span class="arithmatex">\(f(w)=(w-5)^2\)</span>，加入 L1 正则化：</p>
+<div class="arithmatex">\[
+L(w)=(w-5)^2+\lambda|w|
+\]</div>
+<p>当 <span class="arithmatex">\(w&gt;0\)</span> 时，求导数为零的解：</p>
+<div class="arithmatex">\[
+L'(w)=2(w-5)+\lambda=0 \quad\Longrightarrow\quad w=5-\frac{\lambda}{2}
+\]</div>
+<p>当 <span class="arithmatex">\(\lambda\geq10\)</span> 时，这个正数区域内的解不再成立，而零点满足次梯度最优条件。因此，完整的最优解为：</p>
+<div class="arithmatex">\[
+w^*=\max\left(5-\frac{\lambda}{2},0\right)
+\]</div>
+<p>将其与 L2 正则化的最优解 <span class="arithmatex">\(w^*_{\mathrm{L2}}=\frac5{1+\lambda}\)</span> 进行比较：
+| <span class="arithmatex">\(\lambda\)</span> | 0 | 2 | 4 | 8 | 10 | 20 |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| L1 最优解 | 5 | 4 | 3 | 1 | 0 | 0 |
+| L2 最优解 | 5 | 1.6667 | 1 | 0.5556 | 0.4545 | 0.2381 |</p>
+<p>结果对比来看，L2 倾向于让参数整体缩小，而 L1 倾向于让部分参数直接变为零。这也是 L1 正则化能够用于特征选择和稀疏建模的原因。</p>
+<h4 id="l1-l2">几何角度的 L1 与 L2<a class="headerlink" href="#l1-l2" title="Permanent link">&para;</a></h4>
+<p>假设参数向量只有两个分量 <span class="arithmatex">\(\mathbf w=\begin{bmatrix}w_1\\w_2\end{bmatrix}\)</span>：</p>
+<ul>
+<li>
+<p>如果限制 L1 范数不超过 1，那么可行区域是一个菱形：</p>
+<div class="arithmatex">\[
+|w_1|+|w_2|\leq1
+\]</div>
+</li>
+<li>
+<p>如果限制 L2 范数平方不超过 1，那么可行区域是一个圆形：</p>
+<div class="arithmatex">\[
+w_1^2+w_2^2\leq1
+\]</div>
+</li>
+</ul>
+<p><img alt="0-pasted-image.bmp" src="../assets/0-pasted-image-8.bmp" /></p>
+<p>图中的蓝色区域表示参数允许取值的范围，橙色圆形表示原始损失函数的等高线。寻找约束条件下的最小值，就是寻找能够与可行区域接触的最低损失等高线。</p>
+<p>这种几何解释使用的是范数约束形式。在凸优化等适当条件下，范数约束问题与相应的正则化惩罚问题存在联系，但约束半径和正则化系数并不是直接相等的。</p>
+<h3 id="_38">拉格朗日乘子<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h3>
+<h4 id="_39">受约束的最优化<a class="headerlink" href="#_39" title="Permanent link">&para;</a></h4>
+<p>前面学习的梯度下降主要讨论无约束优化，即变量可以在整个定义域内自由移动。例如 <span class="arithmatex">\(\min_{x,y}(x^2+y^2)\)</span>，其最优解显然为 <span class="arithmatex">\((0,0)\)</span>。但是，如果增加一个约束条件呢？</p>
+<p>假设约束 <span class="arithmatex">\(x+y=4\)</span>，那么原点就不再是允许选择的解，因为 <span class="arithmatex">\(0+0\ne4\)</span>。所以，优化问题变成了：</p>
+<div class="arithmatex">\[
+\min_{x,y}x^2+y^2\;,\quad\text{满足}\;x+y=4
+\]</div>
+<p>拉格朗日乘子法，就是用来求解 <strong>带约束的优化问题</strong> 的工具。设原函数和约束为：</p>
+<div class="arithmatex">\[
+\min_{x}f(x)\;,\quad\text{满足}\;g(x)=0
+\]</div>
+<p>我们只能在  <span class="arithmatex">\(g(x)=0\)</span> 的这条曲线上移动，找到让 <span class="arithmatex">\(f(x)\)</span> 最小的点。</p>
+<p><img alt="0-pasted-image.bmp" src="../assets/0-pasted-image-9.bmp" /></p>
+<p>蓝色实线是约束曲线，我们只能在这条曲线上移动；灰色虚线是目标函数 <span class="arithmatex">\(f(x)\)</span> 的等值线，越靠近中心，函数值越小。当等值线与约束曲线相切时，就到达了图中的最小值点 <span class="arithmatex">\(P\)</span>。这两个导数为：</p>
+<ul>
+<li><span class="arithmatex">\(\nabla f\)</span>：垂直于 <span class="arithmatex">\(f\)</span> 的等高线，指向 <span class="arithmatex">\(f\)</span> 上升最快的方向</li>
+<li><span class="arithmatex">\(\nabla g\)</span>：垂直于约束曲线 <span class="arithmatex">\(g(x)=0\)</span>，是约束线的法向</li>
+</ul>
+<p>因此，<strong><span class="arithmatex">\(f\)</span> 的梯度 <span class="arithmatex">\(\nabla f\)</span>，必须和约束的梯度 <span class="arithmatex">\(\nabla g\)</span> 平行</strong>。两个向量平行，意味着一个向量可以表示为另一个向量的常数倍。因此可以写成：</p>
+<div class="arithmatex">\[
+\nabla f(\mathbf x)=-\lambda\nabla g(\mathbf x)\quad\Longrightarrow\quad \nabla f(\mathbf x)+\lambda\nabla g(\mathbf x)=0
+\]</div>
+<p>之所以引入未知系数 <span class="arithmatex">\(\lambda\)</span>，是为了表示它们之间的比例关系。将其人为构造成一个新的函数，就是 <strong>拉格朗日函数</strong>（Lagrangian）：</p>
+<div class="arithmatex">\[
+\mathcal L(\mathbf x,\lambda)
+=f(\mathbf x)+\lambda g(\mathbf x)
+\]</div>
+<p>其中，<span class="arithmatex">\(f(x)\)</span> 为原目标函数，<span class="arithmatex">\(g(x)=0\)</span> 是约束条件，<span class="arithmatex">\(\lambda\)</span> 就是拉格朗日乘子。等式约束求解，就是对所有变量求偏导并置 0，得到：</p>
+<div class="arithmatex">\[
+\begin{cases}
+\nabla_{\mathbf x}\mathcal L=0\\
+\frac{\partial\mathcal L}{\partial\lambda}=0
+\end{cases}
+\quad\Longrightarrow\quad
+\begin{cases}
+\nabla f(\mathbf x)+\lambda\nabla g(\mathbf x)=0\\
+g(\mathbf x)=0
+\end{cases}
+\]</div>
+<p>求偏导的写法不同，只是习惯影响。对向量求导结果是梯度，所以用梯度符号 <span class="arithmatex">\(\nabla\)</span>；对标量求导，直接写普通偏导 <span class="arithmatex">\(\dfrac{\partial \mathcal L}{\partial \lambda}\)</span> 就可以。</p>
+<p>这就是拉格朗日乘子法的核心思想：通过引入新的未知变量，将受约束优化问题转换为一组驻点方程进行求解。</p>
+<p>实际的计算过程，求解 <span class="arithmatex">\(min_{x,y}\;x^2+y^2\)</span>，约束为 <span class="arithmatex">\(x+y=4\)</span>。构造拉格朗日函数为：</p>
+<div class="arithmatex">\[
+\mathcal L(x,y,\lambda) =x^2+y^2+\lambda(x+y-4)
+\]</div>
+<p>再对 <span class="arithmatex">\(x,y,\lambda\)</span> 求偏导并置零：</p>
+<div class="arithmatex">\[
+\begin{cases}
+\dfrac{\partial\mathcal L}{\partial x}=2x+\lambda=0\\
+\dfrac{\partial\mathcal L}{\partial y}=2y+\lambda=0\\
+\dfrac{\partial\mathcal L}{\partial\lambda}=x+y-4=0
+\end{cases}
+\]</div>
+<p>联立求解，由 <span class="arithmatex">\(2x+\lambda=2y+\lambda\)</span> 得 <span class="arithmatex">\(x=y\)</span>，代入约束 <span class="arithmatex">\(2x=4\)</span> 得到 <span class="arithmatex">\(x=y=2\)</span>，进而解出 <span class="arithmatex">\(\lambda=-4\)</span>。候选最优解：<span class="arithmatex">\((x^*,y^*)=(2,2)\)</span>，目标值 <span class="arithmatex">\(f(2,2)=8\)</span>。</p>
+<p>由于原目标严格凸、约束为仿射等式，该点是全局最小值。最后验证一下梯度：</p>
+<div class="arithmatex">\[
+\nabla f(2,2)=\begin{bmatrix}4\\4\end{bmatrix},\quad
+\nabla g(2,2)=\begin{bmatrix}1\\1\end{bmatrix},\quad
+\nabla f+\lambda\nabla g=\begin{bmatrix}4\\4\end{bmatrix}+4\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}
+\]</div>
+<p>满足最优点的梯度平衡条件。</p>
+<h4 id="lambda">拉格朗日乘子 <span class="arithmatex">\(\lambda\)</span><a class="headerlink" href="#lambda" title="Permanent link">&para;</a></h4>
+<p>拉格朗日乘子 <span class="arithmatex">\(\lambda\)</span> 不仅表示两个梯度之间的比例关系，还能够在适当的可微条件下描述 <strong>约束条件发生变化时，最优目标函数值的变化速度</strong>。</p>
+<p>例如，将之前目标函数的约束条件推广为：</p>
+<div class="arithmatex">\[
+\min_{x,y}x^2+y^2\;,\quad\text{满足}\;x+y=c
+\]</div>
+<p>构造拉格朗日函数为：</p>
+<div class="arithmatex">\[
+\mathcal L=x^2+y^2+\lambda(x+y-c)
+\]</div>
+<p>按照前面的计算方法，可以得到：</p>
+<div class="arithmatex">\[
+x^*=y^*=\frac c2\;,\quad \lambda^*=-c
+\]</div>
+<p>因此，最优目标函数值是关于约束参数 <span class="arithmatex">\(c\)</span> 的函数：</p>
+<div class="arithmatex">\[
+V(c)=\left(\frac c2\right)^2+\left(\frac c2\right)^2=\frac{c^2}{2}
+\]</div>
+<p>对约束参数求导，再结合 <span class="arithmatex">\(\lambda^*=-c\)</span>，得：</p>
+<div class="arithmatex">\[
+V'(c)=c=-\lambda^*
+\]</div>
+<p>函数的导数，就是自变量微小变化带来的函数近似变化量。例如，当 <span class="arithmatex">\(c=4\)</span> 时， <span class="arithmatex">\(V'(4)=4\)</span>。这意味着，如果将约束条件 4 增加一个很小的值，最优目标函数值的增加量近似为该数值的 4 倍。这种性质被称为 <strong>约束的敏感性分析</strong>。</p>
+<h4 id="_40">与深度学习的关系<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h4>
+<p>之前将 Softmax 函数解释为把 logits 转换成概率分布的工具，但 Softmax 也可以从一个带约束的最优化问题中推导出来。Softmax 函数为：</p>
+<div class="arithmatex">\[
+p_i=\frac{e^{z_i}}{\sum_j e^{z_j}}
+\]</div>
+<p>假设神经网络输出三个 logits：</p>
+<div class="arithmatex">\[
+\mathbf z=\begin{bmatrix}2\\1\\0\end{bmatrix}
+\]</div>
+<p>现在希望找到一个概率分布，必须满足：</p>
+<div class="arithmatex">\[
+\mathbf p=\begin{bmatrix}p_1\\p_2\\p_3\end{bmatrix}\;,\quad\text{满足}\;\sum_i p_i=1,\;p_i\geq0
+\]</div>
+<p>如果只要求最大化 logits 的加权平均，即 <span class="arithmatex">\(\max_{\mathbf p}\sum_i p_i z_i\)</span>，那么最优策略就是将全部概率分配给 logits 最大的类别，也就是 <span class="arithmatex">\(\mathbf p=\begin{bmatrix}1\\0\\0\end{bmatrix}\)</span>。但是，如果同时希望概率分布保留一定的不确定性，就要引入信息熵：</p>
+<div class="arithmatex">\[
+H(\mathbf p)=-\sum_i p_i\ln p_i
+\]</div>
+<p>信息熵用于衡量概率分布的不确定程度，这里暂时只使用它的数学表达式。现在构造一个新的优化目标：</p>
+<div class="arithmatex">\[
+\max_{\mathbf p}\left[\sum_i p_i z_i-\sum_i p_i\ln p_i\right]\;,\quad\text{满足}\;\sum_i p_i=1,\;p_i\geq0
+\]</div>
+<p>对于有限 logits，该问题的最优解位于概率单纯形内部，即所有 <span class="arithmatex">\(p_i&gt;0\)</span>，因此可以使用等式约束拉格朗日乘子法。构造拉格朗日函数：</p>
+<div class="arithmatex">\[
+\mathcal L(\mathbf p,\lambda)
+=\sum_i p_i z_i-\sum_i p_i\ln p_i
++\lambda\left(\sum_i p_i-1\right)
+\]</div>
+<p>对任意一个概率 <span class="arithmatex">\(p_i\)</span> 求偏导：</p>
+<div class="arithmatex">\[
+\frac{\partial\mathcal L}{\partial p_i}=z_i-\ln p_i-1+\lambda
+\]</div>
+<p>令其等于零，整理：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+z_i-\ln p_i-1+\lambda&amp;=0\\
+\ln p_i&amp;=z_i+\lambda-1
+\end{aligned}
+\]</div>
+<p>两边取指数：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+p_i&amp;=e^{z_i+\lambda-1}\\
+&amp;=e^{z_i}e^{\lambda-1}
+\end{aligned}
+\]</div>
+<p>由于所有概率之和必须等于 1：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\sum_i e^{z_i}e^{\lambda-1}&amp;=1\\
+e^{\lambda-1}\sum_i e^{z_i}&amp;=1\\
+e^{\lambda-1}&amp;=\frac1{\sum_i e^{z_i}}
+\end{aligned}
+\]</div>
+<p>代回概率公式，就推导出了 Softmax 函数：</p>
+<div class="arithmatex">\[
+p_i=e^{z_i}e^{\lambda-1}=\frac{e^{z_i}}{\sum_j e^{z_j}}
+\]</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
